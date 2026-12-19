@@ -2,6 +2,8 @@
 
 ### Artificial intelligence, production costs and the value of distribution
 
+![One customer facing a thousand robot accountants competing for his business](figures/cover.png)
+
 Pedro Del Valle · December 2026 · Working draft 0.2
 
 [English manuscript](essay.md) · [Texto em português](essay.pt-BR.md) · [Research design](hypotheses.md) · [References](references.md)
