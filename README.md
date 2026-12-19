@@ -1,29 +1,33 @@
 # The Economics of Abundance
 
-**What remains scarce when intelligence becomes abundant?**
+### Artificial intelligence, production costs and the value of distribution
 
-![A thousand accountants compete for one customer](figures/cover.png)
+Pedro Del Valle · December 2026 · Working draft 0.2
 
-Imagine a thousand accounting firms using the same AI to close your books. Which one would you invest in?
+[English manuscript](essay.md) · [Texto em português](essay.pt-BR.md) · [Research design](hypotheses.md) · [References](references.md)
 
-I’d look for the company that can bring customers to all 1,000 firms. This project asks when that bet works, who captures the value, and what could make it wrong.
+## Abstract
 
-[Read the essay](essay.md) · [Ler em português](essay.pt-BR.md) · [Explore the figures](figures/README.md) · [Check the sources](references.md)
+If a thousand firms can deliver the same service at roughly the same cost, who benefits from the next improvement in artificial intelligence? This paper considers three possible sources of economic value as production costs fall. They are access to computing capacity, control over validated discoveries and the ability to generate demand.
 
-## Join the investigation
+The central hypothesis concerns distribution. When entry becomes easier and buyers have limited time to evaluate alternatives, intermediaries that influence choice may gain bargaining power. The prediction depends on how quickly buyers can delegate search and how easily suppliers can reach customers through competing channels. A rising share of spending on distribution alone cannot establish that intermediaries capture larger profits.
 
-A useful first contribution could be a single counterexample. Can you name a market where AI made production cheaper **and** customer acquisition got cheaper still? What changed for buyers?
+This conceptual paper proposes five empirical tests. It reports no original experimental results and has not been peer reviewed.
 
-[Open an issue](https://github.com/Pedroodelvalle/economics-of-abundance/issues/new) in English or Portuguese. No code required. [How to contribute](CONTRIBUTING.md)
+**Keywords** · economics of artificial intelligence, attention, distribution, technological change, consumer choice
 
-## Five open questions
+## Research questions
 
-[Read the hypotheses and proposed tests](hypotheses.md) or join a conversation below.
+| Topic | Proposed test | Public discussion |
+| --- | --- | --- |
+| Work | [Changes in the mix of paid tasks](hypotheses.md#work) | [01](https://github.com/Pedroodelvalle/economics-of-abundance/issues/1) |
+| Attention | [Concentration across comparable catalogues](hypotheses.md#attention) | [02](https://github.com/Pedroodelvalle/economics-of-abundance/issues/2) |
+| Agents | [Delegation of purchasing decisions](hypotheses.md#agents) | [03](https://github.com/Pedroodelvalle/economics-of-abundance/issues/3) |
+| Distribution | [Acquisition costs and intermediary profits](hypotheses.md#distribution) | [04](https://github.com/Pedroodelvalle/economics-of-abundance/issues/4) |
+| Trust | [Incremental returns to repeated partnerships](hypotheses.md#trust) | [05](https://github.com/Pedroodelvalle/economics-of-abundance/issues/5) |
 
-1. [What comes after services?](https://github.com/Pedroodelvalle/economics-of-abundance/issues/1)
-2. [How scarce is attention?](https://github.com/Pedroodelvalle/economics-of-abundance/issues/2)
-3. [Who chooses when agents buy?](https://github.com/Pedroodelvalle/economics-of-abundance/issues/3)
-4. [How should we model distribution?](https://github.com/Pedroodelvalle/economics-of-abundance/issues/4)
-5. [What would change our minds?](https://github.com/Pedroodelvalle/economics-of-abundance/issues/5)
+## Author disclosure
 
-**v0.1 · December 2026** — Open research notes and an essay by Pedro Del Valle. These hypotheses have not been peer reviewed. I founded Conty, a company that helps businesses work with creators, and have a commercial interest in distribution. This release includes no private customer data. AI assisted with editing, translation and illustration.
+Pedro Del Valle founded Conty, a company that helps businesses work with creators. The author has a commercial interest in the distribution hypothesis. This draft uses no private customer data. AI tools assisted with drafting, translation, editing and the archived illustrations.
+
+[Contribution guidelines](CONTRIBUTING.md) · [Original essay, December 2026](https://github.com/Pedroodelvalle/economics-of-abundance/tree/f9744af2f17e6ff6d29759db0b94274f4989efdc)

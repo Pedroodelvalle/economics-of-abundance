@@ -1,285 +1,87 @@
-# Serviços são o novo software. E o que vem depois?
+# A economia da abundância
 
-*Pedro Del Valle · [English](essay.md) · [Fontes e ressalvas](references.md)*
+### Inteligência artificial, custos de produção e o valor da distribuição
 
-![Um cliente, milhares de robôs](figures/cover.png)
+Pedro Del Valle · Dezembro de 2026 · Versão preliminar 0.2
 
-Nas últimas semanas, me peguei voltando algumas vezes a um artigo da Sequoia chamado Services: The New Software.
+[English](essay.md) · [Hipóteses e testes](hypotheses.md) · [Referências](references.md)
 
-A tese do Julien Bek defende que a próxima empresa de um trilhão de dólares venderá serviços.
+## Resumo
 
-Pensa numa empresa que vende software de contabilidade.
+Este ensaio investiga quem captura o valor econômico criado pela queda no custo de produzir bens e serviços com inteligência artificial. Examino três recursos que podem continuar escassos. São eles a capacidade computacional, os direitos sobre descobertas validadas e o acesso à demanda. A hipótese central é que, em mercados onde a oferta cresce mais rápido que a capacidade de avaliar alternativas, os intermediários que influenciam a escolha do consumidor podem ganhar poder de negociação. Apresento as condições em que essa hipótese falharia e proponho formas de testá-la.
 
-Se hoje ela já consegue usar IA pra fazer toda a contabilidade do cliente, por que continuar vendendo só o software quando pode capturar muito mais valor entregando o serviço completo?
+**Palavras-chave** · inteligência artificial, atenção, distribuição, mudança tecnológica, escolha do consumidor
 
-![Um contador sai da tela](figures/services.png)
+## 1. O problema das mil empresas
 
-Acompanhando o crescimento das empresas que estão fazendo isso, é difícil não se entusiasmar com a ideia.
+Uma empresa que vende software de contabilidade pode passar a entregar o fechamento do mês. Essa mudança permite cobrar por uma parte maior do trabalho que o cliente precisa realizar. É a oportunidade descrita por Julien Bek em [Services: The New Software](references.md#production).
 
-Mas, curiosamente, quanto mais convencido eu ficava da tese da Sequoia, mais interessado ficava no que viria depois dela.
+O que acontece quando outras mil empresas conseguem fazer a mesma coisa?
 
-O que acontece quando a segunda empresa de contabilidade consegue fazer a mesma coisa? E a milésima?
+Se o serviço for comparável e trocar de fornecedor for fácil, a concorrência pode transferir boa parte da economia para o cliente por meio de preços menores. Mas o cliente ainda precisa descobrir quais empresas existem, avaliar a qualidade do serviço e decidir a quem confiar seus dados.
 
-Como cliente, eu adoraria ter mil empresas disputando a minha conta.
+A questão é saber em que condições reduzir o custo de executar o trabalho aumenta o valor de influenciar essa escolha.
 
-Como empreendedor, fiquei pensando em qual delas eu investiria.
+## 2. O que vem depois dos serviços?
 
-Tenho passado bastante tempo tentando imaginar como seria viver num mundo em que boa parte dos serviços pelos quais pagamos hoje custasse quase nada.
+As [séries de emprego por setor](references.md#employment) mostram como a participação da agricultura no trabalho mundial diminuiu enquanto os serviços ganharam espaço. A divisão entre agricultura, indústria e serviços descreve onde as pessoas trabalham. Ela diz pouco sobre quais tarefas realizam ou quem fica com os ganhos de produtividade.
 
-O que faríamos com o nosso tempo?
+Um escritório pode automatizar a conciliação bancária e dedicar mais horas ao aconselhamento de clientes. Continua classificado como prestador de serviços. Para observar a mudança, precisamos medir as horas dedicadas a cada tarefa por cliente e acompanhar o que acontece com preços e margens.
 
-Onde gastaríamos nosso dinheiro?
+## 3. Três fontes potenciais de valor
 
-E o que, nesse mundo, seria extraordinariamente valioso?
+### 3.1. Infraestrutura computacional
 
-Na tentativa de entender um pouco melhor o futuro, acabei voltando quase 200 anos no passado.
+Quanto mais barato fica executar uma tarefa, mais aplicações podem se tornar economicamente viáveis. O consumo total de energia cresce quando o aumento no número de tarefas supera a redução do consumo por tarefa. Para comparar períodos, é preciso manter a qualidade da tarefa constante.
 
-![A espiral do trabalho](figures/history.png)
+A [Agência Internacional de Energia](references.md#production) estima que o consumo de eletricidade dos centros de dados dedicados à IA cresceu 50% em 2025. Esse dado é compatível com a expansão do uso. Isoladamente, ele não identifica quanto desse crescimento se deve à maior eficiência.
 
-## A linha que falta
+As mil empresas de contabilidade podem concorrer entre si e ainda comprar capacidade dos mesmos fornecedores. O poder de negociação desses fornecedores depende do tempo e do custo necessários para ampliar a capacidade ou substituí-la.
 
-Por muito tempo, produzir comida ocupou a maior parte da população que trabalhava no mundo.
+### 3.2. Descoberta e validação
 
-Em 1950, dois em cada três trabalhadores do mundo viviam da agricultura.
+Em matemática, muitas soluções podem ser verificadas passo a passo. Isso permite explorar vários caminhos e descartar tentativas que falham. Em uma [avaliação interna da OpenAI](references.md#discovery), a pontuação do mesmo modelo em problemas selecionados passou de 67,3% para 78,5% quando o modo persistente permitiu até 24 horas por problema.
 
-Hoje, apenas um em cada quatro.
+Na pesquisa de medicamentos, propor uma molécula e demonstrar que ela funciona em pacientes exigem recursos diferentes. Se o número de candidatas crescer mais rápido que a capacidade de testá-las, o acesso a laboratórios, dados e ensaios pode se tornar mais valioso.
 
-E mais da metade de todos os trabalhadores do planeta já trabalha no setor de serviços.
+A parcela do retorno que cabe ao descobridor depende também da proteção da descoberta, das alternativas disponíveis e de quem consegue produzir e distribuir a solução.
 
-O mais louco? É que tudo isso aconteceu no tempo de vida de uma única pessoa.
+### 3.3. Atenção, confiança e acesso à demanda
 
-Passei um bom tempo olhando pra esse gráfico, tentando desenhar uma quarta linha.
+Uma pessoa pode delegar a busca por uma música. Ainda precisa dedicar tempo a ouvi-la. Segundo as [estimativas apresentadas no ensaio original](references.md#attention), o consumo mensal de conteúdo por usuário do Spotify ficou próximo de 25 horas em 2019 e em 2025, apesar da expansão do catálogo.
 
-O que vem depois dos serviços?
+A Omdia estima que 1% dos vídeos do YouTube concentravam 91% do tempo assistido em dezembro de 2025. Esse retrato mostra concentração. Para saber se ela aumentou, precisamos comparar períodos com as mesmas regras de medição.
 
-Nos últimos 200 anos, mudamos radicalmente a forma como produzimos alimentos, fabricamos produtos e prestamos serviços.
+Há outra questão. Uma recomendação pode mudar o que uma pessoa deseja, além de ajudá-la a encontrar algo que já procurava. Os [experimentos sobre influência social e publicidade](references.md#choice) ajudam a separar esses mecanismos. Uma venda registrada por um canal pode ter acontecido mesmo sem ele.
 
-Em um mundo onde a capacidade de produzir se torna cada vez mais abundante, o que continuará escasso?
+## 4. Quem captura o ganho?
 
-Tenho três apostas.
+Considere dois custos por venda adicional. A produção custa P e a aquisição do cliente custa D. A participação da aquisição na soma desses dois custos é dada por
 
-## 1. A infraestrutura que torna a inteligência barata
+$$
+S = \\frac{D}{P+D}
+$$
 
-Em novembro de 2022, duas semanas antes do lançamento do ChatGPT, a NVIDIA anunciou que sua divisão de data centers havia faturado US$ 3,83 bilhões naquele trimestre.
+| Cenário ilustrativo | Produção | Aquisição | Participação da aquisição |
+| --- | ---: | ---: | ---: |
+| Inicial | 80 | 20 | 20% |
+| Após a redução no custo de produção | 20 | 20 | 50% |
+| Se a aquisição também ficar mais barata | 20 | 10 | 33,3% |
 
-Quatro anos depois, em novembro de 2026,  os resultados da mesma divisão foram:
+No terceiro cenário, o gasto por aquisição cai pela metade e sua participação ainda aumenta. A empresa responsável pela distribuição pode receber menos por venda mesmo quando a distribuição pesa mais no orçamento.
 
-US$ 107,6 bilhões. Em um único trimestre.
+Para testar a tese, precisamos observar quanto o intermediário recebe por venda adicional, quanto gasta para gerá-la e quantas vendas deixariam de ocorrer na sua ausência. Também precisamos distinguir lucro por venda de lucro total.
 
-Uma multiplicação de 28 vezes em quatro anos.
+## 5. Quando a hipótese pode falhar
 
-Nesse meio-tempo, também ficamos muito mais eficientes em usar energia pra executar uma mesma tarefa de IA.
+Agentes de compra podem comparar milhares de propostas, verificar reputações e trocar de fornecedor a baixo custo. Se o cliente puder mudar de agente com facilidade, a concorrência pode devolver a ele boa parte da economia. Se poucos agentes controlarem as recomendações, o poder de negociação pode migrar para essas plataformas.
 
-Segundo a Agência Internacional de Energia, o consumo por tarefa vinha caindo pelo menos 90% ao ano.
+O [plano de pesquisa](hypotheses.md) propõe comparar mercados e testar recomendações com grupos de controle. Um resultado contrário à tese seria uma queda persistente tanto da margem por venda adicional quanto do lucro total dos intermediários nos mercados em que a oferta mais cresceu, em relação a mercados comparáveis.
 
-Em 1865, o economista britânico William Stanley Jevons observou um fenômeno parecido com o carvão.
+## 6. Conclusão
 
-![Do carvão aos servidores](figures/energy.png)
+Voltando às mil empresas de contabilidade, minha aposta é investigar quem consegue trazer clientes para todas elas. A pergunta decisiva é quantos desses clientes jamais teriam contratado o serviço sem aquela intervenção. A resposta determina quanto valor a distribuição criou. A capacidade de negociar uma parte desse valor determina se a oportunidade é economicamente atraente.
 
-Quanto mais eficientes se tornavam as máquinas a vapor, mais economicamente viável se tornava utilizá-las em novas atividades.
+---
 
-Mais de 160 anos depois, talvez estejamos assistindo a mesma coisa acontecendo com a inteligência.
-
-Quanto mais barato se tornar pensar, mais problemas economicamente viáveis encontraremos para resolver.
-
-E todos eles precisarão de energia, chips e capacidade computacional.
-
-Voltando às nossas mil empresas de contabilidade, eu teria muita dificuldade em prever qual delas será a vencedora daqui a dez anos.
-
-Mas consigo imaginar que boa parte delas estará comprando infraestrutura dos mesmos fornecedores.
-
-## 2. A ciência que transforma inteligência em descobertas
-
-Você sabia que, antigamente, "computador" era uma profissão?
-
-É sério.
-
-Em 1935, Virginia Tucker chegou ao laboratório de Langley, que mais tarde faria parte da NASA. Ela e outras quatro mulheres formaram a primeira equipe de "computadores humanos" de lá.
-
-O trabalho delas era fazer as contas dos testes que os engenheiros realizavam nos túneis de vento.
-
-Por décadas, usamos computadores pra fazer mais rápido as contas que já sabíamos fazer.
-
-Agora, eles estão começando a descobrir coisas que a gente ainda não sabia.
-
-Um exemplo disso é a matemática, que está passando por uma das maiores transformações de sua história.
-
-![Terence Tao num labirinto imaginário](figures/mathematics.png)
-
-Até junho de 2026, só numa das coleções mais conhecidas de problemas matemáticos do mundo, sistemas de IA já tinham desempenhado o papel principal na solução de 69 problemas.
-
-Em 18 deles, a IA chegou a uma solução sem ajuda humana significativa e sem que se conhecesse uma solução equivalente.
-
-Em maio, um modelo da OpenAI derrubou uma hipótese sobre um problema de geometria que os matemáticos estudavam havia 80 anos.
-
-Uma das vantagens da matemática é que, em muitos casos, dá pra verificar se cada passo de uma solução está certo.
-
-Durante o treinamento, dá pra usar esse retorno pra ensinar o modelo a reconhecer erros e tentar outros caminhos. Isso é o que chamamos de aprendizado por reforço.
-
-Depois de treinar o modelo, ainda dá pra fazer uma pergunta bem simples.
-
-O que acontece se ele tiver mais tempo pra resolver o problema?
-
-Em dezembro de 2026, a OpenAI divulgou um teste com o GPT-6.3 Astra.
-
-Ao dar ao mesmo modelo até 24 horas por problema, a pontuação passou de 67,3% pra 78,5%.
-
-Agora imagina milhares de sistemas investigando, ao mesmo tempo, novas formas de armazenar energia, desenvolver medicamentos ou levar uma nave a Marte.
-
-![Do DNA às galáxias](figures/discovery.png)
-
-Peter Thiel, Elon Musk e Demis Hassabis
-
-Tem uma história que o Peter Thiel conta sobre um encontro que ele ajudou a organizar, em 2013, entre Elon Musk e Demis Hassabis, fundador da DeepMind.
-
-A conversa teria sido mais ou menos assim.
-
-Demis disse que estava trabalhando no projeto mais importante do mundo. Estava construindo uma inteligência artificial superior à humana.
-
-Elon discordou. Disse que ele estava trabalhando no projeto mais importante do mundo, tornando a humanidade uma espécie multiplanetária.
-
-Demis respondeu:
-
-“Mas a minha inteligência artificial vai conseguir te seguir até Marte.”
-
-Segundo Thiel, Elon ficou em silêncio.
-
-Treze anos depois, talvez tenhamos mais clareza, de que realmente seja a inteligência artificial que nos ajude a chegar em marte.
-
-Quanto mais gente puder usar IA pra investigar uma ideia, mais eu quero saber quem consegue testá-la, provar que funciona e ficar com uma parte do que ela vier a gerar.
-
-Durante séculos, o ritmo das descobertas científicas esteve limitado, entre outras coisas, pela quantidade de pessoas capazes de investigar determinados problemas e pelo tempo que elas tinham disponível.
-
-Agora, imagine um mundo em que possamos colocar milhões de inteligências investigando simultaneamente os problemas que a humanidade ainda não conseguiu resolver.
-
-E se milhões de inteligências estiverem trabalhando simultaneamente na descoberta de novos medicamentos, quanto valerá a empresa que detiver a patente da cura de uma das doenças mais comuns do mundo?
-
-Quanto valerá quem descobrir uma forma de produzir energia dez vezes mais barata?
-
-A inteligência poderá se tornar abundante.
-
-A propriedade sobre essas descobertas continuará sendo extraordinariamente valiosa.
-
-## 3 - A capacidade de influenciar o que as pessoas escolhem
-
-Uma IA pode me ajudar a produzir 100x mais conteúdo, produtos e serviços.
-
-Dificilmente vai me dar 100x mais tempo pra consumir tudo isso que outras pessoas produziram.
-
-Pra comprovar isso, eu fui olhar o que aconteceu com a música.
-
-![Uma recomendação](figures/music.png)
-
-Em 2019, o Spotify tinha mais de 50 milhões de faixas. Em abril de 2026, um dos CEOs estimou que o catálogo já tinha cerca de 250 milhões.
-
-O público também cresceu. Entre o fim de 2019 e o fim de 2025, o Spotify passou de 271 milhões pra 751 milhões de usuários ativos por mês.
-
-Sabe quanto cresceu o tempo médio de consumo por usuário? Praticamente nada.
-
-Pelas minhas contas, foram 25,1 horas por mês em 2019 e 24,8 em 2025.
-
-Dividi o total de horas de conteúdo, incluindo podcasts, por 12 e pela média de usuários ativos nos quatro fechamentos trimestrais de cada ano.
-
-O Spotify quase triplicou o total de horas de consumo nesse período.
-
-Quase todo esse crescimento veio de ter mais gente usando a plataforma.
-
-Eu também fui olhar o YouTube.
-
-E descobri que em dezembro de 2025, o YouTube já tinha cerca de 29 bilhões de vídeos.
-
-Segundo a Omdia, 1% deles concentrava 91% de todo o tempo assistido.
-
-Agora imagina o que acontece quando fica tão fácil criar um software, lançar uma marca ou abrir uma empresa quanto ficou publicar um vídeo.
-
-Talvez nunca tenha sido tão fácil criar alguma coisa.
-
-E nunca tenha sido tão difícil fazer alguém escolher aquilo que você criou.
-
-Foi pesquisando outros momentos da história em que o avanço tecnológico tornou determinados produtos abundantes que encontrei um exemplo muito interessante.
-
-O Starbucks.
-
-Uma empresa de aproximadamente US$ 120 bilhões que vende algo que existe há séculos e que qualquer máquina consegue fazer.
-
-Café.
-
-Com todos os avanços tecnológicos que tornaram o preparo de um café cada vez mais simples e barato, seria natural esperar que a Starbucks perdesse valor ao longo do tempo.
-
-Mas aconteceu justamente o contrário.
-
-Durante décadas, a Starbucks trabalhou para construir o que Howard Schultz chamava de terceiro lugar. Um espaço entre a casa e o trabalho, onde as pessoas poderiam se encontrar, conversar ou simplesmente passar algumas horas do dia.
-
-![O terceiro lugar](figures/coffee.png)
-
-Uma máquina consegue preparar um excelente café.
-
-Mas construir um lugar ao qual milhões de pessoas queiram voltar todos os dias é um problema completamente diferente.
-
-As pessoas querem viver experiências, construir relações, conquistar reconhecimento e sentir que pertencem a alguma coisa.
-
-E tenho dificuldade de imaginar que a abundância de inteligência artificial diminuirá esse desejo.
-
-Pelo contrário, quanto mais abundante se tornar tudo aquilo que as máquinas conseguem produzir, mais valiosas poderão se tornar as coisas cujo valor depende de outras pessoas.
-
-## Um mundo mais abundante.
-
-Eu comecei a criar conteúdo na internet quando tinha 12 anos.
-
-Desde então, passei metade da minha vida tentando construir coisas que outras pessoas gostariam de usar, assistir ou comprar.
-
-Imagino que muitos de vocês compartilhem desse mesmo sentimento.
-
-Durante os últimos meses, tenho tentado entender quais serão as principais vantagens competitivas em um mundo onde praticamente qualquer empresa terá acesso à mesma capacidade intelectual.
-
-Quanto mais estudo o assunto, mais acredito que estamos caminhando para uma enorme redistribuição de valor na economia.
-
-Se o custo de desenvolver um software cair 99%, por exemplo, dificilmente o custo de adquirir um cliente cairá na mesma proporção. É possível, inclusive, que ele aumente, considerando a quantidade de novos concorrentes disputando esse mesmo cliente.
-
-E esse fenômeno deverá se repetir em diversas indústrias.
-
-É por isso que acredito que a infraestrutura computacional, a propriedade sobre descobertas científicas e o acesso à demanda estarão entre os ativos mais valiosos das próximas décadas.
-
-Mas existe uma razão pela qual me interesso particularmente pelo terceiro.
-
-Uma das maiores discussões sobre o futuro da inteligência artificial é o que faremos quando não precisarmos mais trabalhar.
-
-Tenho dificuldade de imaginar que, mesmo em um mundo de extrema abundância, perderemos a vontade de competir, vencer, conquistar reconhecimento e construir algo maior do que nós mesmos.
-
-Durante toda a história da humanidade, buscamos diferentes formas de conquistar status e admiração dentro dos grupos aos quais pertencemos.
-
-Queremos ser os melhores naquilo que fazemos.
-
-Queremos descobrir coisas que ninguém descobriu, construir empresas que ninguém conseguiu construir e conquistar aquilo que parecia impossível para os outros.
-
-Por mais abundante que o mundo se torne, nem todo mundo poderá ocupar o primeiro lugar.
-
-![Ambição](figures/ambition.png)
-
-Talvez a inteligência artificial resolva boa parte dos nossos problemas de escassez. Duvido que resolva a nossa ambição.
-
-E, sinceramente, espero que não resolva, porque essa é a coisa que mais me fascina na humanidade e é a energia que nos fez chegar até aqui.
-
-## A minha aposta.
-
-Acredito que as empresas que permitirem que milhões de pessoas continuem construindo terão um papel extraordinário na sociedade.
-
-E isso me leva de volta às mil empresas de contabilidade do início deste artigo.
-
-Em qual delas eu investiria?
-
-Depois de passar tanto tempo pensando sobre o assunto, percebi que talvez eu estivesse olhando para a oportunidade errada.
-
-Eu gostaria de investir na empresa que consegue trazer clientes para todas as mil.
-
-![Uma apresentação entre milhares de opções](figures/choice.png)
-
-A internet tornou economicamente viável vender para bilhões de pessoas. A inteligência artificial está tornando economicamente viável produzir em uma escala até então inimaginável.
-
-A próxima grande oportunidade, na minha visão, está em construir a infraestrutura de distribuição para essa nova economia.
-
-Afinal, se acreditamos que a inteligência artificial dará origem a milhões de novos negócios, quanto valerá a empresa responsável por gerar demanda para uma parcela significativa deles?
-
-Essa é a pergunta na qual pretendo trabalhar pelos próximos 20 anos.
-
-![O mundo no palco](figures/world.png)
+Ensaio conceitual sem revisão por pares. Os exemplos motivam hipóteses. O projeto ainda não realizou os testes propostos. [Declaração de interesses](README.md#author-disclosure) · [Fontes e limitações](references.md)

@@ -1,4 +1,4 @@
-# Five open questions
+# Research hypotheses and proposed tests
 
 Each section proposes a prediction and a way it might fail. No experiment below has been run by this project.
 
@@ -12,11 +12,11 @@ Each section proposes a prediction and a way it might fail. No experiment below 
 
 ## Agents
 
-**Can AI agents bypass human recommendations?** Randomly offer shoppers either a price comparison alone or a trusted recommendation alongside it. Compare repeat purchases and returns for routine goods and expressive goods separately. If the recommendation adds little even for expressive products, the human channel may be less durable than expected.
+**Can AI agents bypass human recommendations?** Randomly assign consenting shoppers to manual comparison or delegated selection by an agent. Within each group, randomly include or omit a trusted recommendation. Estimate whether delegation changes the recommendation’s effect on purchases. Compare repeat purchases and returns for routine goods and expressive goods separately. If the recommendation adds little even for expressive products, the human channel may be less durable than expected.
 
 ## Distribution
 
-**How should we model distribution?** Define P as production cost per incremental sale, D as acquisition cost per incremental sale and S = D / (P + D). With P falling from 80 to 20 and D fixed at 20, S rises from 20% to 50%. The distributor earns no extra dollars in this example.
+**How should we model distribution?** Define P as production cost per incremental sale, D as acquisition cost per incremental sale and S = D / (P + D). With P falling from 80 to 20 and D fixed at 20, S rises from 20% to 50%. This identity alone tells us nothing about the distributor’s profit.
 
 To test pricing power, measure distributor profit per incremental sale and compare matched markets with different changes in entry costs. Falling profits alongside rising S would undermine the claim that distributors capture more value. Report both absolute and relative changes.
 
