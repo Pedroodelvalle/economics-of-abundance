@@ -32,7 +32,8 @@
   align-items: center;
   justify-content: space-between;
   width: 100%;
-  padding: 18px 0;
+  padding: 11px 0;
+  min-height: 44px;
   text-align: left;
   border-bottom: 1px solid var(--line);
   color: var(--muted);
@@ -105,9 +106,16 @@
 .calculation .table-scroll {
   margin: 18px 0;
 }
-.calculation tr:last-child {
-  font-weight: 580;
-  color: var(--green);
+.calculation th:first-child {
+  position: sticky;
+  left: 0;
+  min-width: 122px;
+  max-width: 180px;
+  background: var(--paper);
+  box-shadow: 1px 0 var(--line);
+}
+.calculation td {
+  white-space: nowrap;
 }
 .notes .calculation p {
   font-size: 14px;
@@ -120,7 +128,16 @@
   display: grid;
   gap: 12px;
 }
-.sources-list a {
+.source-record {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.source-record .icon-action {
+  color: var(--green);
+  flex-shrink: 0;
+}
+.sources-list a:not(.icon-action) {
   color: var(--green);
   text-decoration: underline;
   text-underline-offset: 5px;
@@ -130,7 +147,7 @@
 .sources-list a:hover {
   text-decoration-color: var(--green);
 }
-.sources-list a svg {
+.sources-list a:not(.icon-action) svg {
   align-self: flex-start;
   margin-top: 4px;
 }
@@ -409,7 +426,7 @@
   font-weight: 520;
   align-items: baseline;
 }
-.row-caption span:last-child {
+.row-caption > span:last-child {
   display: flex;
   gap: 14px;
 }
@@ -425,12 +442,101 @@
   margin-top: 9px;
   background: #e4e7de;
 }
-.measure-track i {
+.measure-track + .measure-track {
+  margin-top: 5px;
+}
+.measure:has(.measure-track + .measure-track) .measure-track {
+  height: 16px;
+}
+.interval-chart {
+  padding: 26px 0 28px;
+  font-variant-numeric: tabular-nums;
+}
+.interval-chart p,
+.interval-chart small,
+.interval-axis {
+  font: 400 13px / 1.4 var(--sans);
+  color: var(--muted);
+}
+.interval-chart .row-caption {
+  flex-wrap: wrap;
+  gap: 4px 16px;
+}
+.interval-chart .row-caption > span:last-child {
+  align-items: baseline;
+  flex-wrap: wrap;
+  color: var(--data-green);
+}
+.interval-scale {
+  position: relative;
+  height: 30px;
+  margin-top: 8px;
+  background: linear-gradient(var(--line), var(--line)) no-repeat center / 100% 1px;
+}
+.interval-scale i,
+.interval-axis span {
   position: absolute;
-  border-left: 1px dashed #92ac9b;
-  left: 20%;
-  top: -5px;
-  bottom: -5px;
+}
+.interval-scale .origin {
+  height: 100%;
+  border-left: 1px dashed var(--muted);
+}
+.interval-scale .range {
+  top: 9px;
+  height: 12px;
+  border-inline: 2px solid var(--data-green);
+  background:
+    linear-gradient(var(--data-green), var(--data-green)) no-repeat center / 100% 2px;
+}
+.interval-scale .estimate {
+  width: 14px;
+  height: 14px;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: var(--data-green);
+  border: 2px solid var(--paper);
+}
+.interval-axis {
+  position: relative;
+  height: 20px;
+}
+.interval-axis span {
+  transform: translateX(-50%);
+}
+.interval-axis span:first-child {
+  transform: none;
+}
+.interval-axis span:last-child {
+  transform: translateX(-100%);
+}
+.interval-chart .measure:has(+ .interval-axis) {
+  margin-bottom: 12px;
+}
+.revision .sources-list {
+  margin-block: 32px;
+}
+@media (max-width: 560px) {
+  .interval-axis {
+    font-size: 11px;
+  }
+  .chart-readout:has(.date-control) {
+    gap: 8px 14px;
+  }
+  .chart-readout .date-control {
+    flex: 1 0 100%;
+  }
+  .axis-label,
+  .grid-rule span {
+    font-size: 11px;
+  }
+  .plot {
+    margin-inline: 36px 16px;
+  }
+  .plot-guide:not(.selected) i {
+    width: 7px;
+    height: 7px;
+  }
 }
 .measure p {
   margin-top: 10px;

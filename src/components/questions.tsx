@@ -1,4 +1,5 @@
 import { ArrowRight, MessagesSquare } from "lucide-react";
+import { datasetBySlug } from "@/content/datasets";
 import { publications } from "@/content/publications";
 import { questions } from "@/content/questions";
 import { term } from "@/lib/locale";
@@ -41,8 +42,8 @@ export function OpenQuestions() {
             {q.name[lang]}
           </h2>
           <div className="question-body">
+            <p>{q.evidence[lang]}</p>
             <p>{q.test[lang]}</p>
-            <p>{q.challenge[lang]}</p>
             <div className="link-row">
               <IconAction
                 href={issue(i + 1)}
@@ -50,11 +51,15 @@ export function OpenQuestions() {
               >
                 <MessagesSquare aria-hidden="true" />
               </IconAction>
-              {"dataset" in q && (
-                <SiteLink href={`/data/${q.dataset}`}>
-                  {term("Related data", "Dados relacionados")[lang]}
-                </SiteLink>
-              )}
+              {q.datasets.map((slug) => {
+                const data = datasetBySlug(slug);
+                if (!data) throw new Error(`Missing source for ${q.id}: ${slug}`);
+                return (
+                  <SiteLink key={slug} href={`/data/${slug}`}>
+                    {data.topic[lang]}
+                  </SiteLink>
+                );
+              })}
               {q.id === "distribution" && (
                 <SiteLink href={publications.study.path}>
                   {publications.study.name[lang]}

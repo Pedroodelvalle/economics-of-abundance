@@ -1,0 +1,70 @@
+"""Checks across datasets and from source units to the chart payload."""
+import json
+import unittest
+
+from derive import HERE, concentration, interval, make, number, percent, read, serialize
+from erdos.check import count
+
+
+class Release(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.data = make()
+
+    def test_payload_is_reproducible(self):
+        frozen = (HERE / "series.json").read_text(encoding="utf-8")
+        self.assertEqual(json.loads(frozen), self.data)
+        self.assertEqual(serialize(self.data), frozen)
+
+    def test_invariants(self):
+        sizes = dict(world=35, us=10, metr=3, spotify=7, netflix=6, aces=3,
+                     presale=4, creators=3, ebay=4, yahoo=2, o3=2, nvidia=5, erdos=12)
+        self.assertEqual({k: len(v) for k, v in self.data.items()}, sizes)
+        for key, group in self.data.items():
+            self.assertEqual(len({next(iter(row.values())) for row in group}), len(group), key)
+            for row in group:
+                self.assertEqual(set(row), set(group[0]))
+                self.assertNotIn(None, row.values())
+        self.assertEqual([r["year"] for r in self.data["world"]], list(map(str, range(1991, 2026))))
+        self.assertEqual([r["year"] for r in self.data["us"]],
+                         "1820 1870 1890 1913 1929 1938 1950 1973 1990 1998".split())
+        self.assertEqual([r["share"] for r in self.data["creators"]], [30, 63, 7])
+
+    def test_interval_conventions(self):
+        self.assertEqual([(r["estimate"], r["low"], r["high"]) for r in self.data["metr"]],
+                         [(18.84, 1.30, 39.41), (18.22, 0.66, 38.85), (20.12, 1.58, 42.03)])
+        self.assertEqual([(r["low"], r["high"]) for r in self.data["yahoo"]],
+                         [(-0.189, 0.631), (0.077, 0.877)])
+        self.assertEqual([r["low"] < 0 < r["high"] for r in self.data["presale"]],
+                         [False, True, False, True])
+        self.assertEqual(interval("0", "0.1", 3)["low"], -0.196)
+        self.assertEqual(interval("0", "0.1", 3)["high"], 0.196)
+        for bad in ("0", "-3", "Infinity", "NaN"):
+            with self.assertRaises(ValueError):
+                interval("1", bad, 2)
+
+    def test_counts_and_decimal_rounding(self):
+        self.assertEqual(percent(1, 32, 2), 3.13)
+        self.assertEqual(number("-0.055", 2), -0.06)
+        for pair in [(1, 0), (-1, 10), (2, 1)]:
+            with self.assertRaises(ValueError):
+                percent(*pair)
+        one = b'- number: "1"\n  formalized:\n    state: "yes"\n'
+        self.assertEqual(count(one), (1, 1))
+        for malformed in [one + one, one.replace(b"yes", b"maybe"), one.replace(b"formalized", b"solved")]:
+            with self.assertRaises(ValueError):
+                count(malformed)
+        self.assertEqual([self.data["erdos"][i]["share"] for i in (0, -1)], [25.1, 83.9])
+
+    def test_concentration_rejects_wrong_denominators(self):
+        netflix = read("netflix/aggregates.csv")[-1]
+        for incorrect in ({"named_hours": "97664500000"}, {"top1pct_rows": "173"},
+                          {"top100_hours": "0"}, {"top1pct_hours": "98000000000"}):
+            with self.assertRaises(ValueError):
+                concentration({**netflix, **incorrect})
+        self.assertEqual([r["top"] for r in self.data["netflix"]],
+                         [18.84, 18.19, 18.69, 19.00, 20.38, 19.07])
+
+
+if __name__ == "__main__":
+    unittest.main()

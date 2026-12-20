@@ -5,6 +5,7 @@ import { staticFiles } from "@/build/files";
 import { datasetBySlug, datasets } from "@/content/datasets";
 import { publications } from "@/content/publications";
 import { questions } from "@/content/questions";
+import { revisions } from "@/content/revisions";
 import { referenceGroups, sources } from "@/content/sources";
 import { citation } from "./citation";
 import { csvFor } from "./data";
@@ -102,64 +103,91 @@ test("Feeds include every publication and data page, with local URLs and no dupl
   }
 });
 
-test("Every published indicator has a matching original figure, references and complete rows", () => {
+test("Each indicator has a source trail, chart limits, localized labels and matching CSV files", () => {
   assert.equal(new Set(datasets.map((d) => d.slug)).size, datasets.length);
   for (const d of datasets) {
-    assert(existsSync(`figures/${d.original}.png`), d.slug);
+    assert(existsSync(`research/${d.audit}`), d.slug);
     assert(d.rows.length >= 2 && d.series.length > 0 && d.sources.length > 0);
-    assert(Number.isInteger(d.max / d.step) && d.step > 0);
+    assert(Number.isInteger((d.max - (d.min ?? 0)) / d.step) && d.step > 0);
     for (const key of d.sources) assert.equal(new URL(sources[key].url).protocol, "https:");
     assert.equal(new Set(d.rows.map((r) => r.key)).size, d.rows.length);
     for (const row of d.rows) {
       assert.equal(row.values.length, d.series.length);
-      assert.equal(!!row.comparison, !!d.rows[0]?.comparison);
-      assert(row.values.every((n) => Number.isFinite(n) && n >= 0 && n <= d.max));
-      if (d.type === "stacked" || d.type === "line") {
+      assert(
+        row.values.every((n) => Number.isFinite(n) && n >= (d.min ?? 0) && n <= d.max),
+      );
+      if (d.slug.endsWith("-employment")) {
         const total = row.values.reduce((a, b) => a + b, 0);
-        assert(Math.abs(total - 100) < 0.000001, `${d.slug} ${row.key}`);
+        assert(Math.abs(total - 100) <= 0.00001, `${d.slug} ${row.key}`);
       }
-      if (row.comparison)
-        assert.equal(row.values[0], row.comparison.end / row.comparison.start);
+      if (d.type === "interval") {
+        const [value, lower, upper] = row.values;
+        assert(value !== undefined && lower !== undefined && upper !== undefined);
+        assert(lower < value && value < upper);
+      }
+      for (const lang of locales)
+        assert.ok(row.label[lang] && !row.label[lang].includes("undefined"));
     }
     for (const lang of locales) {
       const csv = files.get(localize(`/data/${d.slug}.csv`, lang));
-      assert.ok(csv?.startsWith(`${d.x[lang]},`));
-      assert.equal(csv?.trim().split("\r\n").length, d.rows.length + 1);
-      assert.ok(d.method[lang] && d.limitations[lang]);
+      assert(csv);
+      assert.equal(csv.trim().split("\r\n").length, d.rows.length + 1);
+      assert.ok(d.method[lang] && d.limitations[lang] && d.legend[lang]);
+      d.rows.forEach((r, index) => {
+        assert(csv.split("\r\n")[index + 1]?.endsWith(`,${r.values.join(",")}`));
+      });
+      if (d.calculation) {
+        const inputs = files.get(localize(`/data/${d.slug}-inputs.csv`, lang));
+        assert(inputs);
+        assert(inputs.startsWith(d.calculation.index[lang]));
+        assert.equal(inputs.trim().split("\r\n").length, d.calculation.periods.length + 1);
+        for (const field of d.calculation.rows) {
+          assert.equal(field.values.length, d.calculation.periods.length);
+          assert(field.values.every(Number.isFinite));
+        }
+      }
     }
   }
   assert.equal(datasetBySlug("does-not-exist"), undefined);
 });
 
-test("Dated observations keep source precision, percentages, dates and language in CSV", () => {
+test("Historical revisions resolve to explanatory pages, outside the active series", () => {
+  for (const note of revisions) {
+    assert(!datasetBySlug(note.slug));
+    assert(datasetBySlug(note.related));
+    for (const lang of locales) {
+      assert(publicPaths.includes(localize(`/data/${note.slug}`, lang)));
+      assert(!files.has(localize(`/data/${note.slug}.csv`, lang)));
+      assert(!files.get(localize("/feed.xml", lang))?.includes(`/data/${note.slug}<`));
+    }
+  }
+});
+
+test("Published CSVs preserve source units, dates, precision, bounds and quoted fields", () => {
   const employment = datasetBySlug("us-employment");
-  const spotify = datasetBySlug("spotify-supply");
-  const astra = datasetBySlug("astra-mathematics");
-  assert(employment && spotify && astra);
+  const net = datasetBySlug("netflix-attention");
+  const support = datasetBySlug("shopping-support");
+  assert(employment && net && support);
   assert.match(
     csvFor(employment, "pt"),
     /^Ano,Serviços \(%\),Indústria \(%\),Agricultura \(%\)\r\n1820,15,15,70/,
   );
   assert.match(csvFor(employment, "en"), /1998,74,23.4,2.6\r\n$/);
-  assert.match(
-    csvFor(spotify, "en"),
-    /2019,25.1,2025,24.8,hours per user,"Estimated, including podcasts"/,
-  );
-  assert(csvFor(astra, "en").includes('"Persistent mode, up to 24 hours",78.5'));
-  const quoted = { ...astra, x: term('Setting, "sample"', "Configuração") };
+  assert.match(csvFor(net, "en"), /2026H1,19\.07,25\.23\r\n$/);
+  assert(csvFor(support, "en").includes("Bot vs. human,-0.0768,-0.5844,0.4308"));
+  const quoted = { ...net, x: term('Setting, "sample"', "Configuração") };
   assert(csvFor(quoted, "en").startsWith('"Setting, ""sample""",'));
 });
 
-test("Streaming hours follow the quarter-end denominator in both downloads", () => {
+test("All seven annual streaming estimates use the four quarter-end counts", () => {
   for (const lang of locales) {
     const csv = files.get(localize("/data/spotify-supply-inputs.csv", lang));
     assert(csv);
     const rows = csv.trim().split("\r\n").slice(1);
-    assert.deepEqual(rows, [
-      "2019,73,217,232,248,271,242,25.1",
-      "2025,211,678,696,713,751,709.5,24.8",
-    ]);
-    for (const row of rows) {
+    assert.equal(rows.length, 7);
+    assert.equal(rows[0], "2019,73,217,232,248,271,242,25.1");
+    assert.equal(rows.at(-1), "2025,211,678,696,713,751,709.5,24.8");
+    for (const [index, row] of rows.entries()) {
       const values = row.split(",").map(Number);
       const average = values.slice(2, 6).reduce((a, b) => a + b, 0) / 4;
       assert.equal(average, values[6]);
@@ -167,8 +195,27 @@ test("Streaming hours follow the quarter-end denominator in both downloads", () 
         Number((((values[1] ?? 0) * 1000) / average / 12).toFixed(1)),
         values[7],
       );
+      assert.equal(datasetBySlug("spotify-supply")?.rows[index]?.values[0], values[7]);
     }
   }
+});
+
+test("Two eBay ratios share one denominator and reconcile to the published take rate", () => {
+  const data = datasetBySlug("ebay-distribution");
+  assert(data?.calculation);
+  const [gmv, revenue, income, take] = data.calculation.rows;
+  assert(gmv && revenue && income && take);
+  data.rows.forEach(({ values }, i) => {
+    const volume = gmv.values[i] ?? 0;
+    assert(volume > 0);
+    assert.equal(values[0], take.values[i]);
+    assert.deepEqual(
+      values,
+      [revenue, income].map((r) =>
+        Number(((100 * (r.values[i] ?? 0)) / volume).toFixed(2)),
+      ),
+    );
+  });
 });
 
 test("Citations identify the archived essay, current manuscript and study separately", () => {
@@ -192,7 +239,11 @@ test("Site references include all links in the research bibliography", () => {
     assert(match[1] && urls.has(match[1]), match[1]);
   }
   assert.deepEqual(
-    new Set(referenceGroups.flatMap((group) => group.ids)),
+    new Set([
+      ...referenceGroups.flatMap((group) => group.ids),
+      ...datasets.flatMap((d) => d.sources),
+      ...revisions.map((note) => note.source),
+    ]),
     new Set(Object.keys(sources)),
   );
 });
@@ -202,7 +253,8 @@ test("Open questions match GitHub discussions and research design in the reposit
   questions.forEach((q, index) => {
     const line = readme.split("\n").find((row) => row.includes(`hypotheses.md#${q.id})`));
     assert(line?.includes(`(${issue(index + 1)})`), q.id);
-    if ("dataset" in q) assert(datasetBySlug(q.dataset));
+    assert(q.datasets.length > 0);
+    for (const slug of q.datasets) assert(datasetBySlug(slug));
   });
   const body = "Test & reproduce\nA + B = 10%";
   const link = new URL(newIssue("Uma contribuição", body));

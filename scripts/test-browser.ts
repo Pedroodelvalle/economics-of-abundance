@@ -63,6 +63,8 @@ async function audit(page: Page) {
     failures.push(`${page.url()} at ${page.viewportSize()?.width}px: ${violation}`);
 }
 
+const embeddedIndicators = ["us-employment", "nvidia-data-centers", "spotify-supply"];
+
 async function checkPages(viewport: typeof desktop) {
   const page = await openPage(viewport);
   for (const path of publicPaths) {
@@ -152,7 +154,7 @@ async function checkPages(viewport: typeof desktop) {
     if (info.hero !== undefined)
       assert(info.hero < viewport.height, `${path} cover starts below fold`);
     if (path.endsWith(publications.essay.path)) {
-      assert.equal(info.charts, datasets.length, path);
+      assert.equal(info.charts, embeddedIndicators.length, path);
       assert.equal(await page.locator('main img[src^="/media/cover-"]').count(), 1, path);
       const scene = page.locator('.prose > p + .article-art img[src^="/media/cover-"]');
       assert.equal(await scene.count(), 1, path);
@@ -267,8 +269,8 @@ async function interactions() {
   await page.getByRole("link", { name: /Read article/ }).click();
   await page.waitForURL(origin + publications.essay.path);
   await page.locator(".article .reading").waitFor();
-  for (const d of datasets) {
-    const link = page.locator(`.article-chart a[href="/data/${d.slug}"]`);
+  for (const slug of embeddedIndicators) {
+    const link = page.locator(`.article-chart a[href="/data/${slug}"]`);
     assert.equal(await link.count(), 1);
   }
   const print = page.getByRole("button", { name: "Print", exact: true });
@@ -334,6 +336,7 @@ async function interactions() {
   await page.locator("#production").press("ArrowRight");
   assert.match(await page.locator("output").innerText(), /19.8%$/);
   await page.goto("/data");
+  await page.getByRole("button", { name: "US employment", exact: true }).click();
   await page.getByRole("button", { name: "Previous year in the series" }).click();
   assert.match(await page.locator(".chart-readout").innerText(), /1990/);
   await page.locator(".hit-target").first().focus();

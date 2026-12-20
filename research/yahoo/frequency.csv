@@ -1,0 +1,4 @@
+arm,eligible_users,exposed_users,mean_experimental_views,mean_retailer_views,mean_control_views,lift_usd_per_exposed,robust_se_usd,two_sided_p,in_store_lift_usd,in_store_robust_se_usd,online_lift_usd,online_robust_se_usd
+Control,1032299,570908,33.66,0,33.66,,,,,,,
+Half,1032074,571222,33.41,16.69,16.72,0.221,0.209,0.289,0.185,0.176,0.036,0.081
+Full,1032204,572574,33.42,33.42,0,0.477,0.204,0.020,0.323,0.172,0.154,0.0779

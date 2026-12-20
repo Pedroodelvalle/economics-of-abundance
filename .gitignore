@@ -1,6 +1,7 @@
 node_modules/
 dist/
 dist-ssr/
+pages-check/
 .wrangler/
 .tanstack/
 public/media/
@@ -8,3 +9,5 @@ public/media/
 !.env.example
 .DS_Store
 *.log
+__pycache__/
+*.py[cod]

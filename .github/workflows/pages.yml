@@ -20,12 +20,26 @@ jobs:
         with:
           node-version: "22"
           cache: npm
+      - name: Verify source extracts and rebuild the numerical record offline
+        run: python3 -B research/verify.py
       - run: npm ci
       - run: npm test
       - name: Build, render, check internal links and type-check
         env:
           VITE_SITE_URL: https://pedroodelvalle.github.io/economics-of-abundance
         run: npm run build
+      - name: Check navigation, accessibility, mobile layout and downloads in Chrome
+        env:
+          VITE_SITE_URL: https://pedroodelvalle.github.io/economics-of-abundance
+        run: node --import tsx scripts/test-pages.ts
+      - name: Keep a short-lived visual record of the release
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: pages-check
+          path: pages-check/
+          if-no-files-found: ignore
+          retention-days: 1
       - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
         with:
           path: dist

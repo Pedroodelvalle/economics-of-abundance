@@ -79,6 +79,32 @@ function ArticleChart({ slug }: { slug: string }) {
   );
 }
 
+function ReadingNote({ text, slug, lang }: { text: string; slug: string; lang: Locale }) {
+  return (
+    <p className="reading-note">
+      <strong>{term("Source note", "Nota sobre a fonte")[lang]}.</strong> {text}{" "}
+      <SiteLink href={`/data/${slug}`} arrow>
+        {term("Details", "Detalhes")[lang]}
+      </SiteLink>
+    </p>
+  );
+}
+
+function viewingNote(lang: Locale) {
+  return (
+    <ReadingNote
+      lang={lang}
+      slug="youtube-attention"
+      text={
+        term(
+          "December dates the catalogue count. We couldn’t verify the period for the viewing share.",
+          "Dezembro é a data da contagem de vídeos. Não conseguimos confirmar o período da audiência.",
+        )[lang]
+      }
+    />
+  );
+}
+
 // The archived essay is a fixed edition. These additions use its paragraph openings as anchors.
 function essayInsert(text: string, lang: Locale) {
   if (/^(As an entrepreneur, I started|Como empreendedor, fiquei)/.test(text))
@@ -88,9 +114,31 @@ function essayInsert(text: string, lang: Locale) {
   if (/^(Four years later|Uma multiplicação de 28)/.test(text))
     return <ArticleChart slug="nvidia-data-centers" />;
   if (/^(By June 2026|Em 18 deles)/.test(text))
-    return <ArticleChart slug="erdos-problems" />;
+    return (
+      <ReadingNote
+        lang={lang}
+        slug="erdos-problems"
+        text={
+          term(
+            "We couldn’t confirm the number of solutions attributable to AI.",
+            "Não conseguimos confirmar quantas soluções podem ser atribuídas à IA.",
+          )[lang]
+        }
+      />
+    );
   if (/^(In December 2026|Ao dar ao mesmo)/.test(text))
-    return <ArticleChart slug="astra-mathematics" />;
+    return (
+      <ReadingNote
+        lang={lang}
+        slug="astra-mathematics"
+        text={
+          term(
+            "These scores come from an internal test. The individual results are unavailable.",
+            "As notas vêm de um teste interno. Os resultados individuais não estão disponíveis.",
+          )[lang]
+        }
+      />
+    );
   if (/^(According to Thiel|Segundo Thiel)/.test(text))
     return (
       <ArticleArt
@@ -111,9 +159,20 @@ function essayInsert(text: string, lang: Locale) {
       </ArticleArt>
     );
   if (/^(Total consumption nearly|Quase todo esse crescimento)/.test(text))
-    return <ArticleChart slug="spotify-supply" />;
-  if (/^(I also looked at YouTube|Segundo a Omdia)/.test(text))
-    return <ArticleChart slug="youtube-attention" />;
+    return (
+      <>
+        <p className="reading-note">
+          {
+            term(
+              "The two catalogue counts use different definitions. We could verify playback per active account for seven years.",
+              "As duas contagens de catálogo usam definições diferentes. Conseguimos conferir o tempo de reprodução por conta ativa em sete anos.",
+            )[lang]
+          }
+        </p>
+        <ArticleChart slug="spotify-supply" />
+      </>
+    );
+  if (/^(I also looked at YouTube|Segundo a Omdia)/.test(text)) return viewingNote(lang);
   return null;
 }
 
@@ -151,7 +210,9 @@ function renderParagraph(token: Tokens.Paragraph, essay: boolean, lang: Locale) 
     );
   if (token.text === "Peter Thiel, Elon Musk e Demis Hassabis")
     return <h3>{token.text}</h3>;
-  const extra = essay ? essayInsert(token.text, lang) : null;
+  const extra = essay
+    ? essayInsert(token.text, lang)
+    : /^(Omdia estimates|A Omdia estima)/.test(token.text) && viewingNote(lang);
   const before = token.text.startsWith("Passei um bom tempo olhando");
   return (
     <>

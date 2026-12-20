@@ -1,0 +1,6 @@
+period_end,fiscal_year,quarter,data_center_usd_m,prior_year_data_center_usd_m,total_usd_m,note,filing
+2022-10-30,2023,Q3,3833,2936,5931,15,https://www.sec.gov/Archives/edgar/data/1045810/000104581022000166/nvda-20221030.htm
+2023-10-29,2024,Q3,14514,3833,18120,15,https://www.sec.gov/Archives/edgar/data/1045810/000104581023000227/nvda-20231029.htm
+2024-10-27,2025,Q3,30771,14514,35082,14,https://www.sec.gov/Archives/edgar/data/1045810/000104581024000316/nvda-20241027.htm
+2025-10-26,2026,Q3,51215,30771,57006,13,https://www.sec.gov/Archives/edgar/data/1045810/000104581025000230/nvda-20251026.htm
+2026-10-25,2027,Q3,107610,51215,115844,13,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm

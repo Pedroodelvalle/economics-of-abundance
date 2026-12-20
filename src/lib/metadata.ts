@@ -1,5 +1,6 @@
 import { type Dataset, datasets } from "@/content/datasets";
 import { publications, researchDescription } from "@/content/publications";
+import { revisions } from "@/content/revisions";
 import { sources } from "@/content/sources";
 import { captions, type ShareArt, sharingImage } from "./art";
 import {
@@ -90,6 +91,15 @@ export const pages: PageInfo[] = [
       description: paper.description,
       type: paper === publications.study ? "WebPage" : "Article",
       version: "version" in paper ? paper.version : undefined,
+    }),
+  ),
+  ...revisions.map(
+    (note): PageInfo => ({
+      path: `/data/${note.slug}`,
+      name: note.name,
+      description: note.description,
+      image: note.image,
+      type: "WebPage",
     }),
   ),
   ...datasets.map(

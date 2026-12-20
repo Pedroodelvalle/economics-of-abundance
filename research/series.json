@@ -1,0 +1,124 @@
+{
+  "world": [
+    {"year": "1991", "services": 35.3753070410143, "industry": 21.8020127304479, "agriculture": 42.8226808224544},
+    {"year": "1992", "services": 35.7316431067151, "industry": 21.6695551023279, "agriculture": 42.598798489997},
+    {"year": "1993", "services": 36.4691342860835, "industry": 21.6323444584416, "agriculture": 41.898520940606},
+    {"year": "1994", "services": 37.1927261157233, "industry": 21.471726951691, "agriculture": 41.3355476738582},
+    {"year": "1995", "services": 38.0071172863159, "industry": 21.4237331798316, "agriculture": 40.5691524934001},
+    {"year": "1996", "services": 38.6290930061614, "industry": 21.5003752438041, "agriculture": 39.8705292176999},
+    {"year": "1997", "services": 39.1098497744336, "industry": 21.4696760558246, "agriculture": 39.4204743113254},
+    {"year": "1998", "services": 39.411078682264, "industry": 21.1253994098381, "agriculture": 39.4635188030348},
+    {"year": "1999", "services": 39.5797504492487, "industry": 20.9192728182616, "agriculture": 39.5009753983633},
+    {"year": "2000", "services": 39.2905415199609, "industry": 21.3616617732077, "agriculture": 39.3477956146501},
+    {"year": "2001", "services": 40.2213060144011, "industry": 20.779795910235, "agriculture": 38.9988979706726},
+    {"year": "2002", "services": 40.6971947524125, "industry": 20.5564348831168, "agriculture": 38.7463687997327},
+    {"year": "2003", "services": 41.1221711290603, "industry": 20.6319399483384, "agriculture": 38.2458887375107},
+    {"year": "2004", "services": 41.8367127670543, "industry": 20.9841295968728, "agriculture": 37.1791592957212},
+    {"year": "2005", "services": 42.2884435436476, "industry": 21.4469929563754, "agriculture": 36.2645665456575},
+    {"year": "2006", "services": 42.8513185093943, "industry": 21.9366323828132, "agriculture": 35.2120465997615},
+    {"year": "2007", "services": 43.1863553358571, "industry": 22.5026649224649, "agriculture": 34.3109806567466},
+    {"year": "2008", "services": 43.6705690357684, "industry": 22.6037530716086, "agriculture": 33.7256767764208},
+    {"year": "2009", "services": 44.2316536148053, "industry": 22.545052653757, "agriculture": 33.2232952151085},
+    {"year": "2010", "services": 44.5743955046352, "industry": 22.8647059812322, "agriculture": 32.5608975427969},
+    {"year": "2011", "services": 45.1445378719452, "industry": 23.1636112891063, "agriculture": 31.6918513262077},
+    {"year": "2012", "services": 45.5659449874171, "industry": 23.5576067204542, "agriculture": 30.8764488885128},
+    {"year": "2013", "services": 46.4099981331461, "industry": 23.5049730821237, "agriculture": 30.0850283462266},
+    {"year": "2014", "services": 47.2784091455573, "industry": 23.5065935780261, "agriculture": 29.2150001916066},
+    {"year": "2015", "services": 48.1251428404431, "industry": 23.337888257816, "agriculture": 28.5369707825566},
+    {"year": "2016", "services": 48.6441871856617, "industry": 23.3439757249664, "agriculture": 28.0118353119337},
+    {"year": "2017", "services": 49.1186774121224, "industry": 23.4321887791316, "agriculture": 27.4491312993709},
+    {"year": "2018", "services": 49.6615711621793, "industry": 23.5296120683205, "agriculture": 26.808816815797},
+    {"year": "2019", "services": 50.1732823796001, "industry": 23.5480631299909, "agriculture": 26.2786549526195},
+    {"year": "2020", "services": 49.5124574484547, "industry": 23.2973440579154, "agriculture": 27.1901977333232},
+    {"year": "2021", "services": 49.576829362191, "industry": 23.5607789241989, "agriculture": 26.8623928956661},
+    {"year": "2022", "services": 49.5199386134627, "industry": 23.5758555863113, "agriculture": 26.9042068948461},
+    {"year": "2023", "services": 49.9328349738141, "industry": 23.5153452533405, "agriculture": 26.5518178867193},
+    {"year": "2024", "services": 50.3271625531296, "industry": 23.6046260228247, "agriculture": 26.0682130417218},
+    {"year": "2025", "services": 50.5753112541168, "industry": 23.6633547086618, "agriculture": 25.7613333129009}
+  ],
+  "us": [
+    {"year": "1820", "services": 15.0, "industry": 15.0, "agriculture": 70.0},
+    {"year": "1870", "services": 25.6, "industry": 24.4, "agriculture": 50.0},
+    {"year": "1890", "services": 37.8, "industry": 23.9, "agriculture": 38.3},
+    {"year": "1913", "services": 42.8, "industry": 29.7, "agriculture": 27.5},
+    {"year": "1929", "services": 49.5, "industry": 29.4, "agriculture": 21.1},
+    {"year": "1938", "services": 50.9, "industry": 31.2, "agriculture": 17.9},
+    {"year": "1950", "services": 53.5, "industry": 33.6, "agriculture": 12.9},
+    {"year": "1973", "services": 64.7, "industry": 31.2, "agriculture": 4.1},
+    {"year": "1990", "services": 71.5, "industry": 25.7, "agriculture": 2.8},
+    {"year": "1998", "services": 74.0, "industry": 23.4, "agriculture": 2.6}
+  ],
+  "metr": [
+    {"rule": "arm-mean", "tasks": 246, "estimate": 18.84, "low": 1.3, "high": 39.41},
+    {"rule": "zero", "tasks": 246, "estimate": 18.22, "low": 0.66, "high": 38.85},
+    {"rule": "drop", "tasks": 230, "estimate": 20.12, "low": 1.58, "high": 42.03}
+  ],
+  "spotify": [
+    {"year": "2019", "annualHours": 73, "quarterly": [217, 232, 248, 271], "mean": 242.0, "monthly": 25.1},
+    {"year": "2020", "annualHours": 92, "quarterly": [286, 299, 320, 345], "mean": 312.5, "monthly": 24.5},
+    {"year": "2021", "annualHours": 110, "quarterly": [356, 365, 381, 406], "mean": 377.0, "monthly": 24.3},
+    {"year": "2022", "annualHours": 132, "quarterly": [422, 433, 456, 489], "mean": 450.0, "monthly": 24.4},
+    {"year": "2023", "annualHours": 165, "quarterly": [515, 551, 574, 602], "mean": 560.5, "monthly": 24.5},
+    {"year": "2024", "annualHours": 190, "quarterly": [615, 626, 640, 675], "mean": 639.0, "monthly": 24.8},
+    {"year": "2025", "annualHours": 211, "quarterly": [678, 696, 713, 751], "mean": 709.5, "monthly": 24.8}
+  ],
+  "netflix": [
+    {"period": "2023H2", "entries": 15994, "namedHours": 90023100000, "topHours": 16959400000, "top": 18.84, "percentileCount": 160, "percentileHours": 21769400000, "percentile": 24.18},
+    {"period": "2024H1", "entries": 16161, "namedHours": 94003500000, "topHours": 17102700000, "top": 18.19, "percentileCount": 162, "percentileHours": 22213100000, "percentile": 23.63},
+    {"period": "2024H2", "entries": 15563, "namedHours": 94115100000, "topHours": 17592500000, "top": 18.69, "percentileCount": 156, "percentileHours": 22315500000, "percentile": 23.71},
+    {"period": "2025H1", "entries": 16182, "namedHours": 95186500000, "topHours": 18087100000, "top": 19.0, "percentileCount": 162, "percentileHours": 23325100000, "percentile": 24.5},
+    {"period": "2025H2", "entries": 16468, "namedHours": 95450600000, "topHours": 19450100000, "top": 20.38, "percentileCount": 165, "percentileHours": 24607200000, "percentile": 25.78},
+    {"period": "2026H1", "entries": 17370, "namedHours": 96804600000, "topHours": 18463500000, "top": 19.07, "percentileCount": 174, "percentileHours": 24422200000, "percentile": 25.23}
+  ],
+  "aces": [
+    {"model": "Claude Sonnet 4", "sample": 3756, "beta": 1.06, "se": 0.077, "baseline": 10, "probability": 24.3},
+    {"model": "GPT-4.1", "sample": 3931, "beta": 0.802, "se": 0.083, "baseline": 10, "probability": 19.9},
+    {"model": "Gemini 2.5 Flash", "sample": 3953, "beta": 1.897, "se": 0.072, "baseline": 10, "probability": 42.6}
+  ],
+  "presale": [
+    {"column": "1", "sample": 44614, "estimate": 1.31, "standardError": 0.252, "low": 0.8161, "high": 1.8039},
+    {"column": "2", "sample": 44736, "estimate": -0.0768, "standardError": 0.259, "low": -0.5844, "high": 0.4308},
+    {"column": "3", "sample": 30345, "estimate": 1.75, "standardError": 0.291, "low": 1.1796, "high": 2.3204},
+    {"column": "4", "sample": 30467, "estimate": 0.358, "standardError": 0.304, "low": -0.2378, "high": 0.9538}
+  ],
+  "creators": [
+    {"response": "yes", "share": 30},
+    {"response": "no", "share": 63},
+    {"response": "unsure", "share": 7}
+  ],
+  "ebay": [
+    {"year": "2022", "netRevenue": 9795, "volume": 73900, "operatingIncome": 2350, "take": 13.25, "operating": 3.18},
+    {"year": "2023", "netRevenue": 10112, "volume": 73206, "operatingIncome": 1941, "take": 13.81, "operating": 2.65},
+    {"year": "2024", "netRevenue": 10283, "volume": 74667, "operatingIncome": 2318, "take": 13.77, "operating": 3.1},
+    {"year": "2025", "netRevenue": 11100, "volume": 79609, "operatingIncome": 2277, "take": 13.94, "operating": 2.86}
+  ],
+  "yahoo": [
+    {"arm": "Half", "exposed": 571222, "ads": 16.69, "p": 0.289, "estimate": 0.221, "standardError": 0.209, "low": -0.189, "high": 0.631},
+    {"arm": "Full", "exposed": 572574, "ads": 33.42, "p": 0.02, "estimate": 0.477, "standardError": 0.204, "low": 0.077, "high": 0.877}
+  ],
+  "o3": [
+    {"period": "2025-04", "inputPrice": 10.0, "outputPrice": 40.0},
+    {"period": "2025-06", "inputPrice": 2.0, "outputPrice": 8.0}
+  ],
+  "nvidia": [
+    {"end": "2022-10-30", "millions": 3833},
+    {"end": "2023-10-29", "millions": 14514},
+    {"end": "2024-10-27", "millions": 30771},
+    {"end": "2025-10-26", "millions": 51215},
+    {"end": "2026-10-25", "millions": 107610}
+  ],
+  "erdos": [
+    {"month": "2025-12", "total": 1128, "statements": 283, "share": 25.1},
+    {"month": "2026-01", "total": 1179, "statements": 352, "share": 29.9},
+    {"month": "2026-02", "total": 1179, "statements": 374, "share": 31.7},
+    {"month": "2026-03", "total": 1183, "statements": 386, "share": 32.6},
+    {"month": "2026-04", "total": 1217, "statements": 407, "share": 33.4},
+    {"month": "2026-05", "total": 1217, "statements": 430, "share": 35.3},
+    {"month": "2026-06", "total": 1217, "statements": 473, "share": 38.9},
+    {"month": "2026-07", "total": 1217, "statements": 509, "share": 41.8},
+    {"month": "2026-08", "total": 1217, "statements": 612, "share": 50.3},
+    {"month": "2026-09", "total": 1221, "statements": 786, "share": 64.4},
+    {"month": "2026-10", "total": 1221, "statements": 997, "share": 81.7},
+    {"month": "2026-11", "total": 1221, "statements": 1025, "share": 83.9}
+  ]
+}

@@ -20,18 +20,16 @@ export function ObservatoryFeature() {
       <div>
         <SectionLabel>{name[lang]}</SectionLabel>
         <h2>{data.name[lang]}</h2>
-        <p className="pub-lead">
-          {
-            term(
-              "Spotify’s catalogue grew roughly fivefold. People spent about the same amount of time listening each month.",
-              "O catálogo do Spotify ficou cerca de cinco vezes maior. O tempo médio de escuta por mês mal mudou.",
-            )[lang]
-          }
-        </p>
+        <p className="pub-lead">{data.description[lang]}</p>
       </div>
       <figure className="chart">
-        <figcaption>Spotify · {data.series[0]?.[lang]}</figcaption>
-        <Horizontal data={data} />
+        <figcaption>{data.legend[lang]}</figcaption>
+        <Horizontal
+          data={{
+            ...data,
+            rows: data.rows.filter((r) => ["2019", "2022", "2025"].includes(r.key)),
+          }}
+        />
       </figure>
       <TextLink href={`/data/${data.slug}`}>
         {term("Explore the data", "Explorar os dados")[lang]}
@@ -65,9 +63,16 @@ export function SourceList({ ids }: { ids: readonly Source[] }) {
     <ul className="sources-list">
       {ids.map((key) => (
         <li key={key}>
-          <SiteLink href={sources[key].url} arrow>
-            {sources[key].title[lang]}
-          </SiteLink>
+          {sources[key].url.startsWith("https://github.com/") ? (
+            <div className="source-record">
+              <span>{sources[key].title[lang]}</span>
+              <IconAction href={sources[key].url} label={sources[key].title[lang]} />
+            </div>
+          ) : (
+            <SiteLink href={sources[key].url} arrow>
+              {sources[key].title[lang]}
+            </SiteLink>
+          )}
         </li>
       ))}
     </ul>
@@ -85,8 +90,8 @@ export function Observatory() {
         title={name[locale]}
         subtitle={
           term(
-            "The numbers we’re using, where they came from and what they can tell us.",
-            "Os números que usamos, de onde vieram e o que dá para concluir com eles.",
+            "Follow a number back to its source. Check our math. Tell us what we missed.",
+            "Siga cada número até a fonte. Confira as contas e conte o que deixamos passar.",
           )[locale]
         }
       />
@@ -170,7 +175,7 @@ function Calculation({ data }: { data: Dataset }) {
               <tr key={row.label.en}>
                 <th scope="row">{row.label[lang]}</th>
                 {row.values.map((v, i) => (
-                  <td key={calc.periods[i]}>{formatNumber(v, lang)}</td>
+                  <td key={calc.periods[i]}>{formatNumber(v, lang, 4)}</td>
                 ))}
               </tr>
             ))}

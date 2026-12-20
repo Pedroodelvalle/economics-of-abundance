@@ -1,6 +1,163 @@
 import { term } from "@/lib/locale";
 
+// New data sources appear with their indicators. The original papers retain their own bibliography.
 export const sources = {
+  industry: {
+    title: term(
+      "World Bank, employment in industry",
+      "Banco Mundial, emprego na indústria",
+    ),
+    url: "https://data.worldbank.org/indicator/SL.IND.EMPL.ZS",
+  },
+  iloModel: {
+    title: term("ILO, how the estimates are made", "OIT, como são feitas as estimativas"),
+    url: "https://ilostat.ilo.org/resources/concepts-and-definitions/ilo-modelled-estimates/",
+  },
+  metr: {
+    title: term(
+      "Becker et al., developer productivity experiment",
+      "Becker e outros, experimento com programadores",
+    ),
+    url: "https://arxiv.org/abs/2507.09089v2",
+  },
+  metrData: {
+    title: term(
+      "METR, released observations and estimator",
+      "METR, observações e cálculo originais",
+    ),
+    url: "https://github.com/METR/Measuring-Early-2025-AI-on-Exp-OSS-Devs/tree/7ff2d7670235f531dff77eff58355bd77392f396",
+  },
+  metrUpdate: {
+    title: term(
+      "METR, what changed in the follow-up",
+      "METR, o que mudou no estudo seguinte",
+    ),
+    url: "https://metr.org/blog/2026-02-24-uplift-update/",
+  },
+  spotifyFinancials: {
+    title: term("Spotify, investor reports by year", "Spotify, relatórios por ano"),
+    url: "https://investors.spotify.com/financials/default.aspx",
+  },
+  netflixFirst: {
+    title: term(
+      "Netflix, viewing report for July–December 2023",
+      "Netflix, audiência de julho a dezembro de 2023",
+    ),
+    url: "https://about.netflix.com/en/news/what-we-watched-the-second-half-of-2023",
+  },
+  netflixLast: {
+    title: term(
+      "Netflix, viewing report for January–June 2026",
+      "Netflix, audiência de janeiro a junho de 2026",
+    ),
+    url: "https://about.netflix.com/en/news/what-we-watched-the-first-half-of-2026",
+  },
+  aces: {
+    title: term(
+      "Allouah et al., simulated shop, pp. 17–18",
+      "Allouah e outros, loja simulada, pp. 17–18",
+    ),
+    url: "https://arxiv.org/pdf/2508.02630v3#page=17",
+  },
+  acesTables: {
+    title: term(
+      "Choice estimates by prompt, tables 12–14",
+      "Estimativas por instrução, tabelas 12 a 14",
+    ),
+    url: "https://arxiv.org/pdf/2508.02630v3#page=49",
+  },
+  presale: {
+    title: term(
+      "Fang et al., pre-sale support, tables C1–C2",
+      "Fang e outros, atendimento antes da venda, tabelas C1 e C2",
+    ),
+    url: "https://arxiv.org/pdf/2510.12049v6#page=42",
+  },
+  ebay2024: {
+    title: term(
+      "eBay, 2024 Form 10-K, items 7 and 8",
+      "eBay, formulário 10-K de 2024, itens 7 e 8",
+    ),
+    url: "https://www.sec.gov/Archives/edgar/data/1065088/000106508825000037/ebay-20241231.htm",
+  },
+  ebay2025: {
+    title: term(
+      "eBay, 2025 Form 10-K, items 7 and 8",
+      "eBay, formulário 10-K de 2025, itens 7 e 8",
+    ),
+    url: "https://www.sec.gov/Archives/edgar/data/1065088/000106508826000027/ebay-20251231.htm",
+  },
+  pew: {
+    title: term(
+      "Pew Research Center, questionnaire and methods, p. 11",
+      "Pew Research Center, questionário e método, p. 11",
+    ),
+    url: "https://www.pewresearch.org/wp-content/uploads/2022/11/online-shopping-methodology-topline.pdf#page=11",
+  },
+  pewReport: {
+    title: term(
+      "Pew Research Center, shopping and social media",
+      "Pew Research Center, compras e redes sociais",
+    ),
+    url: "https://www.pewresearch.org/short-reads/2022/11/21/for-shopping-phones-are-common-and-influencers-have-become-a-factor-especially-for-young-adults/",
+  },
+  adStudy: {
+    title: term(
+      "Johnson, Lewis and Reiley, tables 1 and 2",
+      "Johnson, Lewis e Reiley, tabelas 1 e 2",
+    ),
+    url: "https://www.davidreiley.com/papers/WhenLessIsMore.pdf#page=20",
+  },
+  adCompanion: {
+    title: term(
+      "Companion paper on the same experiment, pp. 10–11",
+      "Análise do mesmo experimento, pp. 10–11",
+    ),
+    url: "https://davidreiley.com/papers/LocationLocationLocation.pdf#page=10",
+  },
+  o3April: {
+    title: term(
+      "OpenAI, archived April prices, section 6.1",
+      "OpenAI, tabela de abril, seção 6.1",
+    ),
+    url: "https://github.com/openai/openai-cookbook/blob/e60a4251bb6e9a4cec1869ae474744d1acbcfb48/examples/partners/model_selection_guide/model_selection_guide.ipynb",
+  },
+  o3June: {
+    title: term("OpenAI, June 10 announcement", "OpenAI, anúncio de 10 de junho"),
+    url: "https://community.openai.com/t/o3-is-80-cheaper-and-introducing-o3-pro/1284925",
+  },
+  o3Model: {
+    title: term("OpenAI, o3 model and pricing", "OpenAI, modelo o3 e preços"),
+    url: "https://developers.openai.com/api/docs/models/o3",
+  },
+  nvidiaEarly: {
+    title: term(
+      "NVIDIA, revenue by market through fiscal Q2 2025",
+      "NVIDIA, receita por mercado até o 2º tri. fiscal de 2025",
+    ),
+    url: "https://s201.q4cdn.com/141608511/files/doc_financials/2025/Q225/Rev_by_Mkt_Qtrly_Trend_Q225.pdf",
+  },
+  nvidiaLate: {
+    title: term(
+      "NVIDIA, revenue by market through fiscal Q3 2027",
+      "NVIDIA, receita por mercado até o 3º tri. fiscal de 2027",
+    ),
+    url: "https://s201.q4cdn.com/141608511/files/doc_financials/2027/Q327/Rev-by-Mkt-Qtrly-Trend-Q327.pdf",
+  },
+  erdosStats: {
+    title: term(
+      "Erdős Problems, definitions and caveats",
+      "Erdős Problems, definições e ressalvas",
+    ),
+    url: "https://github.com/teorth/erdosproblems/blob/77a93b3cd751c80ddd5005cb95a05d356600458e/STATISTICS.md",
+  },
+  erdosHistory: {
+    title: term(
+      "Erdős Problems, dated catalogue history",
+      "Erdős Problems, histórico do catálogo",
+    ),
+    url: "https://github.com/teorth/erdosproblems/blob/77a93b3cd751c80ddd5005cb95a05d356600458e/data/statistics_history.csv",
+  },
   maddison: {
     title: term(
       "Angus Maddison, Growth Accounts, appendix table 1",

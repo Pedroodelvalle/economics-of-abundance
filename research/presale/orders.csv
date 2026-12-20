@@ -1,0 +1,5 @@
+column,treatment,control,n_consumers,order_probability_effect,order_probability_se,order_effect_pp,order_se_pp,order_relative_pct,order_p_label,sales_effect_usd,sales_se_usd,sales_relative_pct,sales_p_label
+1,GenAI Reply,No Service,44614,0.0131,0.00252,1.31,0.252,21.70,<0.01,0.274,0.0970,16.25,<0.01
+2,GenAI Reply,Human Reply,44736,-0.000768,0.00259,-0.0768,0.259,-1.03,unstarred,0.0701,0.0967,3.71,unstarred
+3,GenAI+Human Reply,No Service,30345,0.0175,0.00291,1.75,0.291,28.99,<0.01,0.422,0.115,25.03,<0.01
+4,GenAI+Human Reply,Human Reply,30467,0.00358,0.00304,0.358,0.304,4.82,unstarred,0.218,0.114,11.53,<0.1

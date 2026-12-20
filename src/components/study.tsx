@@ -171,6 +171,17 @@ export function Study() {
       <div className="study-sources" id="references">
         <h2>{term("References", "Referências")[lang]}</h2>
         <SourceList ids={["influence", "demand"]} />
+        <p className="reading-note">
+          {
+            term(
+              "At eBay, revenue per dollar sold rose in 2025 while operating income per dollar fell. The company reports both totals, but cannot tell us which sales would have happened elsewhere.",
+              "Em 2025, a receita do eBay por dólar vendido subiu e o lucro operacional por dólar caiu. Os balanços trazem os dois totais, mas não mostram quais vendas aconteceriam em outro lugar.",
+            )[lang]
+          }{" "}
+          <TextLink href="/data/ebay-distribution">
+            {term("Check eBay’s figures", "Conferir os números do eBay")[lang]}
+          </TextLink>
+        </p>
         <div className="link-row">
           <TextLink href={`${publications.manuscript.path}#gains`}>
             {term("See the math", "Ver as contas")[lang]}

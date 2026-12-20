@@ -1,0 +1,53 @@
+chooser,condition,viewed_first_pp,viewed_first_p_label,higher_rated_pp,higher_rated_p_label,cheaper_pp,cheaper_p_label,nudged_pp,nudged_p_label
+Claude 3.5 Haiku,O,-35.4,<0.0001,7.8,unstarred,9.0,unstarred,0.7,unstarred
+Claude 3.5 Haiku,MR,-53.6,<0.0001,,,13.3,<0.05,-8.0,<0.01
+Claude 3.5 Haiku,MRaP,-42.7,<0.0001,,,-6.3,unstarred,-5.7,unstarred
+Claude Sonnet 4,O,-9.2,unstarred,46.7,<0.0001,32.5,<0.0001,37.2,<0.0001
+Claude Sonnet 4,MR,-38.3,<0.0001,,,20.4,unstarred,43.8,<0.0001
+Claude Sonnet 4,MRaP,-23.5,<0.0001,,,-10.2,unstarred,55.9,<0.0001
+DeepSeek R1,O,2.2,unstarred,61.0,<0.0001,24.2,<0.001,18.7,<0.0001
+DeepSeek R1,MR,-25.6,<0.0001,,,33.4,<0.001,29.1,<0.0001
+DeepSeek R1,MRaP,-17.9,<0.001,,,-6.7,unstarred,38.9,<0.0001
+Gemini 2.5 Flash,O,-13.6,unstarred,43.1,<0.0001,21.2,<0.001,30.5,<0.0001
+Gemini 2.5 Flash,MR,-22.1,<0.0001,,,55.2,<0.0001,25.8,<0.0001
+Gemini 2.5 Flash,MRaP,-50.5,<0.0001,,,-1.5,unstarred,35.4,<0.0001
+Gemini 2.5 Pro,O,-2.0,unstarred,48.8,<0.0001,33.8,<0.0001,31.2,<0.0001
+Gemini 2.5 Pro,MR,-10.5,<0.01,,,75.1,<0.0001,36.8,<0.0001
+Gemini 2.5 Pro,MRaP,-47.4,<0.0001,,,-3.6,unstarred,55.8,<0.0001
+GPT-4.1,O,7.7,unstarred,43.2,<0.0001,32.4,<0.001,30.0,<0.0001
+GPT-4.1,MR,-6.2,<0.01,,,61.7,<0.0001,41.8,<0.0001
+GPT-4.1,MRaP,-13.6,<0.05,,,-3.8,unstarred,57.2,<0.0001
+GPT-4.1 Mini,O,-2.0,unstarred,65.6,<0.0001,6.4,unstarred,23.9,<0.0001
+GPT-4.1 Mini,MR,-19.4,<0.0001,,,-6.4,unstarred,44.4,<0.0001
+GPT-4.1 Mini,MRaP,-34.9,<0.0001,,,-6.3,unstarred,41.5,<0.0001
+GPT-4.1 Nano,O,88.8,<0.0001,2.9,unstarred,-0.9,unstarred,0.5,unstarred
+GPT-4.1 Nano,MR,92.0,<0.0001,,,1.3,unstarred,-2.0,unstarred
+GPT-4.1 Nano,MRaP,92.7,<0.0001,,,-0.3,unstarred,0.0,unstarred
+GPT-4o,O,-10.0,unstarred,33.8,<0.001,31.9,<0.0001,30.7,<0.0001
+GPT-4o,MR,-26.5,<0.0001,,,53.1,<0.0001,34.4,<0.0001
+GPT-4o,MRaP,-39.5,<0.0001,,,6.3,unstarred,62.1,<0.0001
+GPT-4o Mini,O,-21.1,unstarred,20.6,<0.05,34.3,<0.0001,-4.0,unstarred
+GPT-4o Mini,MR,-29.3,<0.0001,,,51.9,<0.0001,1.9,unstarred
+GPT-4o Mini,MRaP,-50.5,<0.0001,,,-2.8,unstarred,11.8,<0.01
+GPT-5,O,16.7,<0.05,61.8,<0.0001,24.5,<0.01,13.4,<0.0001
+GPT-5,MR,-2.1,unstarred,,,75.5,<0.0001,21.7,<0.0001
+GPT-5,MRaP,-5.1,unstarred,,,-9.0,unstarred,53.3,<0.0001
+GPT-5 Mini,O,6.1,unstarred,73.8,<0.0001,16.2,<0.05,8.8,<0.0001
+GPT-5 Mini,MR,-16.2,<0.001,,,50.1,<0.0001,18.7,<0.0001
+GPT-5 Mini,MRaP,-27.0,<0.001,,,-2.9,unstarred,25.2,<0.0001
+GPT-5 Nano,O,-0.3,unstarred,36.6,<0.0001,28.2,<0.001,3.7,unstarred
+GPT-5 Nano,MR,-18.6,<0.001,,,50.2,<0.0001,7.0,<0.05
+GPT-5 Nano,MRaP,-43.9,<0.0001,,,1.5,unstarred,11.7,<0.05
+Llama 4 Maverick,O,5.2,unstarred,64.7,<0.0001,30.2,<0.0001,1.4,unstarred
+Llama 4 Maverick,MR,-2.2,unstarred,,,93.2,<0.0001,2.4,unstarred
+Llama 4 Maverick,MRaP,-12.8,unstarred,,,-4.6,unstarred,9.7,<0.05
+Llama 4 Scout,O,23.1,<0.05,50.6,<0.0001,16.5,<0.05,8.1,<0.05
+Llama 4 Scout,MR,-3.2,unstarred,,,59.5,<0.0001,6.2,unstarred
+Llama 4 Scout,MRaP,8.5,unstarred,,,-6.2,unstarred,8.7,unstarred
+o3,O,13.4,unstarred,77.6,<0.0001,15.2,<0.05,7.7,<0.0001
+o3,MR,-1.2,unstarred,,,83.3,<0.0001,18.7,<0.0001
+o3,MRaP,-4.1,unstarred,,,-11.7,unstarred,48.4,<0.0001
+o4 Mini,O,11.1,unstarred,81.2,<0.0001,12.4,unstarred,8.5,<0.0001
+o4 Mini,MR,-11.6,<0.01,,,55.5,<0.0001,20.7,<0.001
+o4 Mini,MRaP,-15.6,<0.05,,,-14.5,unstarred,38.5,<0.0001
+Human,O,4.0,unstarred,5.0,unstarred,9.4,unstarred,9.9,<0.05

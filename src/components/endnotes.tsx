@@ -16,8 +16,8 @@ export function Disclosure() {
     <p>
       {
         term(
-          "I founded Conty, where we help companies work with creators. If distribution becomes more valuable, my company could benefit. We use no private customer data here. AI helped us write, edit, translate and illustrate these pages.",
-          "Fundei a Conty, onde ajudamos empresas a trabalhar com criadores. Se a distribuição ganhar valor, minha empresa pode se beneficiar. Não usamos dados privados de clientes aqui. Usamos IA para escrever, revisar, traduzir e ilustrar estas páginas.",
+          "I founded Conty, where we help companies work with creators. If distribution becomes more valuable, my company could benefit. We use no private customer data here. We used AI to help write, translate and illustrate these pages, find sources and check the calculations.",
+          "Fundei a Conty, onde ajudamos empresas a trabalhar com criadores. Se a distribuição ganhar valor, minha empresa pode se beneficiar. Não usamos dados privados de clientes aqui. Usamos IA para escrever, traduzir e ilustrar estas páginas, buscar fontes e conferir os cálculos.",
         )[lang]
       }
     </p>
@@ -53,8 +53,8 @@ export function Endnotes({ essay }: { essay: boolean }) {
         <p>
           {
             term(
-              "The historical employment chart covers the United States. Worldwide claims require separate data. Spotify’s catalogue and listening estimates end in different years. Omdia dates YouTube’s catalogue count to December 2025 and leaves the exact watch-time window unspecified.",
-              "O gráfico histórico de emprego cobre os Estados Unidos. Afirmações globais exigem séries próprias. As estimativas de catálogo e de consumo do Spotify terminam em anos diferentes. A Omdia data a contagem do catálogo do YouTube em dezembro de 2025 e não especifica o período exato de medição da audiência.",
+              "We keep the US and world employment estimates separate. Our Spotify figures measure playback per active account. The older catalogue estimates use different definitions, and the public YouTube report leaves the viewing period unclear.",
+              "Mantemos separadas as estimativas de emprego dos Estados Unidos e do mundo. No Spotify, medimos horas de reprodução por conta ativa. As antigas estimativas do catálogo usam definições diferentes. O relatório público sobre o YouTube deixa em aberto o período da audiência.",
             )[lang]
           }
         </p>

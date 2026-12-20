@@ -190,6 +190,15 @@
   font: 400 15px / 1.65 var(--sans);
   color: var(--muted);
 }
+.prose p.reading-note,
+.study-sources .reading-note {
+  font: 410 15px / 1.6 var(--sans);
+  color: var(--muted);
+  margin: 18px 0 30px;
+}
+.reading-note a {
+  color: var(--green);
+}
 .article-art {
   margin-block: 52px;
   margin-inline: clamp(-110px, 50% - 45vw, 0px);

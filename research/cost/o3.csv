@@ -1,0 +1,3 @@
+period,model_snapshot,input_usd_per_million_tokens,output_usd_per_million_tokens,source_url
+2025-04,o3-2025-04-16,10.00,40.00,https://raw.githubusercontent.com/openai/openai-cookbook/e60a4251bb6e9a4cec1869ae474744d1acbcfb48/examples/partners/model_selection_guide/model_selection_guide.ipynb
+2025-06,o3-2025-04-16,2.00,8.00,https://community.openai.com/t/o3-is-80-cheaper-and-introducing-o3-pro/1284925
