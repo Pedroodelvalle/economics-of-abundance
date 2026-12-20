@@ -1,0 +1,225 @@
+import { ArrowLeft, ArrowRight, Download, Plus } from "lucide-react";
+import { useState } from "react";
+import { type Dataset, datasetBySlug, datasets } from "@/content/datasets";
+import { type Source, sources } from "@/content/sources";
+import { formatNumber, localize, term } from "@/lib/locale";
+import { publicFile } from "@/lib/paths";
+import { revealReading, revealSection } from "@/lib/reveal";
+import { newIssue } from "@/lib/site";
+import { Chart, Horizontal } from "./chart";
+import { IconAction } from "./icon-action";
+import { PageHeading, SectionLabel, SiteLink, TextLink, useLocale } from "./ui";
+
+const name = term("Data", "Dados");
+export function ObservatoryFeature() {
+  const lang = useLocale();
+  const data = datasetBySlug("spotify-supply");
+  if (!data) throw new Error("Missing featured indicator");
+  return (
+    <section className="section wrap data-feature" ref={revealSection}>
+      <div>
+        <SectionLabel>{name[lang]}</SectionLabel>
+        <h2>{data.name[lang]}</h2>
+        <p className="pub-lead">
+          {
+            term(
+              "Spotify’s catalogue grew roughly fivefold. People spent about the same amount of time listening each month.",
+              "O catálogo do Spotify ficou cerca de cinco vezes maior. O tempo médio de escuta por mês mal mudou.",
+            )[lang]
+          }
+        </p>
+      </div>
+      <figure className="chart">
+        <figcaption>Spotify · {data.series[0]?.[lang]}</figcaption>
+        <Horizontal data={data} />
+      </figure>
+      <TextLink href={`/data/${data.slug}`}>
+        {term("Explore the data", "Explorar os dados")[lang]}
+      </TextLink>
+    </section>
+  );
+}
+
+export function SuggestIndicator() {
+  const lang = useLocale();
+  const url = newIssue(
+    term("Indicator proposal", "Proposta de indicador")[lang],
+    term(
+      "What should we measure and why?\n\nPublic data source, period, geography and units\n\nProposed calculation and limitations\n\nRelevant interests and preferred credit",
+      "O que devemos medir e por quê?\n\nFonte pública, período, local e unidades\n\nCálculo proposto e limitações\n\nInteresses relevantes e crédito desejado",
+    )[lang],
+  );
+  return (
+    <IconAction
+      href={url}
+      label={term("Suggest an indicator", "Sugerir um indicador")[lang]}
+    >
+      <Plus aria-hidden="true" />
+    </IconAction>
+  );
+}
+
+export function SourceList({ ids }: { ids: readonly Source[] }) {
+  const lang = useLocale();
+  return (
+    <ul className="sources-list">
+      {ids.map((key) => (
+        <li key={key}>
+          <SiteLink href={sources[key].url} arrow>
+            {sources[key].title[lang]}
+          </SiteLink>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export function Observatory() {
+  const locale = useLocale();
+  const [index, setIndex] = useState(0);
+  const current = datasets[index];
+  if (!current) return null;
+  return (
+    <>
+      <PageHeading
+        title={name[locale]}
+        subtitle={
+          term(
+            "The numbers we’re using, where they came from and what they can tell us.",
+            "Os números que usamos, de onde vieram e o que dá para concluir com eles.",
+          )[locale]
+        }
+      />
+      <section className="section wrap observatory">
+        <div className="data-explorer">
+          <div className="indicator-picker">
+            <SectionLabel>{term("Indicators", "Indicadores")[locale]}</SectionLabel>
+            <SuggestIndicator />
+            <div className="indicator-list">
+              {datasets.map((item, i) => (
+                <button
+                  type="button"
+                  key={item.slug}
+                  aria-pressed={index === i}
+                  onClick={() => setIndex(i)}
+                >
+                  <span>{item.topic[locale]}</span>
+                  {index === i && (
+                    <ArrowRight size={19} strokeWidth={1.5} aria-hidden="true" />
+                  )}
+                </button>
+              ))}
+            </div>
+            <select
+              aria-label={term("Select an indicator", "Escolher indicador")[locale]}
+              value={index}
+              onChange={(e) => setIndex(Number(e.currentTarget.value))}
+            >
+              {datasets.map((d, i) => (
+                <option key={d.slug} value={i}>
+                  {d.topic[locale]}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div className="chart-wrap">
+            <Chart key={current.slug} data={current} context="explorer" />
+            <p>{current.description[locale]}</p>
+          </div>
+        </div>
+      </section>
+      <noscript>
+        <section className="wrap section data-index">
+          <h2>{term("All indicators", "Todos os indicadores")[locale]}</h2>
+          {datasets.map((item) => (
+            <SiteLink key={item.slug} href={`/data/${item.slug}`}>
+              <h3>{item.name[locale]}</h3>
+              <span>{item.question[locale]}</span>
+              <small>{item.period[locale]}</small>
+              <ArrowRight strokeWidth={1.5} size={22} aria-hidden="true" />
+            </SiteLink>
+          ))}
+        </section>
+      </noscript>
+    </>
+  );
+}
+
+function Calculation({ data }: { data: Dataset }) {
+  const lang = useLocale();
+  const calc = data.calculation;
+  if (!calc) return null;
+  return (
+    <details className="calculation">
+      <summary>{calc.title[lang]}</summary>
+      <div className="table-scroll">
+        <table>
+          <caption className="sr-only">{calc.title[lang]}</caption>
+          <thead>
+            <tr>
+              <th scope="col">{term("Measure", "Medida")[lang]}</th>
+              {calc.periods.map((year) => (
+                <th key={year} scope="col">
+                  {year}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {calc.rows.map((row) => (
+              <tr key={row.label.en}>
+                <th scope="row">{row.label[lang]}</th>
+                {row.values.map((v, i) => (
+                  <td key={calc.periods[i]}>{formatNumber(v, lang)}</td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p>{calc.note[lang]}</p>
+      <a
+        className="text-link with-arrow"
+        download={`${data.slug}-inputs.${lang}.csv`}
+        href={publicFile(localize(`/data/${data.slug}-inputs.csv`, lang))}
+      >
+        <Download size={15} aria-hidden="true" />
+        {term("Download calculation inputs", "Baixar dados do cálculo")[lang]} (CSV)
+      </a>
+    </details>
+  );
+}
+
+export function Indicator({ data }: { data: Dataset }) {
+  const locale = useLocale();
+  return (
+    <article className="indicator wrap">
+      <header>
+        <SiteLink className="eyebrow back-link" href="/data">
+          <ArrowLeft size={16} strokeWidth={1.5} aria-hidden="true" />
+          {name[locale]}
+        </SiteLink>
+        <h1>{data.name[locale]}</h1>
+        <p className="lead">{data.description[locale]}</p>
+      </header>
+      <Chart data={data} key={`chart-${data.slug}`} context="indicator" />
+      <div className="notes" key={`notes-${data.slug}`} ref={revealReading}>
+        <section>
+          <h2>{term("Methodology", "Metodologia")[locale]}</h2>
+          <div>
+            <p>{data.method[locale]}</p>
+            <Calculation data={data} />
+          </div>
+        </section>
+        <section>
+          <h2>{term("Limitations", "Limitações")[locale]}</h2>
+          <p>{data.limitations[locale]}</p>
+        </section>
+        <section>
+          <h2>{term("Sources", "Fontes")[locale]}</h2>
+          <SourceList ids={data.sources} />
+        </section>
+      </div>
+    </article>
+  );
+}

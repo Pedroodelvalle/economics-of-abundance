@@ -1,0 +1,34 @@
+{
+  "files": {
+    "includes": [
+      "src/**",
+      "scripts/**",
+      "*.ts",
+      "biome.json",
+      "tsconfig.json",
+      "package.json",
+      "!**/routeTree.gen.ts",
+      "!!src/content/archive",
+      "!!**/dist",
+      "!!**/dist-ssr",
+      "!!**/node_modules"
+    ]
+  },
+  "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
+  "formatter": {
+    "enabled": true,
+    "indentStyle": "space",
+    "indentWidth": 2,
+    "lineWidth": 92
+  },
+  "css": { "parser": { "tailwindDirectives": true } },
+  "assist": { "actions": { "source": { "organizeImports": "on" } } },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "preset": "recommended",
+      "style": { "noDescendingSpecificity": "off" },
+      "suspicious": { "noExplicitAny": "error" }
+    }
+  }
+}

@@ -1,0 +1,127 @@
+/* Same ease as Conty's opening, with less travel for reading. */
+@keyframes rise {
+  from {
+    opacity: var(--enter-opacity, 0.38);
+    transform: translateY(var(--enter-y, 10px));
+  }
+}
+@keyframes ink-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes open-panel {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.985);
+  }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  :root {
+    --ease-reveal: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .hero h1,
+  .page-heading,
+  .article-title,
+  .indicator > header {
+    --enter-opacity: 0.65;
+    --enter-y: 8px;
+    animation: rise 650ms var(--ease-reveal) backwards;
+  }
+  .hero .lead,
+  .article-meta {
+    animation: rise 650ms var(--ease-reveal) 65ms backwards;
+  }
+  .hero > figure {
+    --enter-opacity: 0.7;
+    --enter-y: 12px;
+    animation: rise 780ms var(--ease-reveal) 110ms backwards;
+  }
+  .section-in {
+    --enter-opacity: 0.5;
+    --enter-y: 12px;
+    animation: rise 640ms var(--ease-reveal) backwards;
+  }
+  /* Finish the entrance in the bottom sixth of the window. Once in the
+     reading area a paragraph keeps its original type, position and contrast. */
+  .reading-in:not(:target, :focus-within) {
+    --enter-y: 10px;
+    --enter-opacity: 0.65;
+    animation: rise 540ms var(--ease-reveal) backwards;
+  }
+  @supports (animation-timeline: view()) and (animation-range: entry 0% cover 16%) {
+    .reading-in:not(:target, :focus-within) {
+      animation-duration: auto;
+      animation-timing-function: ease-out;
+      animation-timeline: view();
+      animation-range: entry 0% cover 16%;
+    }
+  }
+  .dropdown[open] .dropdown-panel,
+  .article-contents[open] nav {
+    transform-origin: top left;
+    animation: open-panel 210ms var(--ease-reveal);
+  }
+  :is(.languages, .mobile-nav)[open] .dropdown-panel {
+    transform-origin: top right;
+  }
+  .article-contents[open] .dropdown-panel {
+    transform-origin: top center;
+  }
+  .cite-dialog[open],
+  .lightbox[open] img {
+    --enter-y: 6px;
+    animation: rise 300ms var(--ease-reveal);
+  }
+  dialog[open]::backdrop {
+    animation: ink-in 180ms ease-out;
+  }
+  .chart-wrap > .chart {
+    --enter-y: 4px;
+    --enter-opacity: 0.65;
+    animation: rise 280ms var(--ease-reveal);
+  }
+  .icon-action::after {
+    animation: ink-in 140ms ease-out 160ms backwards;
+  }
+  .icon-action:focus-visible::after {
+    animation-delay: 0ms;
+  }
+  .icon-action svg,
+  .question-line svg,
+  .publication-row > svg,
+  .next-reading svg {
+    transition: transform 280ms var(--ease-reveal);
+  }
+  .icon-action:active svg {
+    transform: scale(0.9);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .question-line:hover svg,
+    .publication-row:hover > svg,
+    .next-reading h2 a:hover svg {
+      transform: translateX(4px);
+    }
+    .modes .icon-action:hover svg {
+      transform: translate(2px, -2px);
+    }
+    .cover img {
+      transition: transform 900ms var(--ease-reveal);
+    }
+    .cover:hover img {
+      transform: scale(1.012);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body *,
+  body *::before,
+  body *::after,
+  .with-arrow svg,
+  .cover .expand,
+  .dropdown summary > svg {
+    transition-duration: 0s;
+    scroll-behavior: auto;
+  }
+}

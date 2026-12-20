@@ -1,0 +1,90 @@
+.icon-action {
+  display: inline-grid;
+  place-items: center;
+  position: relative;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  line-height: 1;
+  color: var(--text);
+}
+.icon-action .lucide {
+  width: 19px;
+  height: 19px;
+  stroke-width: 1.65;
+}
+.icon-action:focus-visible {
+  outline-offset: 1px;
+  color: var(--green);
+}
+.icon-action:active {
+  background: #e6eadf;
+}
+@media (pointer: coarse) {
+  .icon-action:not(.repo-link) {
+    width: 44px;
+    height: 44px;
+  }
+}
+@media screen {
+  .icon-action::after {
+    content: attr(aria-label);
+    position: absolute;
+    z-index: 8;
+    display: none;
+    bottom: calc(100% + 6px);
+    left: 50%;
+    translate: -50%;
+    width: max-content;
+    max-width: min(240px, 80vw);
+    padding: 7px 11px;
+    font: 460 12.5px / 1.35 var(--sans);
+    letter-spacing: -0.01em;
+    text-align: center;
+    text-wrap: balance;
+    background: var(--ink);
+    color: var(--paper);
+    border-radius: 6px;
+    pointer-events: none;
+  }
+  .icon-action:focus-visible::after {
+    display: block;
+  }
+  .masthead .icon-action::after {
+    top: calc(100% + 6px);
+    bottom: auto;
+  }
+  :is(.detailed, .study, .indicator) .icon-action::after,
+  :is(.profile, .footer-links) .icon-action:first-child::after {
+    left: 0;
+    translate: 0;
+  }
+  :is(.footer-links, .contribution-note, .page-heading) .icon-action:last-child::after,
+  .indicator-picker .icon-action::after,
+  .modes .icon-action::after {
+    left: auto;
+    right: 0;
+    translate: 0;
+  }
+  @media (max-width: 700px) {
+    .article-tools .icon-action::after {
+      top: calc(100% + 2px);
+      bottom: auto;
+    }
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .icon-action:hover {
+    color: var(--green);
+    background: var(--wash);
+  }
+  .icon-action:hover::after {
+    display: block;
+  }
+}
+@media screen {
+  .icon-action[data-dismissed]::after {
+    display: none;
+  }
+}

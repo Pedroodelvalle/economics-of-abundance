@@ -1,0 +1,28 @@
+@import "tailwindcss";
+@import "@fontsource-variable/newsreader/standard.css";
+@import "@fontsource-variable/newsreader/standard-italic.css";
+@import "@fontsource-variable/inter";
+@import "./base.css";
+@import "./actions.css";
+@import "./navigation.css";
+@import "./home.css";
+@import "./research.css";
+@import "./data.css";
+@import "./article.css";
+@import "./community.css";
+@import "./motion.css";
+
+/* Keep navigation, reading, methodology and downloads usable in a static reader. */
+@media (scripting: none) {
+  .article-tools button,
+  .indicator-picker,
+  .chart .toggle-group,
+  .hit-target,
+  .calculator input,
+  .calculator-foot button {
+    display: none;
+  }
+  .data-explorer {
+    display: block;
+  }
+}

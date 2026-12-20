@@ -33,3 +33,5 @@ This conceptual paper proposes five empirical tests. It reports no original expe
 Pedro Del Valle founded Conty, a company that helps businesses work with creators. The author has a commercial interest in the distribution hypothesis. This draft uses no private customer data. AI tools assisted with drafting, translation, editing and the archived illustrations.
 
 [Contribution guidelines](CONTRIBUTING.md) · [Original essay, December 2026](https://github.com/Pedroodelvalle/economics-of-abundance/tree/f9744af2f17e6ff6d29759db0b94274f4989efdc)
+
+[Website](https://pedroodelvalle.github.io/economics-of-abundance/) · [Site em português](https://pedroodelvalle.github.io/economics-of-abundance/pt/) · [Website development and data publishing](SITE.md)
