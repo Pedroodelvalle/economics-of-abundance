@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { mkdir, readFile } from "node:fs/promises";
-import { resolve, sep } from "node:path";
+import { createServer } from "node:http";
+import { extname, resolve, sep } from "node:path";
 import axe from "axe-core";
 import { chromium, type Page } from "playwright-core";
 import { datasets } from "../src/content/datasets";
@@ -12,11 +13,11 @@ import { publicPaths } from "../src/lib/metadata";
 import { pageUrl } from "../src/lib/paths";
 import { repo } from "../src/lib/site";
 
-// Exercise the actual release files at their project subpath without a dev server.
-// Every HTTP request is intercepted. No interaction with external sites is necessary.
-const origin = process.env.VITE_SITE_URL;
+// Serve only the compiled directory for this test on the Actions runner.
+// Chrome downloads use the browser's network stack outside Playwright's route interception.
+const origin = process.env.VITE_SITE_URL ?? "";
 assert(origin);
-const { origin: host, pathname: prefix } = new URL(origin);
+const { pathname: prefix } = new URL(origin);
 assert(prefix.length > 1 && !prefix.endsWith("/"));
 const directory = resolve("dist");
 const output = resolve("pages-check");
@@ -25,12 +26,50 @@ const browser = await chromium.launch({ channel: "chrome", headless: true });
 const errors = new Set<string>();
 const desktop = { width: 1440, height: 960 };
 const mobile = { width: 375, height: 812 };
-const address = (path: string) => pageUrl(origin, path);
+const media: Record<string, string> = {
+  ".html": "text/html; charset=utf-8",
+  ".js": "text/javascript",
+  ".css": "text/css",
+  ".csv": "text/csv; charset=utf-8",
+  ".webp": "image/webp",
+  ".jpg": "image/jpeg",
+  ".svg": "image/svg+xml",
+  ".woff2": "font/woff2",
+};
+const server = createServer(async (req, res) => {
+  try {
+    const path = decodeURIComponent(new URL(req.url ?? "/", "http://127.0.0.1").pathname);
+    assert(path.startsWith(`${prefix}/`));
+    const target = resolve(
+      directory,
+      path.slice(prefix.length + 1),
+      path.endsWith("/") ? "index.html" : "",
+    );
+    assert(target.startsWith(directory + sep));
+    const body = await readFile(target);
+    res.writeHead(200, {
+      "Content-Type": media[extname(target)] ?? "application/octet-stream",
+      "Content-Length": body.length,
+    });
+    res.end(body);
+  } catch {
+    errors.add(`Missing release file: ${req.url}`);
+    res.writeHead(404).end();
+  }
+});
+await new Promise<void>((ok, reject) => {
+  server.once("error", reject).listen(0, "127.0.0.1", ok);
+});
+const bound = server.address();
+assert(bound && typeof bound !== "string");
+const host = `http://127.0.0.1:${bound.port}`;
+const address = (path: string) => pageUrl(host + prefix, path);
 
 async function openPage(width: typeof desktop, scripting = true) {
   const page = await browser.newPage({
     viewport: width,
     serviceWorkers: "block",
+    acceptDownloads: true,
     javaScriptEnabled: scripting,
     reducedMotion: "reduce",
   });
@@ -39,29 +78,9 @@ async function openPage(width: typeof desktop, scripting = true) {
   page.on("console", (m) => {
     if (m.type() === "error") errors.add(`${page.url()} · ${m.text()}`);
   });
-  await page.route("**/*", async (route) => {
-    const url = new URL(route.request().url());
-    const relative = decodeURIComponent(url.pathname.slice(prefix.length + 1));
-    const file = resolve(
-      directory,
-      relative,
-      url.pathname.endsWith("/") ? "index.html" : "",
-    );
-    if (
-      url.origin !== host ||
-      !url.pathname.startsWith(`${prefix}/`) ||
-      !file.startsWith(directory + sep)
-    ) {
-      errors.add(`Request outside project: ${url.href}`);
-      await route.abort();
-      return;
-    }
-    try {
-      await route.fulfill({ path: file });
-    } catch {
-      if (!page.isClosed()) errors.add(`Missing release file: ${url.href}`);
-      await route.abort().catch(() => {});
-    }
+  page.on("request", (request) => {
+    if (request.url().startsWith("http") && !request.url().startsWith(`${host}${prefix}/`))
+      errors.add(`Request outside project: ${request.url()}`);
   });
   return page;
 }
@@ -85,7 +104,7 @@ async function layout(page: Page, path: string) {
   }));
   assert.equal(state.lang, language[localeOf(path)], path);
   assert.equal(state.headings, 1, path);
-  assert.equal(state.canonical, address(path), path);
+  assert.equal(state.canonical, pageUrl(origin, path), path);
   assert(
     state.width <= state.viewport,
     `${path} overflows by ${state.width - state.viewport}px`,
@@ -290,5 +309,7 @@ try {
   await check();
 } finally {
   if (errors.size) console.error([...errors].slice(0, 12));
+  server.close();
+  server.closeAllConnections();
   await browser.close();
 }
