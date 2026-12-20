@@ -157,7 +157,8 @@ function Calculation({ data }: { data: Dataset }) {
   return (
     <details className="calculation">
       <summary>{calc.title[lang]}</summary>
-      <div className="table-scroll">
+      {/* biome-ignore lint/a11y/noNoninteractiveTabindex: Allow keyboard scrolling inside wide calculations. */}
+      <section className="table-scroll" aria-label={calc.title[lang]} tabIndex={0}>
         <table>
           <caption className="sr-only">{calc.title[lang]}</caption>
           <thead>
@@ -181,7 +182,7 @@ function Calculation({ data }: { data: Dataset }) {
             ))}
           </tbody>
         </table>
-      </div>
+      </section>
       <p>{calc.note[lang]}</p>
       <a
         className="text-link with-arrow"

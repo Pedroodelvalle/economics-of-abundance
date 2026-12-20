@@ -78,7 +78,7 @@
   margin-inline: auto;
   padding-top: 36px;
 }
-.notes section {
+.notes > section {
   padding-block: 28px;
 }
 .notes h2 {
@@ -105,6 +105,12 @@
 }
 .calculation .table-scroll {
   margin: 18px 0;
+  padding-block: 0;
+  overscroll-behavior-inline: contain;
+}
+.table-scroll:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
 }
 .calculation th:first-child {
   position: sticky;
@@ -677,7 +683,7 @@
   .data-index span {
     font-size: 15px;
   }
-  .notes section {
+  .notes > section {
     padding-block: 19px;
   }
   .notes section p {

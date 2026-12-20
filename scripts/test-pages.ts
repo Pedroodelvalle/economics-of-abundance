@@ -210,6 +210,14 @@ async function check() {
         await readFile(`dist${href.slice(prefix.length)}.csv`, "utf8"),
         csvFor(d, lang),
       );
+      if (d.slug === "netflix-attention") {
+        const [download] = await Promise.all([
+          page.waitForEvent("download"),
+          chart.locator("a[download]").click(),
+        ]);
+        assert.equal(await download.failure(), null);
+        assert.equal(await readFile(await download.path(), "utf8"), csvFor(d, lang));
+      }
       if (d.calculation) {
         assert.equal(
           await readFile(`dist${href.slice(prefix.length)}-inputs.csv`, "utf8"),
@@ -238,6 +246,20 @@ async function check() {
           if (await calc.count()) {
             await calc.click();
             await layout(page, p);
+            const scroller = page.locator(".calculation .table-scroll");
+            if (await scroller.evaluate((el) => el.scrollWidth > el.clientWidth + 1)) {
+              await page.keyboard.press("Tab");
+              assert(await scroller.evaluate((el) => el === document.activeElement), p);
+              await page.keyboard.press("ArrowRight");
+              await page.waitForFunction(
+                () =>
+                  (document.querySelector(".calculation .table-scroll")?.scrollLeft ?? 0) >
+                  0,
+              );
+              await scroller.evaluate((el) => {
+                el.scrollLeft = 0;
+              });
+            }
             await accessibility(page);
             if (p.endsWith("/data/netflix-attention")) {
               await page.locator(".calculation").scrollIntoViewIfNeeded();
