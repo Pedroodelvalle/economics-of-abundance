@@ -2,7 +2,9 @@
 
 [Research note](choice.md) · [Texto em português](choice.pt-BR.md) · [Test design and estimands](protocol.md) · [Open question 03](../../hypotheses.md#agents)
 
-Version 0.1, 20 December 2026. A critical selection of evidence for the project’s distribution hypothesis. This is an exploratory reading, without peer review or a claim of systematic coverage. We asked which steps people delegate, how well a model represents them, what social motives could survive automation and when the underlying assumption of human demand might fail.
+Version 0.2, 20 December 2026. A critical selection of evidence for the project’s distribution hypothesis. This is an exploratory reading, without peer review or a claim of systematic coverage. We asked which steps people delegate, how well a model represents them, what social motives could survive automation and when the underlying assumption of human demand might fail.
+
+[Previous edition](https://github.com/Pedroodelvalle/economics-of-abundance/tree/d40490015630dd7eb2f0d68e548a69c7b6350d9f/research/agency) · This update adds a real trading pilot, two tests of preference matching, the recipient’s view of AI assistance and two panels on all-cause extinction. We retained the first food-choice example below and now lead with a comparison anyone can repeat.
 
 ## Trace a claim
 
@@ -10,18 +12,26 @@ Version 0.1, 20 December 2026. A critical selection of evidence for the project�
 |---|---|---|---|
 | Would people delegate a purchase? | [US adults, September 2026](../ccia/) | All printed cells in three figures, the group definitions and rounding. Separate comfort from reported use and trust. | Transaction history, individual overlap and unrestricted authorization. |
 | Is refusal an option? | [Brazilian consumers, March 2026](../brazil/) | The “never” option, the question described in the caption and the full reported base. | Exact Portuguese wording, individual weights and subsequent purchases. |
+| Can agents already settle on trades? | [Project Deal](../deal/) | Participant instructions, the consequential run and simulated markets in the company report. | The number invited, veto rights, a transaction ledger and verified deliveries. |
+| Would a profile beat a simple guess? | [Product choices](../twins/) | Nine menus, 501 participants, the authors’ predicted choices and independent comparisons with peers. | Unprompted choices in stores, welfare and repeatability. |
 | Would the agent pick my product? | [Califano & Caracciolo (2026)](https://doi.org/10.1016/j.foodqual.2026.105930) | Matched tasks and the reported endpoints in §3.1, documented below. | An individual’s willingness to delegate or keep the choice. |
 | Can a seller influence a buyer through the assistant? | [Book selection](../salvi/) | Both relevant contrasts, five model strata, arithmetic and source tables from a preregistered preprint. | Own-money sales, individual data and long-term effects. |
 | Is outside advice welcome for a gift? | [UK gift studies](../gifts/) | All five pairs of published descriptive means, dispersions and sample flows. | Behavior at checkout and recipient satisfaction. |
+| Does authorship matter to a recipient? | [Feeling heard](../heard/) | Six ratings per person and all four combinations of true and attributed authorship. | Lasting effects in a close relationship. |
 | Which relationships come to mind? | [Pew’s open responses](../ties/) | Two full topic tables and the rankings across 19 topics, with the Italian tie at published precision. | The value of relationships over centuries or in every society. |
 | Do people pay for a visible distinction? | [Indonesian credit cards](../status/) | Replication of acceptance shares, effects and uncertainty from the public experiment files. | Which motive drove each decision. The bank’s transaction logs are private. |
 | Can other people’s adoption increase the value of AI? | [Parents’ choices](../peer-ai/) | Five experiments, including two independent-arm comparisons. We recalculated values and contrasts. | Actual purchases and sustained use by teenagers. |
 | Are people still driving consumption? | [World expenditure](../consumption/) | Two World Bank exports of the same aggregates, 55 common years. | Who initiated, ranked or vetoed a purchase. |
+| How likely did people consider extinction itself? | [Two US panels](../extinction/) | Recomputed quartiles from both sets of responses. All causes, 100 years starting in each survey year. | The physical risk and what fraction is attributable to AI. |
 | How might we lose control? | [XPT](../xpt/) and [2023 ESPAI](../grace/) | Event definitions, samples, individual probability judgments, middle ranks and spread. | The chance of literal extinction alone or of humanity surviving with little power. |
 
 These observations have different units, incentives, populations and time horizons. Reading them together suggests hypotheses. We calculate no combined willingness score, conversion rate or probability of human survival.
 
 ## Preference matching
+
+Our [reanalysis of Peng and colleagues](../twins/) asks two questions. How often would the most popular product among everyone else have matched the person? How often would a prediction for a different person on the same menu have matched? Each comparison excludes the participant’s own vote or prediction. Neither was preregistered. The model has a small descriptive lead over popularity in the binary choice and falls behind on both three-item tasks. The peer benchmarks use knowledge a seller might lack before launch. We cannot use their results to predict spending.
+
+### A separate food-choice comparison
 
 Califano and Caracciolo, *Food Quality and Preference*, 142, 105930. [Journal record](https://doi.org/10.1016/j.foodqual.2026.105930) · [Naples repository](https://www.iris.unina.it/handle/11588/1047011) · [Full article, §§2.1, 2.2, 3.1 and Figure 2](https://www.researchgate.net/publication/403487937_Do_large_language_models_shop_like_people_Comparing_GPT_and_human_food_choices_using_discrete_choice_experiments) · [Author’s summary](https://www.agecon.org/fc/research/do-large-language-models-shop-like-people/).
 
@@ -36,6 +46,8 @@ Both percentages are published descriptive results checked against the full text
 - Persistent social needs could increase reliance on AI if peers adopt or the tool can find a rare gift. They provide no logical guarantee that relationships retain a price premium, that a particular distributor keeps its margins or that a buyer can exercise authority. Historical accounts are theories, with no longitudinal proof of immutable preferences here.
 
 ## Scope of the forecast comparisons
+
+The [US panels](../extinction/) asked how likely permanent human extinction from any cause was over the next 100 years. They specified that no human would ever live again. We report these judgments separately from the two AI-specific sources below. The archived methods describe an unresolved recruitment count and a secondary tabulation we withheld.
 
 The XPT question includes near-extinction and a causal link to AI by the end of 2100. The author survey combines extinction and comparably severe permanent disempowerment. Its horizons are listed for each wording. Its sample is selected by publication and response, while tournament participants were recruited differently. These are elicited beliefs. We neither assign probabilities to the scenarios in the note nor infer a chance of extinction from shopping behavior.
 
@@ -55,6 +67,12 @@ At any stated horizon, consider species survival first. Conditional on survival,
 | Human extinction | Human final demand and the value of reaching human buyers cease to be the objects of this study. | Distinguish literal extinction from the operational near-extinction threshold in a forecast. |
 
 [Gradual Disempowerment](https://arxiv.org/abs/2501.16946) develops an institutional pathway as a hypothesis. The [International AI Safety Report 2026, pp. 77–78](https://internationalaisafetyreport.org/sites/default/files/2026-02/international-ai-safety-report-2026.pdf#page=77) considers loss of control and the range of expert views. Control can vary across people and over time. Survival, permanent autonomous control, assisted agency and an unequal society are not four mutually exclusive events. A probability for one cannot yield the others by subtraction.
+
+## What we left out
+
+[Project Swap](https://www.anthropic.com/research/project-swap) involved actual book exchanges. We could not reproduce the denominator for the pairwise agreement score from the sample sizes and list lengths in footnotes 2 and 4 and the [appendix, section E](https://assets.claude.com/7dcd7d8de6e132048f391f5201439c5e11b9fb2c.pdf#page=10). The ordering exercise included books selected by the market and a trading rule. It cannot tell us how many people would authorize a purchase from their own accounts.
+
+Research on [electricity switching](https://doi.org/10.1016/j.enpol.2022.112855) and [paid investment decisions](https://www.felixholzmeister.com/resources/articles/holzmeister_etal_2023.pdf) helps define alternatives. We have no comparable open count of eligible shoppers who could delegate both product selection and spending to a generative AI assistant. We excluded both from the indicators.
 
 ## Verification
 

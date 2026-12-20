@@ -1,0 +1,2 @@
+study,country,field_month,event,cause,horizon_years,recruited,excluded,n,below_5,equal_5,above_5,median_pct,article
+2,US,2024-03,permanent_human_extinction,all_causes,100,258,7,251,97,36,118,5,https://doi.org/10.1038/s41598-026-39070-w

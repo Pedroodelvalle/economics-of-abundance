@@ -1,6 +1,6 @@
 # Quem decide o que a gente compra?
 
-The Economics of Abundance · Nota de pesquisa · v0.1 · 20 de dezembro de 2026
+The Economics of Abundance · Nota de pesquisa · v0.2 · 20 de dezembro de 2026
 
 [English](choice.md) · [Fontes e métodos](README.md) · [Proposta de teste](protocol.md)
 
@@ -24,11 +24,19 @@ Até na última opção alguém define as regras. Em outra pergunta, 13% escolhe
 
 No Brasil, [a PYMNTS perguntou a 2.273 consumidores](https://www.pymnts.com/wp-content/uploads/2026/08/PYMNTS-Intelligence-Global-Digital-Shopping-Index-Brazil-Edition-August-2026.pdf#page=18) até quanto deixariam um agente gastar sem supervisão. Em março de 2026, 32% responderam “nunca”. A Visa Acceptance Solutions apoiou o estudo. Como a pergunta brasileira trata de um teto de gastos, os dois levantamentos não permitem dizer qual país está mais disposto a delegar.
 
+No [Project Deal](https://www.anthropic.com/features/project-deal), 69 funcionários da Anthropic se ofereceram para comprar e vender objetos pessoais com a ajuda de agentes. Cada um explicou o que queria e quanto pagaria. Os agentes negociaram sem pedir aprovação a cada oferta. As compras e vendas alteravam o saldo de um vale-presente. A experiência mostra que dá para delegar uma negociação. Quantas pessoas topariam fazer isso com o próprio dinheiro?
+
 ## A IA escolheria o mesmo que você?
 
-[Califano e Caracciolo](https://doi.org/10.1016/j.foodqual.2026.105930) mostraram a um modelo as mesmas opções que as pessoas tinham visto em três experimentos com alimentos. O modelo fez a mesma escolha que a pessoa em 35% dos casos com tomates frescos, sem informações pessoais. No outro extremo, com molho de tomate e um perfil do consumidor, a taxa chegou a 54%. Até a chance de acertar por sorte mudava de acordo com o número de opções.
+Em um [estudo de Tianyi Peng e colegas](https://arxiv.org/pdf/2509.19088v5#page=119), 501 pessoas escolheram uma impressora, um celular e uma televisão em um questionário. Com as respostas que cada pessoa havia dado em pesquisas anteriores, o GPT-4.1 tentou prever suas escolhas.
 
-O teste diz algo bem específico sobre um modelo, o GPT-4.1 nano. Um bom assistente pode descobrir algo que teria passado despercebido. Um ruim pode imitar você à perfeição, inclusive naquele hábito caro que você queria abandonar.
+Testamos um palpite mais simples. Se deixarmos sua resposta de fora, qual foi o produto mais escolhido pelas outras pessoas que viram as mesmas opções?
+
+[Coincidências com a escolha da pessoa. Duas opções, modelo 57,88%, escolha popular 55,69%. Três opções com uma alternativa inferior, 58,68% e 62,87%. Três com uma opção intermediária, 54,89% e 58,08%.](../twins/README.md)
+
+Com duas opções, o modelo acertou mais vezes. Nas duas situações com três opções, foi melhor apostar no produto mais popular. Nosso palpite tinha a vantagem de conhecer as respostas dos demais. Uma loja que lança um produto talvez ainda não tenha esse histórico.
+
+O estudo é preliminar. Ninguém pagou pelos produtos. E uma IA que imita você à perfeição pode até repetir aquele hábito caro que você queria abandonar.
 
 Há um teste mais difícil. **Quem consegue fazer o assistente mudar de ideia?**
 
@@ -56,13 +64,17 @@ Em cinco estudos no Reino Unido, a disposição média de pedir sugestões de pr
 
 [Disposição média para pedir sugestões à IA, de 1 a 10, em cinco situações imaginadas.](../gifts/README.md)
 
+Agora imagine um bilhete dentro da capa do disco. Faz diferença saber quem escreveu?
+
+Em um [experimento com 455 pessoas](../heard/README.md), cada participante descreveu uma situação difícil e recebeu uma resposta. Os pesquisadores variaram quem escrevia e a quem atribuíam o texto. As pessoas se sentiram menos ouvidas quando leram que a resposta vinha da IA, mesmo que uma pessoa a tivesse escrito. Já entre quem recebeu a informação correta sobre a autoria, a diferença entre a resposta de um desconhecido e a do chatbot foi inconclusiva. O estudo mediu a reação a uma única mensagem.
+
 Uma IA que se lembra do gosto do seu irmão pode ajudar você a acertar no presente. Se parte do presente é o tempo que você passou pensando nele, o mesmo atalho pode diminuir o valor do gesto.
 
 ## Vamos continuar no comando do consumo?
 
 Em 2024, o consumo final das [famílias e das instituições sem fins lucrativos a serviço delas](../consumption/README.md) equivaleu a 56,6% do PIB mundial. As contas nacionais registram a quem se atribui a despesa. Não dizem quem escolheu o disco, definiu o orçamento ou decidiu quais lojas valia a pena visitar.
 
-Um pequeno sebo pode conquistar o primeiro cliente no exterior porque uma IA encontrou ali a última cópia disponível. Se o assistente só buscar em lojas que podem pagar para aparecer, o mesmo sebo fica invisível. O valor de chegar até um comprador depende de quem pode mudar as regras da busca.
+Um pequeno sebo pode conquistar o primeiro cliente no exterior porque uma IA encontrou ali a última cópia disponível. Se o assistente só buscar em lojas que podem pagar para aparecer, o mesmo sebo fica invisível. Seu motivo para comprar o disco continua o mesmo. O poder de decidir quais lojas sobrevivem pode mudar de mãos.
 
 ## E se perdermos o controle?
 
@@ -84,7 +96,9 @@ Em 2022, um torneio de previsões perguntou qual era a chance de a IA causar a e
 
 Uma [pesquisa de 2023 com autores de trabalhos sobre IA](../grace/README.md) fez outra pergunta. Ela juntava extinção e perda de poder humano igualmente grave e permanente. A mediana foi de 5% quando a causa citada era o avanço da IA e de 10% quando a pergunta especificava a incapacidade de controlá-la. Nenhuma das duas versões fixava prazo. No terceiro grupo, a pergunta tratava dos avanços nos 100 anos seguintes. A mediana foi de 5%.
 
-Esses números descrevem o que os participantes acreditavam. Nenhum deles dá a probabilidade de sobrevivermos com a liberdade de escolha intacta. Subtrair um do outro misturaria eventos, pessoas e prazos diferentes.
+E a extinção em sentido estrito? Em [duas pesquisas nos EUA](../extinction/README.md), a pergunta era sobre o desaparecimento definitivo da humanidade nos 100 anos seguintes, **por qualquer causa**. Em cada amostra, a mediana foi de 5%.
+
+Esses números descrevem o que os participantes acreditavam. Não dá para combiná-los numa previsão. Mesmo se soubéssemos a chance exata de sobreviver, ainda restaria a pergunta sobre quanta liberdade de escolha conservaríamos.
 
 ## Como queremos testar a ideia
 

@@ -1,4 +1,6 @@
 """Guard specific, reviewed numerical claims and references in both reading editions."""
+import csv
+import json
 import re
 import unittest
 
@@ -32,19 +34,26 @@ class ReadingEditions(unittest.TestCase):
         [share] = [r for r in data["consumption"] if r["year"] == "2024"]
         supers, experts = data["xpt"]
         basic, control, future = data["grace"]
-        # The two food-choice figures are reported endpoints in section 3.1.
+        deal = json.loads((HERE / "deal/source.json").read_text(encoding="utf-8"))
+        people = sum(int(r["n"]) for r in csv.DictReader(
+            (HERE / "heard/cells.csv").read_text(encoding="utf-8").splitlines()))
+        strict, second = data["panels"]
+        self.assertEqual((strict["median"], strict["years"]), (second["median"], second["years"]))
         # Pew's ranking is independently evaluated across all Q36 responses online.
         expected = [
             "2026", str(cc[0]["n"]), *(pct(r["share"]) for r in cc),
             pct(data["experience"][3]["share"]), str(br["n"]), "2026", pct(br["share"]),
-            "35%", "54%", "4.1", pct(cp["promoted"], 1), pct(persuade["promoted"], 1),
+            str(deal["participants"]), str(data["matches"][0]["n"]), "4.1",
+            *(pct(r[c], 2) for r in data["matches"] for c in ("model", "popular")),
+            pct(cp["promoted"], 1), pct(persuade["promoted"], 1),
             "2021", "13", str(len(data["ties"])), pct(italy["family"]),
             pct(gold["share"], 1), pct(pooled["share"], 1), pct(data["attitudes"][0]["share"]),
-            "1", "10", share["year"], pct(share["households"], 1),
+            "1", "10", str(people), share["year"], pct(share["households"], 1),
             str(supers["year"]), "5000", str(supers["end"]), pct(supers["median"], 3),
             str(supers["n"]), pct(experts["median"]), str(experts["n"]),
             pct(experts["q1"], 2), pct(experts["q3"]), str(basic["year"]),
             pct(basic["median"]), pct(control["median"]), "100", pct(future["median"]),
+            str(strict["years"]), pct(strict["median"]),
         ]
         for edition in ("choice.md", "choice.pt-BR.md"):
             self.assertEqual(tokens_from_edition(edition), expected, edition)

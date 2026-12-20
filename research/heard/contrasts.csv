@@ -1,0 +1,4 @@
+comparison,difference,se,lower_95,upper_95,t,df,p_two_sided
+ai_label_on_human_reply,-0.690814,0.182554,-1.049576,-0.332051,-3.784157,451,<0.001
+ai_label_on_ai_reply,-0.710924,0.177727,-1.060200,-0.361647,-4.000082,451,<0.001
+correctly_labeled_ai_vs_human,-0.103252,0.177303,-0.451694,0.245189,-0.582352,451,0.561

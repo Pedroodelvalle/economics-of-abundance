@@ -48,6 +48,19 @@
     {"year": "1990", "services": 71.5, "industry": 25.7, "agriculture": 2.8},
     {"year": "1998", "services": 74.0, "industry": 23.4, "agriculture": 2.6}
   ],
+  "matches": [
+    {"task": "binary", "n": 501, "model": 57.88, "popular": 55.69},
+    {"task": "attraction", "n": 501, "model": 58.68, "popular": 62.87},
+    {"task": "compromise", "n": 501, "model": 54.89, "popular": 58.08}
+  ],
+  "heard": [
+    {"writer": "human", "human": 5.51, "ai": 4.82},
+    {"writer": "ai", "human": 6.12, "ai": 5.41}
+  ],
+  "panels": [
+    {"study": "1a", "field": "2022-07", "years": 100, "n": 185, "median": 5.0, "q1": 0.1, "q3": 30.0},
+    {"study": "2", "field": "2024-03", "years": 100, "n": 251, "median": 5.0, "q1": 1.0, "q3": 21.0}
+  ],
   "consumption": [
     {"year": "1970", "households": 58.8219009604528, "government": 15.8265546416709},
     {"year": "1971", "households": 58.897614275039, "government": 16.2382171788435},

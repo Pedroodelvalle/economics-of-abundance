@@ -1,0 +1,5 @@
+actual_source,shown_source,n,mean,sd,sum_item_totals,sum_squared_item_totals
+human,human,111,5.510511,1.508106,3670,130348
+human,ai,110,4.819697,1.550070,3181,101417
+ai,human,110,6.118182,0.966921,4038,151900
+ai,ai,124,5.407258,1.326422,4023,138311

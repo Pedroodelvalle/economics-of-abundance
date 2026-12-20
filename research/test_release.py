@@ -20,7 +20,8 @@ class Release(unittest.TestCase):
         sizes = dict(world=35, us=10, metr=3, spotify=7, netflix=6, aces=3,
                      presale=4, creators=3, ebay=4, yahoo=2, o3=2, nvidia=5, erdos=12,
                      consumption=55, comfort=4, experience=6, attitudes=5, gifts=5, ties=17,
-                     status=4, peers=2, xpt=2, grace=3, brazil=1, books=2, chats=3)
+                     status=4, peers=2, xpt=2, grace=3, brazil=1, books=2, chats=3,
+                     matches=3, heard=2, panels=2)
         self.assertEqual({k: len(v) for k, v in self.data.items()}, sizes)
         for key, group in self.data.items():
             self.assertEqual(len({next(iter(row.values())) for row in group}), len(group), key)
@@ -49,7 +50,20 @@ class Release(unittest.TestCase):
         self.assertEqual([(r["n20"], r["n80"], r["change"]) for r in d["peers"]],
                          [(93, 93, 8.0427), (207, 203, 5.9605)])
 
+    def test_matches_and_perceived_authorship(self):
+        self.assertEqual(self.data["matches"], [
+            dict(task="binary", n=501, model=57.88, popular=55.69),
+            dict(task="attraction", n=501, model=58.68, popular=62.87),
+            dict(task="compromise", n=501, model=54.89, popular=58.08),
+        ])
+        self.assertEqual(self.data["heard"], [dict(writer="human", human=5.51, ai=4.82),
+                                              dict(writer="ai", human=6.12, ai=5.41)])
+
     def test_different_forecast_questions(self):
+        self.assertEqual(self.data["panels"], [
+            dict(study="1a", field="2022-07", n=185, years=100, median=5, q1=.1, q3=30),
+            dict(study="2", field="2024-03", n=251, years=100, median=5, q1=1, q3=21),
+        ])
         self.assertEqual([(r["group"], r["n"], r["end"], r["median"]) for r in self.data["xpt"]],
                          [("superforecasters", 88, 2100, .375), ("ai_domain_experts", 29, 2100, 3)])
         self.assertEqual([(r["item"], r["n"], r["horizon"], r["median"]) for r in self.data["grace"]],

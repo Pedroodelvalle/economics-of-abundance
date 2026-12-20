@@ -1,6 +1,6 @@
 # Who decides what we buy?
 
-The Economics of Abundance · Research note · v0.1 · 20 December 2026
+The Economics of Abundance · Research note · v0.2 · 20 December 2026
 
 [Português](choice.pt-BR.md) · [Sources and methods](README.md) · [Proposed field test](protocol.md)
 
@@ -24,11 +24,19 @@ Even the last option leaves someone in charge of setting the rules. In a separat
 
 In Brazil, [PYMNTS asked 2,273 consumers](https://www.pymnts.com/wp-content/uploads/2026/08/PYMNTS-Intelligence-Global-Digital-Shopping-Index-Brazil-Edition-August-2026.pdf#page=18) how much they would let an agent spend unsupervised. In March 2026, 32% answered “never.” Visa Acceptance Solutions supported the study. The Brazilian question asks about a spending limit. The two surveys cannot tell us which country is more willing to delegate.
 
-## Would it pick what you would pick?
+In [Project Deal](https://www.anthropic.com/features/project-deal), 69 Anthropic employees volunteered to trade personal belongings through agents. Each told an agent what to look for and how much to pay. Agents negotiated without checking back on each offer. Purchases and sales changed the balance on a gift card. It was possible to delegate the bargaining. How many people would do it with their own money?
 
-[Califano and Caracciolo](https://doi.org/10.1016/j.foodqual.2026.105930) gave a model the options people had seen in three food-choice experiments. The share of choices that matched ranged from 35% for fresh tomatoes without personal information to 54% for tomato sauce with a profile. The menus differed. Even the odds of a random match were different.
+## Would it pick the same thing?
 
-That is a narrow test of one model, GPT-4.1 nano. A good agent might find something you would have missed. A poor one might imitate you perfectly, including an expensive habit you were trying to break.
+In a [study by Tianyi Peng and colleagues](https://arxiv.org/pdf/2509.19088v5#page=119), 501 people chose a printer, a phone and a television in a survey. GPT-4.1 tried to make each person’s choices using their earlier survey answers.
+
+We tried a simpler guess. Set your answer aside. Of the people who saw exactly the same options, what did the others pick most often?
+
+[Exact matches. Two options, model 57.88%, popular choice 55.69%. Three options with a decoy, 58.68% and 62.87%. Three with a middle option, 54.89% and 58.08%.](../twins/README.md)
+
+The model matched more people on the two-option task. The popular choice matched more on both three-option tasks. Our shortcut had the benefit of seeing everyone else’s answers. A shop launching a new product might have no such history.
+
+The study is a preprint. Nobody paid for a product. And matching you perfectly might mean repeating an expensive habit you wanted to break.
 
 There is a harder test. **Who can change the assistant’s mind?**
 
@@ -56,13 +64,17 @@ In five UK studies, people were less inclined, on average, to ask AI for gift su
 
 [Gift suggestions. Average willingness to use an AI tool, from 1 to 10, in five imagined situations.](../gifts/README.md)
 
+Now imagine a note tucked inside the record sleeve. Would it matter who wrote it?
+
+In [an experiment with 455 people](../heard/README.md), each person described a difficult experience and received a reply. The researchers varied who wrote it and who got credit. People felt less heard when told AI had written back, even when another person had. When both writers got the right credit, the difference was inconclusive. These were one-off exchanges with strangers or a chatbot.
+
 An agent that remembers your brother’s taste could help you give a better gift. If part of the gift is the time you spent thinking about him, the very same shortcut could make it worth less.
 
 ## Who controls demand?
 
 In 2024, [households and the nonprofits serving them](../consumption/README.md) accounted for final consumption spending equal to 56.6% of world GDP. National accounts identify the sector incurring the expense. They don’t record who chose the album, set the budget or decided which shops were worth visiting.
 
-An independent record shop might gain its first customer overseas because an agent found the only copy left in stock. If the assistant only searches sellers who can afford placement, that same shop could disappear from view. The value of reaching buyers depends on who can change the rules of the search.
+An independent record shop might gain its first customer overseas because an agent found the only copy left in stock. If the assistant only searches sellers who can afford placement, that same shop could disappear from view. Your reasons for buying the record could stay the same while the power to decide which shops survive changes hands.
 
 ## What if we lose control?
 
@@ -78,13 +90,15 @@ These are possibilities. A hybrid interface could exist in either a free or a ti
 
 ## How much risk?
 
-In 2022, a forecasting tournament asked about AI causing extinction or the world population falling below 5,000 by the end of 2100. The median was 0.375% among 88 superforecasters and 3% among 29 specialists in AI. Even within the latter group, the middle half of estimates stretched from 0.24% to 12%.
+In 2022, a forecasting tournament asked about AI causing extinction or the world population falling below 5,000 by the end of 2100. The median was 0.375% among 88 superforecasters and 3% among 29 specialists in AI. Among those specialists, the middle half of estimates stretched from 0.24% to 12%.
 
 [How much the forecasts differed for the same event.](../xpt/README.md)
 
 A [2023 survey of AI researchers](../grace/README.md) included a different outcome. It combined extinction with a similarly severe, permanent loss of human power. The median was 5% for advances in AI and 10% when the question specified an inability to control AI. Neither version set a deadline. A third group, asked about advances over the next 100 years, gave a median of 5%.
 
-These numbers describe what people believed. None tells us the probability of surviving with our freedom to choose intact. Subtracting one from another would mix different events, people and time horizons.
+What about extinction alone? In [two US surveys](../extinction/README.md), the question was whether humanity would die out permanently within the following 100 years, from **any cause**. In each sample the median answer was 5%.
+
+These numbers describe what people believed. We can’t combine them into one forecast. Even if we knew our exact odds of survival, we’d still have to ask how much freedom to choose we’d keep.
 
 ## The test we want to run
 

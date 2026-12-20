@@ -1,0 +1,29 @@
+{
+  "title": "Project Deal",
+  "authors": ["Kevin K. Troy", "Dylan Shields", "Keir Bradwell", "Peter McCrory"],
+  "publisher": "Anthropic",
+  "type": "company pilot report and statistical appendix",
+  "published": "2026-04-24",
+  "field_month": "2025-12",
+  "location": "San Francisco, California, United States",
+  "population": "Anthropic employee volunteers",
+  "study_url": "https://www.anthropic.com/features/project-deal",
+  "report_url": "https://assets.claude.com/85767420dd844c74fbbaaeb929ee9a399a9691bb.pdf",
+  "report_sha256": "69a1b7324f4b4334894e3ba3a8e897200ca174c832a73b606c8d2858f837a8af",
+  "appendix_url": "https://assets.claude.com/4b2ea7c1347e27c4e1c7a7704bb633bd176e47f6.pdf",
+  "appendix_sha256": "038db6cde85322e0729e99c141668c2d20e072b3f23c25425f71e6aab650a6bc",
+  "participants": 69,
+  "sellers_listing_items": 69,
+  "initial_credit_usd_per_participant": 100,
+  "consequential_run": "A",
+  "invited_count": null,
+  "unique_buyer_count": null,
+  "verified_delivery_count": null,
+  "post_agreement_veto_rule": null,
+  "source_locations": {
+    "market": "Statistical appendix pp. 1-2, Tables 1 and 3, sections A.1 and A.2",
+    "participation": "Statistical appendix p. 2, Table 2 and section A.3",
+    "mechanism": "Report pp. 2-4, introduction, setup and findings",
+    "unreconciled_deal_count": "Report p. 4, compared with item counts in appendix Table 3"
+  }
+}

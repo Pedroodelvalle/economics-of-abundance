@@ -1,0 +1,7 @@
+study,n,quantile,lower_rank,next_rank,next_weight,lower_pct,next_pct,below_lower,at_lower,below_next,at_next,value_pct
+1a,185,q1,47,48,0,0.1,0.1,46,2,46,2,0.1
+1a,185,median,93,94,0,5,5,80,21,80,21,5
+1a,185,q3,139,140,0,30,30,133,7,133,7,30
+2,251,q1,63,64,0.5,1,1,58,26,58,26,1
+2,251,median,126,127,0,5,5,97,36,97,36,5
+2,251,q3,188,189,0.5,20,22,174,14,188,1,21

@@ -11,6 +11,7 @@ from agency.spread import quartiles
 from ebay.verify import derive as ebay_rates
 from erdos.check import MONTHS
 from work import wdi
+from twins.agreement import totals as match_totals
 
 HERE = Path(__file__).resolve().parent
 PINNED = {
@@ -152,8 +153,26 @@ def forecasts(source):
     return output
 
 
+def feeling_heard():
+    summaries = read("heard/cells.csv")
+    values = {(r["actual_source"], r["shown_source"]): r for r in summaries}
+    expect(len(values) == len(summaries) == 4, "missing or duplicated reply cell")
+    def mean_for(writer, label):
+        row = values[writer, label]
+        return number(D(row["sum_item_totals"]) / (6 * int(row["n"])), 2)
+    return [dict(writer=w, human=mean_for(w, "human"), ai=mean_for(w, "ai"))
+            for w in ("human", "ai")]
+
+
 def agency():
+    matches = match_totals(read("twins/counts.csv"))
     return {
+        "matches": [dict(task=key, n=n, model=percent(own, n), popular=percent(mode, n))
+                    for key, (n, own, mode, _) in matches.items()],
+        "heard": feeling_heard(),
+        "panels": [dict(study=r["study"], field=r["field_month"], years=int(r["horizon_years"]),
+                        n=int(r["n"]), median=float(r["median_pct"]), q1=float(r["q1_pct"]),
+                        q3=float(r["q3_pct"])) for r in read("extinction/panels.csv")],
         "consumption": household_expenditure(),
         "brazil": [dict(option=r["option"], n=int(r["reported_n"]), share=int(r["weighted_share_pct"]))
                    for r in read("brazil/brazil.csv")],
