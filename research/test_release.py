@@ -19,7 +19,7 @@ class Release(unittest.TestCase):
     def test_invariants(self):
         sizes = dict(world=35, us=10, metr=3, spotify=7, netflix=6, aces=3,
                      presale=4, creators=3, ebay=4, yahoo=2, o3=2, nvidia=5, erdos=12,
-                     consumption=55, comfort=4, experience=6, attitudes=5, gifts=5, ties=17,
+                     consumption=55, comfort=4, influence=6, experience=6, attitudes=5, gifts=5, ties=17,
                      status=4, peers=2, xpt=2, grace=3, brazil=1, books=2, chats=3,
                      matches=3, heard=2, panels=2, bonds=5, office=6, ads=6, passthrough=3, urgency=2)
         self.assertEqual({k: len(v) for k, v in self.data.items()}, sizes)
@@ -32,6 +32,19 @@ class Release(unittest.TestCase):
         self.assertEqual([r["year"] for r in self.data["us"]],
                          "1820 1870 1890 1913 1929 1938 1950 1973 1990 1998".split())
         self.assertEqual([r["share"] for r in self.data["creators"]], [30, 63, 7])
+
+    def test_store_and_product_influence(self):
+        rows = self.data["influence"]
+        self.assertEqual({r["n"] for r in rows}, {1323})
+        self.assertEqual({r["n"] for r in self.data["comfort"]}, {2252})
+        self.assertEqual([r["outcome"] for r in rows[1:4]],
+                         ["switched_to_another_familiar_option",
+                          "undecided_help_choosing_a_familiar_option",
+                          "first_purchase_from_seller_or_brand"])
+        # The ordering can reverse when we change the question.
+        self.assertEqual([rows[1][k] for k in ("shop", "product")], [25, 23])
+        self.assertEqual([sum(r[k] for r in rows[1:4]) for k in ("shop", "product")], [56, 59])
+        self.assertEqual([sum(r[k] for r in rows) for k in ("shop", "product")], [100, 100])
 
     def test_new_studies(self):
         b = self.data

@@ -33,6 +33,8 @@ class ReadingEditions(unittest.TestCase):
         [italy] = [r for r in data["ties"] if r["place"] == "Italy"]
         [share] = [r for r in data["consumption"] if r["year"] == "2024"]
         supers, experts = data["xpt"]
+        choices = data["influence"]
+        change = choices[1]
         basic, control, future = data["grace"]
         deal = json.loads((HERE / "deal/source.json").read_text(encoding="utf-8"))
         people = sum(int(r["n"]) for r in csv.DictReader(
@@ -56,6 +58,8 @@ class ReadingEditions(unittest.TestCase):
             pct(family[-1]["friends"], 1), family[-1]["field"],
             pct(gold["share"], 1), pct(pooled["share"], 1), pct(data["attitudes"][0]["share"]),
             "1", "10", str(people), share["year"], pct(share["households"], 1),
+            str(change["n"]), *(pct(sum(row[k] for row in choices[1:4])) for k in ("shop", "product")),
+            pct(change["shop"]), pct(change["product"]),
             str(supers["year"]), "5000", str(supers["end"]), pct(supers["median"], 3),
             str(supers["n"]), pct(experts["median"]), str(experts["n"]),
             pct(experts["q1"], 2), pct(experts["q3"]), str(basic["year"]),

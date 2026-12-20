@@ -188,6 +188,9 @@ def agency():
                        keep=float(r["keep_pre_emm_pct"])) for r in read("salvi/conditions.csv")],
         "comfort": [dict(stage=r["stage"], n=int(r["n"]), share=int(r["comfortable_published_pct"]))
                     for r in read("ccia/comfort.csv")],
+        "influence": [dict(outcome=r["reported_effect"], n=int(r["n"]),
+                           shop=int(r["retailer_pct"]), product=int(r["brand_or_product_pct"]))
+                      for r in read("ccia/influence.csv")],
         "experience": [dict(response=r["first_applicable_response"], share=int(r["weighted_pct"]))
                        for r in read("ccia/experience.csv")],
         "attitudes": [dict(statement=r["statement"], share=int(r["agree_published_pct"]))

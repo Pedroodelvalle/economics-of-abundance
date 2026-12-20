@@ -1,0 +1,7 @@
+survey,country,field_start,field_end,n,figure,row,reported_effect,retailer_pct,brand_or_product_pct
+CCIA-MC-shopping-202609,US,2026-09-17,2026-09-20,1323,43,1,unchanged,28,24
+CCIA-MC-shopping-202609,US,2026-09-17,2026-09-20,1323,43,2,switched_to_another_familiar_option,25,23
+CCIA-MC-shopping-202609,US,2026-09-17,2026-09-20,1323,43,3,undecided_help_choosing_a_familiar_option,19,23
+CCIA-MC-shopping-202609,US,2026-09-17,2026-09-20,1323,43,4,first_purchase_from_seller_or_brand,12,13
+CCIA-MC-shopping-202609,US,2026-09-17,2026-09-20,1323,43,5,no_purchase,8,8
+CCIA-MC-shopping-202609,US,2026-09-17,2026-09-20,1323,43,6,unknown,8,9

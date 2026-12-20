@@ -1,0 +1,7 @@
+survey,country,field_start,field_end,n,figure,row,place,weighted_pct
+CCIA-MC-shopping-202609,US,2026-09-17,2026-09-20,1323,44,1,seller_or_brand_site_or_app,26
+CCIA-MC-shopping-202609,US,2026-09-17,2026-09-20,1323,44,2,inside_ai_tool,16
+CCIA-MC-shopping-202609,US,2026-09-17,2026-09-20,1323,44,3,social_platform,13
+CCIA-MC-shopping-202609,US,2026-09-17,2026-09-20,1323,44,4,physical_store,27
+CCIA-MC-shopping-202609,US,2026-09-17,2026-09-20,1323,44,5,no_purchase,11
+CCIA-MC-shopping-202609,US,2026-09-17,2026-09-20,1323,44,6,unknown,7

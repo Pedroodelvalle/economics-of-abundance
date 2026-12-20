@@ -1,6 +1,6 @@
 # Quem decide o que a gente compra?
 
-The Economics of Abundance · Nota de pesquisa · v0.3 · 20 de dezembro de 2026
+The Economics of Abundance · Nota de pesquisa · v0.4 · 20 de dezembro de 2026
 
 [English](choice.md) · [Fontes e métodos](README.md) · [Como testar a ideia](protocol.md)
 
@@ -96,7 +96,13 @@ Você continua querendo dar o mesmo presente. O que mudou foi quem teve a chance
 
 Nossa aposta é que a gente vai deixar a IA escolher a loja bem antes de deixar que ela escolha o presente. Uma loja pode perder os clientes sem que nenhum deles tenha autorizado uma única compra automática.
 
-Dá pra testar isso. A gente mantém o pedido e o orçamento e muda quais lojas pagam pra aparecer. Quantas vendas mudam de mãos? Depois, deixa o cliente levar todo o histórico pra outro assistente. Se as vendas voltarem, talvez a vantagem do primeiro assistente estivesse na dificuldade de trocar de serviço.
+Só que um dado fez a gente pensar duas vezes. Naquela pesquisa americana, [1.323 pessoas tinham usado IA ao fazer compras](../ccia/choice.md). Pensando na última vez, 56% disseram que a IA influenciou a escolha da loja e 59% a da marca ou do produto.
+
+E se a gente contar só quem mudou de ideia e trocou uma opção por outra que já conhecia? A ordem se inverte. Foram 25% no caso da loja e 23% no da marca ou do produto.
+
+Olhando pra essas respostas, fica difícil defender que a IA já pesa mais na escolha da loja. E tem um detalhe. Você pode ouvir uma sugestão, mudar de ideia e ainda assim decidir tudo por conta própria. A dúvida é o que você deixaria a IA decidir sozinha na hora de dar um presente.
+
+Também dá pra testar quanto poder tem quem faz as sugestões. A gente mantém o pedido e o orçamento e muda quais lojas pagam pra aparecer. Quantas vendas mudam de mãos? Depois, deixa o cliente levar todo o histórico pra outro assistente. Se as vendas voltarem, talvez a vantagem do primeiro assistente estivesse na dificuldade de trocar de serviço.
 
 ## E se a gente perder o controle?
 

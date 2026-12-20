@@ -2,7 +2,9 @@
 
 [Research note](choice.md) · [Texto em português](choice.pt-BR.md) · [Test design and estimands](protocol.md) · [Open question 03](../../hypotheses.md#agents)
 
-Version 0.3, 20 December 2026. A critical selection of evidence for the project’s distribution hypothesis. This is an exploratory reading, without peer review or a claim of systematic coverage. We asked which steps people delegate, how well a model represents them, what social motives could survive automation and when the underlying assumption of human demand might fail.
+Version 0.4, 20 December 2026. A critical selection of evidence for the project’s distribution hypothesis. This is an exploratory reading, without peer review or a claim of systematic coverage. We asked which steps people delegate, how well a model represents them, what social motives could survive automation and when the underlying assumption of human demand might fail.
+
+[Version 0.3](https://github.com/Pedroodelvalle/economics-of-abundance/tree/080c517fc80d29362b43fddfca7f9f5fa06aab1e/research/agency) · Version 0.4 adds a [direct comparison of store and product influence](../ccia/choice.md) that challenges the broader interpretation. We keep the existing predictions about personal gifts unchanged.
 
 [Version 0.2](https://github.com/Pedroodelvalle/economics-of-abundance/tree/d6c68e2b9d7536283a3a04728d4b0a7e8cca545e/research/agency) · Version 0.3 adds the [Brazilian questionnaires](../bonds/), [time pressure and scarcity](../urgency/), revised Brazilian prose and [predictions to check](../forecasts/). The first questionnaire combines friends with acquaintances. We begin the friends comparison in 1997.
 
@@ -13,6 +15,7 @@ Version 0.3, 20 December 2026. A critical selection of evidence for the project�
 | Question | Observation | What we checked | What remains unknown |
 |---|---|---|---|
 | Would people delegate a purchase? | [US adults, September 2026](../ccia/) | All printed cells in three figures, the group definitions and rounding. Separate comfort from reported use and trust. | Transaction history, individual overlap and unrestricted authorization. |
+| Where did the buyer report a change? | [Retailer and product](../ccia/choice.md) | Both published totals, 18 bar labels and the difference in reported nonpurchase across two survey questions. | Whether the buyer surrendered a decision, whether this was a gift and the joint responses. |
 | Does urgency change delegation? | [US shopping scenarios](../urgency/) | Both thresholds for choosing automation, printed tests and feasibility of the implied cells. | Real orders, a fully voluntary choice and the effect of timing alone. |
 | What persists? | [World Values Survey, Brazil](../bonds/) | Five questionnaires and both OWID exports, plus four WVS country reports. | Whether reported importance describes a durable need or an actual relationship. |
 | Is refusal an option? | [Brazilian consumers, March 2026](../brazil/) | The “never” option, the question described in the caption and the full reported base. | Exact Portuguese wording, individual weights and subsequent purchases. |

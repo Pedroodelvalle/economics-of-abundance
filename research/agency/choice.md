@@ -1,6 +1,6 @@
 # Who decides what we buy?
 
-The Economics of Abundance · Research note · v0.3 · 20 December 2026
+The Economics of Abundance · Research note · v0.4 · 20 December 2026
 
 [Português](choice.pt-BR.md) · [Sources and methods](README.md) · [Proposed field test](protocol.md)
 
@@ -85,6 +85,10 @@ In 2024, [households and the nonprofits serving them](../consumption/README.md) 
 An independent record shop might gain its first customer overseas because an agent found the only copy left in stock. If the assistant only searches sellers who can afford placement, that same shop could disappear from view. Your reasons for buying the record could stay the same while the power to decide which shops survive changes hands.
 
 Our bet is that people will hand over the search for a seller sooner than the choice of what to give. A store could lose its customers long before any of those customers decides to let a machine spend money unsupervised.
+
+One finding makes us cautious. Of the [1,323 US adults in the shopping survey who had used AI while shopping](../ccia/choice.md), 56% reported that it influenced the retailer and 59% the brand or product on the most recent occasion. Count only people who switched to a different familiar option and the order reverses. The figures are 25% for retailers and 23% for brands or products.
+
+It’s hard to argue from that survey that AI generally matters more for the shop. The respondents were asked about influence. They could have made every decision themselves. We still want to know whether people are more willing to delegate the choice of shop when the purchase is a personal gift.
 
 There’s a way to catch that shift. Keep the wish list and budget fixed. Change which shops pay the assistant. How much business moves? Then let shoppers take their preferences to a competing assistant. If the business moves back, the cost of switching may matter more than the quality of the advice.
 

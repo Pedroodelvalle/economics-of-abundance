@@ -147,6 +147,14 @@
     {"stage": "order_after_approval", "n": 2252, "share": 46},
     {"stage": "order_within_limits", "n": 2252, "share": 39}
   ],
+  "influence": [
+    {"outcome": "unchanged", "n": 1323, "shop": 28, "product": 24},
+    {"outcome": "switched_to_another_familiar_option", "n": 1323, "shop": 25, "product": 23},
+    {"outcome": "undecided_help_choosing_a_familiar_option", "n": 1323, "shop": 19, "product": 23},
+    {"outcome": "first_purchase_from_seller_or_brand", "n": 1323, "shop": 12, "product": 13},
+    {"outcome": "no_purchase", "n": 1323, "shop": 8, "product": 8},
+    {"outcome": "unknown", "n": 1323, "shop": 8, "product": 9}
+  ],
   "experience": [
     {"response": "aware_but_no_use", "share": 28},
     {"response": "unaware", "share": 18},

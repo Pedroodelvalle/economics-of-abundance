@@ -18,8 +18,11 @@
   "source_url": "https://ccianet.org/wp-content/uploads/securepdfs/2026/11/2026-SPICE-Report_Final.pdf",
   "sha256": "b1dffe096260a0c0edf0621cb534dca8858421af547b364f72e7fc99730b38b7",
   "method_page": 65,
+  "shopping_subgroup": {"base": "US adults who used an AI tool while shopping", "n": 1323},
   "items": [
     {"file": "experience.csv", "page": 52, "figure": 41, "description_page": 51, "format": "first applicable response"},
+    {"file": "influence.csv", "page": 53, "figure": 43, "description_page": 52, "format": "two separate reported outcomes", "n": 1323, "retailer_influence_pct": 56, "brand_or_product_influence_pct": 59},
+    {"file": "checkout.csv", "page": 54, "figure": 44, "description_page": 53, "format": "reported payment location", "n": 1323},
     {"file": "comfort.csv", "page": 55, "figure": 45, "description_page": 54, "format": "comfort for each scenario"},
     {"file": "attitudes.csv", "page": 56, "figure": 46, "description_page": 55, "format": "agreement with each statement"}
   ]

@@ -28,9 +28,9 @@ The [new design](hypotheses.md) lays out the predictions we could get wrong. We 
 
 ## Who decides what we buy?
 
-[Research note, v0.3](research/agency/choice.md) · [Quem decide o que a gente compra?](research/agency/choice.pt-BR.md) · [Evidence and scenarios](research/agency/) · [Field test design](research/agency/protocol.md)
+[Research note, v0.4](research/agency/choice.md) · [Quem decide o que a gente compra?](research/agency/choice.pt-BR.md) · [Evidence and scenarios](research/agency/) · [Field test design](research/agency/protocol.md)
 
-Would you let a machine pick a record for your brother? We [compare a model’s predictions with a simple guess](research/twins/), look at the [value of knowing who wrote a message](research/heard/) and ask what happens to the thesis if people lose control over demand.
+Would you let a machine pick a record for your brother? We [compare a model’s predictions with a simple guess](research/twins/), look at the [value of knowing who wrote a message](research/heard/) and ask what happens to the thesis if people lose control over demand. A [shopping survey](research/ccia/choice.md) pushes back on the idea that AI has more influence over stores than over products.
 
 ## Data and verification
 

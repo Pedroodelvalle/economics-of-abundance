@@ -4,7 +4,9 @@ In one US survey, 56% were comfortable with AI researching and recommending item
 
 The last scenario still gives the shopper control over the rules. The published wording is “AI places orders under rules or limits I set, without asking me to approve each order.” The item asks about placing orders. It does not establish authorization for unlimited purchases or independent access to a payment account.
 
-## One survey, three different measures
+Two further figures from the same survey address [the store, the product and the payment channel](choice.md). Their base is 1,323 people who used AI while shopping. They have a separate data table and verification notes.
+
+## Three measures for all US adults
 
 Trevor Wagener, CCIA Research Center, [2026 SPICE Report](https://ccianet.org/research/reports/generative-artificial-intelligence-survey-of-product-impact-in-the-connected-economy/), November 2026. We use only the [September shopping survey, p. 49](https://ccianet.org/wp-content/uploads/securepdfs/2026/11/2026-SPICE-Report_Final.pdf#page=49). The Computer & Communications Industry Association is an industry association. Its research center designed the survey and Morning Consult conducted it online from September 17 to 20, 2026. All three extracts use the same 2,252 US adults aged 18 or older. The survey included a section about apparel, accessories and sports goods. The experience item explicitly covered any product.
 
@@ -27,7 +29,7 @@ Each percentage is weighted and refers to all adults in this survey. The item co
 
 The published totals are calculated before rounding. Use the final column of each five-category table. For example, the two displayed comfort components in the preset-limits scenario are 17% and 21%. The published total is 39%. In the trust item, 20% and 27% accompany a published total of 48%. The six exclusive responses in Figure 41 sum to 101% after rounding. All source percentages are retained. No denominator was converted into counts. “Unsure” includes no opinion where applicable.
 
-The three charts are raster images. We read their printed labels and cross-checked the published narrative. The CSVs preserve all responses, including unsure. The checker compares the 60 numeric entries with independent fixtures and uses the original bars as a second check. For the PDF audit, it verifies the SHA-256 in source.json and reads the embedded image streams in the exact report. A horizontal scan above each bar's labels measures solid color runs. Segment boundaries use the midpoint of separators. The check allows half a percentage point for whole-number rounding and two image pixels for the plotted edges. These geometric measurements only check the printed values. No estimates in the CSVs were computed from pixel widths.
+The three full-sample charts are raster images. We read their printed labels and cross-checked the published narrative. The CSVs preserve all responses, including unsure. For these three figures the checker compares the 60 numeric entries with independent fixtures and uses the original bars as a second check. For the PDF audit, it verifies the SHA-256 in source.json and reads the embedded image streams in the exact report. A horizontal scan above each bar's labels measures solid color runs. Segment boundaries use the midpoint of separators. The check allows half a percentage point for whole-number rounding and two image pixels for the plotted edges. These geometric measurements only check the printed values. No estimates in the CSVs were computed from pixel widths.
 
 Run with Python 3.10+ from this directory, with no third-party dependencies.
 

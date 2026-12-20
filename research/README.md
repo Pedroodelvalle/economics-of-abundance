@@ -37,6 +37,7 @@ The new work extends the agents question. A person may keep the right to approve
 | Evidence | Scope |
 |---|---|
 | [United States](ccia/) and [Brazil](brazil/) | Two different questions about willingness to delegate. Keep the bases and response options separate. |
+| [Store and product choice](ccia/choice.md) | In the same US survey, reported influence on the brand or product was at least as common as reported influence on the store. Both questions used the smaller base of people who had shopped with AI. |
 | [Agent trading pilot](deal/) and [matched product choices](twins/) | Consequential trades among volunteers, then a separate comparison of product predictions with a popularity rule. |
 | [Book choices](salvi/) and [gifts](gifts/) | An incentivized selection and stated intentions about getting advice. |
 | [Relationships](ties/), [reply attribution](heard/), [status](status/) and [peer adoption](peer-ai/) | Open answers, a randomized label, a paid offer and experimental valuations. These measure different mechanisms. |
@@ -68,7 +69,7 @@ python3 -m venv /tmp/abundance-audit-env
 /tmp/abundance-audit-env/bin/python -B research/verify.py --online
 ```
 
-The full check repeats the offline suite, retrieves publisher files and checks the pinned records. It ran with 175 tests and no skips for this release. Live publishers can revise their data or remove a document. Investigate changes before updating a pin. The source notes record manual steps separately. Never silently replace a series with a new vintage.
+The full check repeats the offline suite, retrieves publisher files and checks the pinned records. It ran with 178 tests and no skips for this release. Live publishers can revise their data or remove a document. Investigate changes before updating a pin. The source notes record manual steps separately. Never silently replace a series with a new vintage.
 
 [derive.py](derive.py) converts the checked tables into [series.json](series.json). The [bilingual registry](../src/content/datasets.ts) and [decision studies](../src/content/agency.ts) use that file for charts, tables and downloads. [Site tests](../src/lib/research.test.ts) check CSVs, the [acquisition share calculator](../src/lib/economics.ts), cited sources and archive boundaries. The [manual publication workflow](../.github/workflows/pages.yml) repeats the offline audit and site checks before deployment. Source verification is separate so a network outage cannot mutate a release.
 
