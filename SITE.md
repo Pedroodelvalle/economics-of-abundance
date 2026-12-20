@@ -48,7 +48,7 @@ All settings in [.env.example](.env.example) are optional, public and evaluated 
 | `VITE_SUBSTACK_URL` | Displays a link to the publication or its subscription page. |
 | `VITE_NEWSLETTER_FORM_URL` | Enables a standard HTML form that posts the field `email` to a public subscription endpoint. The provider handles confirmation, errors and storage. Use an HTTPS endpoint that accepts form submissions. |
 
-The default site offers [English RSS](http://localhost:3001/feed.xml), [Portuguese RSS](http://localhost:3001/pt/feed.xml) and GitHub updates. It collects no email addresses. Contribution links open issue drafts on GitHub for the reader to review and submit.
+The public site offers [English RSS](https://pedroodelvalle.github.io/economics-of-abundance/feed.xml), [Portuguese RSS](https://pedroodelvalle.github.io/economics-of-abundance/pt/feed.xml) and GitHub updates. It collects no email addresses. Contribution links open issue drafts on GitHub for the reader to review and submit.
 
 ## Maintain the publications
 
@@ -61,10 +61,12 @@ The default site offers [English RSS](http://localhost:3001/feed.xml), [Portugue
 
 ## Publish data
 
-The Observatory presents six indicators based on the [original figures](figures/) and [reference notes](references.md). Each chart, table and CSV uses the same observations. Employment uses the ten US estimates in [Maddison's appendix, table 1](https://www.doria.fi/bitstream/handle/10024/148637/j33.pdf?isAllowed=y&sequence=1#page=118). The other figures reproduce the project's reported values or compute ratios from the published endpoints. The methodology and limitations on each page describe the scope of the evidence.
+The [evidence register](research/README.md) links each open question to sources, verification commands and exclusions. The public explorer has thirteen indicators. Estimates, reported observations and experimental results are distinguished in each method note. The older [artwork](figures/) stays with its publication. Archived indicators have short explanations at their existing URLs and are excluded from current data downloads.
 
-The Spotify page also provides the annual hours, quarterly audience figures and calculation steps in a separate CSV. The function in `src/lib/economics.ts` uses the quarterly mean as the denominator. Each source is linked on the indicator page.
-
-To add an indicator, register the sources and reference group in `src/content/sources.ts`. Add the figure and a bilingual entry in `src/content/datasets.ts` with a stable slug, sharing image, period, labels, units, observations, methodology and limitations. Check ordering, coverage and totals. Update the essay placement and its browser check only when the indicator belongs to that edition. The build derives both detail pages, CSVs, feed entries, sitemap and dataset metadata from the registry. CSVs use UTF-8, a comma delimiter, a decimal point and localized headings.
+1. Preserve an extract with dates, table or field identifiers, units, rounding rules, coverage, inclusion criteria, data rights and exact source URLs. If a source cannot be redistributed, publish the extraction procedure with revision checks.
+2. Add numerical checks and rejection cases to the appropriate package in `research/`. Extend [derive.py](research/derive.py), [test_release.py](research/test_release.py) and [verify.py](research/verify.py). Regenerate `research/series.json` from the reviewed sources. Run the offline and online checks in the [reproduction guide](research/README.md#reproduce-this-release).
+3. Register indicator links in `src/content/sources.ts`. Keep the article's reference groups tied to its edition. Add a bilingual entry in `src/content/datasets.ts` with a stable slug, a sharing illustration, units, period, question, method, limitations, and an audit link. Give a materially different series a new slug. Use `src/content/revisions.ts` for a withdrawn chart.
+4. The build derives the localized pages, chart values, tables, CSVs, feeds, sitemap and structured metadata. CSVs use UTF-8, comma separators, decimal points and localized headings. The Spotify, Netflix, eBay and Lean pages also offer the inputs as separate CSVs. Original precision and source details remain in the evidence packages.
+5. The manual GitHub Pages workflow verifies the numeric release without downloading live sources and checks the compiled site in Chrome. [The browser check](scripts/test-pages.ts) intercepts requests to serve the built files in memory under the Pages project path. Its review images are a separate one-day build artifact. They are never copied into the site.
 
 Routes live in `src/routes/` and TanStack Router generates `src/routeTree.gen.ts`. Register new static pages in `src/lib/metadata.ts`. The build checks every internal link and fragment against the rendered files.

@@ -183,7 +183,7 @@
 }
 .chart {
   --data-green: #006550;
-  --ochre: #997013;
+  --ochre: #815d0f;
   font-size: 14px;
   font-variant-numeric: tabular-nums;
 }
@@ -519,6 +519,9 @@
 @media (max-width: 560px) {
   .interval-axis {
     font-size: 11px;
+  }
+  .interval-chart .row-caption > span:last-child {
+    flex-basis: 100%;
   }
   .chart-readout:has(.date-control) {
     gap: 8px 14px;

@@ -143,6 +143,7 @@ async function check() {
   await js.getByRole("button", { name: "Print", exact: true }).click();
   assert.equal(await js.locator("body").getAttribute("data-printed"), "yes");
   await visit(js, "/questions");
+  await snap(js, "questions");
   for (const q of questions) {
     for (const slug of q.datasets) {
       assert.equal(
@@ -221,6 +222,12 @@ async function check() {
     }
     for (const p of publicPaths.filter((s) => localeOf(s) === lang && s !== path)) {
       await visit(page, p);
+      await accessibility(page);
+      if (p.endsWith("/questions") && small) await snap(page, "questions-pt");
+      if (p.endsWith(publications.essay.path)) {
+        assert.equal(await page.locator(".article-chart").count(), 3);
+        assert.equal(await page.locator(".reading-note").count(), 4);
+      }
       if (p.includes("/data/")) {
         const source = page.locator(".chart .icon-action");
         if (await source.count()) {
@@ -231,10 +238,19 @@ async function check() {
           if (await calc.count()) {
             await calc.click();
             await layout(page, p);
+            await accessibility(page);
+            if (p.endsWith("/data/netflix-attention")) {
+              await page.locator(".calculation").scrollIntoViewIfNeeded();
+              await snap(page, `sources-${lang}`);
+            }
           }
         }
       }
-      if (p === "/pt/" || p === "/pt") await snap(page, "home-pt");
+      if (p === "/pt" || p === "/") {
+        if (small) await snap(page, "home-pt");
+        await page.locator(".data-feature").scrollIntoViewIfNeeded();
+        await snap(page, `data-feature-${lang}`);
+      }
     }
     await page.close();
   }

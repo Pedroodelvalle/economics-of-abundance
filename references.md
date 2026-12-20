@@ -2,6 +2,18 @@
 
 [English manuscript](essay.md) · [Português](essay.pt-BR.md)
 
+## Evidence accompanying the current site
+
+Follow the [evidence register](research/README.md) for source URLs, version identifiers, calculations, alternative specifications and instructions for checking each extract. The bibliography below also preserves references used in earlier drafts.
+
+| Area | Records |
+| --- | --- |
+| Employment | [Maddison's US table](research/historical/), [ILO estimates via World Bank](research/work/WDI.md), [METR replication](research/work/METR.md), [support workers](research/work/QJE.md) |
+| Production and discovery | [NVIDIA filings](research/work/NVIDIA.md), [o3 prices](research/cost/), [Erdős statements](research/erdos/) |
+| Attention | [Spotify reports](research/spotify/), [Netflix workbooks](research/netflix/) |
+| Purchase decisions | [ACES](research/aces/), [ABXLab](research/abxlab/), [pre-sale assistance](research/presale/) |
+| Distribution and trust | [eBay accounts](research/ebay/), [Pew Research Center](research/creators/), [ad frequency](research/yahoo/) |
+
 ## Employment
 
 - [Agricultural history, 1800–2000](https://www.researchgate.net/publication/24117946_Introduction_to_Feeding_the_World_An_Economic_History_of_World_Agriculture_1800-2000)
@@ -34,9 +46,9 @@
 
 ## Interpretation and replication limits
 
-1. **Spotify.** Divide annual content hours by 12 and by the mean of the four quarter-end monthly active user counts. The result is an approximation, including podcasts. The catalogue estimate ends in 2026, listening hours in 2025. Check that the catalogue definitions match before inferring growth in unique songs.
-2. **YouTube.** A 91% share for the top 1% is a level. Testing whether concentration rose requires another year with the same sampling rules.
-3. **Employment.** The historical chart covers the US. The original essay’s global estimates require separate series. Check 1950 coverage and weights against the original tables.
+1. **Spotify.** Playback per account uses annual hours and the average of four quarter-end monthly active account counts. The old catalogue series combines changing definitions, lower bounds and a later estimate. We withdrew its growth multiple.
+2. **YouTube.** The public Omdia release does not give the exact watch-time period. We could not reconstruct the ranking. The December 2025 date belongs to the video count. Treat the corresponding sentence in the draft as unverified.
+3. **Employment.** The historical figures cover the US. Our separate world series covers 1991–2025. It cannot verify claims about global sector shares in 1950.
 4. **Energy.** Compare like tasks and model quality. The IEA reports a 50% rise in electricity used by AI-focused data centres in 2025. This alone cannot identify a rebound effect.
-5. **Mathematics.** Verify the June snapshot and attribution criteria for 69 and 18. The separate progress graphic counts a different series. The Astra figures compare two evaluation settings on selected problems, not all mathematics.
+5. **Mathematics.** The earlier solved counts and attribution to AI lack a reproducible trail. We withdrew the old chart. The new monthly data count formal statements. We excluded the Astra comparison because item-level results were unavailable.
 6. **Earlier essay, pending verification.** Primary sources for Virginia Tucker, the geometry result, Thiel's recollection and its date, and a dated valuation for Starbucks are welcome. Treat the dialogue as a paraphrase. The coffee example cannot establish why a company gained value.

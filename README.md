@@ -18,6 +18,12 @@ This conceptual paper proposes five empirical tests. It reports no original expe
 
 **Keywords** · economics of artificial intelligence, attention, distribution, technological change, consumer choice
 
+## Data and verification
+
+[Thirteen indicators](https://pedroodelvalle.github.io/economics-of-abundance/data/) · [Dados em português](https://pedroodelvalle.github.io/economics-of-abundance/pt/data/) · [Source records and tests](research/README.md)
+
+The data release supplements the working draft. It includes original figures from publishers, calculations we can repeat and published study estimates we can check only against the authors’ tables. The [evidence register](research/README.md) lists the limits of each check and corrections to earlier graphics. Run `python3 -B research/verify.py` to verify the checked-in data without a server or a network connection.
+
 ## Research questions
 
 | Topic | Proposed test | Public discussion |
@@ -30,7 +36,7 @@ This conceptual paper proposes five empirical tests. It reports no original expe
 
 ## Author disclosure
 
-Pedro Del Valle founded Conty, a company that helps businesses work with creators. The author has a commercial interest in the distribution hypothesis. This draft uses no private customer data. AI tools assisted with drafting, translation, editing and the archived illustrations.
+Pedro Del Valle founded Conty, a company that helps businesses work with creators. The author has a commercial interest in the distribution hypothesis. This draft uses no private customer data. AI tools assisted with writing, translation, illustrations, source discovery and numerical checks.
 
 [Contribution guidelines](CONTRIBUTING.md) · [Original essay, December 2026](https://github.com/Pedroodelvalle/economics-of-abundance/tree/f9744af2f17e6ff6d29759db0b94274f4989efdc)
 

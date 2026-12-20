@@ -95,10 +95,10 @@ const reviewRules = {
   drop: term("Omit missing cases", "Excluir casos sem registro"),
 };
 const comparisons = {
-  "1": term("Bot vs. no service", "Robô ou sem atendimento"),
-  "2": term("Bot vs. human", "Robô ou pessoa"),
-  "3": term("Bot + human vs. no service", "Dupla ou sem atendimento"),
-  "4": term("Bot + human vs. human", "Dupla ou pessoa"),
+  "1": term("Bot vs. no service", "Robô vs. sem atendimento"),
+  "2": term("Bot vs. human", "Robô vs. pessoa"),
+  "3": term("Bot + human vs. no service", "Dupla vs. sem atendimento"),
+  "4": term("Bot + human vs. human", "Dupla vs. pessoa"),
 };
 const adGroups = {
   Half: term("Half the slots on average", "Metade dos espaços, em média"),
@@ -196,8 +196,8 @@ export const datasets: Dataset[] = [
     type: "interval",
     x: term("Missing review time", "Tempo de revisão ausente"),
     legend: term(
-      "Change in time when AI was allowed",
-      "Variação do tempo com uso de IA permitido",
+      "Time with AI allowed, by treatment of missing review times",
+      "Tempo com IA permitida, por tratamento de revisões sem registro",
     ),
     series: [term("Time change", "Variação do tempo"), ...limits],
     suffix: "%",
@@ -491,7 +491,7 @@ export const datasets: Dataset[] = [
       ),
     },
     limitations: term(
-      "Revenue includes advertising and other services. Costs and one-off charges affect operating income. We cannot see how much an individual seller paid, how much production cost or which sales the platform made possible.",
+      "Revenue includes advertising and other services. Costs and one-off charges affect operating income. We cannot see how much an individual seller paid, the seller’s cost of production or which sales the platform made possible.",
       "A receita inclui publicidade e outros serviços. Custos e despesas pontuais afetam o lucro operacional. Os dados não mostram quanto cada vendedor pagou, quanto custou produzir ou quais vendas só aconteceram por causa da plataforma.",
     ),
   },
