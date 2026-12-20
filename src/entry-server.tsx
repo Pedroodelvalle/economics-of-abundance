@@ -13,7 +13,7 @@ export async function render(path: string) {
   const initial = publicFile(mount ? directoryPath(path) : path);
   const router = createSiteRouter(createMemoryHistory({ initialEntries: [initial] }));
   await router.load();
-  if (router.state.redirect) throw new Error(`Unexpected redirect for ${initial}`);
+  if (!router.state.matches.length) throw new Error(`No rendered route for ${initial}`);
   const body = renderToString(<RouterProvider router={router} />);
   const head = headTags(path, import.meta.env.VITE_SITE_URL)
     .map(({ name, attributes, text }) => {
