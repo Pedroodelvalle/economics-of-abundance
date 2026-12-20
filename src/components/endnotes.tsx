@@ -117,8 +117,8 @@ export function AgencyNotes() {
         <p>
           {
             term(
-              "We checked the published figures against their source tables. Where public records allowed, we also repeated the calculations. For food choices we could verify only the published range. The field test is a proposal. We haven’t run it.",
-              "Conferimos os números com as tabelas de origem e refizemos os cálculos quando havia dados públicos. Na comparação de escolhas de alimentos, só pudemos conferir os resultados publicados. O teste de compras é uma proposta. Ainda não o realizamos.",
+              "We checked the published tables and repeated the calculations where records were public. The comparison with other shoppers’ most popular choice is ours. The proposed field test has yet to run.",
+              "Conferimos as tabelas e refizemos os cálculos quando havia dados públicos. A comparação com o produto mais escolhido pelos outros participantes é nossa. O teste de compras ainda é uma proposta.",
             )[lang]
           }
         </p>

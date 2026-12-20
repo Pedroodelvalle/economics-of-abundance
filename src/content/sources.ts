@@ -20,6 +20,29 @@ export const sources = {
     ),
     url: "https://ccianet.org/wp-content/uploads/securepdfs/2026/11/2026-SPICE-Report_Final.pdf#page=56",
   },
+  twinsPaper: {
+    title: term(
+      "Peng et al., product choices, appendix J.4 (preprint)",
+      "Peng e colegas, escolhas de produtos, apêndice J.4 (preliminar)",
+    ),
+    url: "https://arxiv.org/pdf/2509.19088v5#page=119",
+  },
+  twinsFiles: {
+    title: term("Survey instrument and choices", "Questionário e escolhas"),
+    url: "https://github.com/TianyiPeng/Twin-2K-500-Mega-Study/tree/afe2bb933fce377ed196f441a4c12962cb55a53a/.dat/context_effects/raw_data",
+  },
+  twinsData: {
+    title: term("Archived model responses", "Respostas originais do modelo"),
+    url: "https://github.com/TianyiPeng/Twin-2K-500-Mega-Study/tree/afe2bb933fce377ed196f441a4c12962cb55a53a/results/context_effects",
+  },
+  heardPaper: {
+    title: term("Yin, Jia & Wakslak, PNAS, table 1", "Yin, Jia e Wakslak, PNAS, tabela 1"),
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC10998586/",
+  },
+  heardData: {
+    title: term("OSF data and questionnaires", "Dados e questionários no OSF"),
+    url: "https://osf.io/8wnmr/",
+  },
   promotion: {
     title: term(
       "Salvi et al., study 1, tables 4–7 (preprint)",
@@ -101,6 +124,20 @@ export const sources = {
       "ONU, Sistema de Contas Nacionais 2025, §§9.45 e 10.37",
     ),
     url: "https://unstats.un.org/Unsd/nationalaccount/docs/2025_SNA_Pre-edit.pdf",
+  },
+  extinctionStudy: {
+    title: term(
+      "Coleman et al., Scientific Reports, studies 1a and 2",
+      "Coleman e colegas, Scientific Reports, estudos 1a e 2",
+    ),
+    url: "https://www.nature.com/articles/s41598-026-39070-w",
+  },
+  extinctionFiles: {
+    title: term(
+      "Survey wording, data and analysis files",
+      "Questionários, dados e análises",
+    ),
+    url: "https://osf.io/kg9fw/",
   },
   xptStudy: {
     title: term(

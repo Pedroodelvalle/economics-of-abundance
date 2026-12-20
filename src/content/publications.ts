@@ -24,10 +24,10 @@ export const publications = {
     name: term("Who decides what we buy?", "Quem decide o que a gente compra?"),
     type: term("Research note", "Nota de pesquisa"),
     description: term(
-      "You might let an assistant order a gift. Would you let it choose one?",
-      "Você deixaria uma IA comprar um presente. E escolher qual?",
+      "A good gift says something about how well you know someone.",
+      "Um bom presente diz o quanto você conhece alguém.",
     ),
-    version: "0.1",
+    version: "0.2",
     github: `${repo}/blob/${agencyRevision}/research/agency`,
     image: "records",
   },

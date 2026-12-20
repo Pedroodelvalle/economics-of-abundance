@@ -223,6 +223,9 @@ async function check() {
           "o3-prices",
           "advertising-frequency",
           "shopping-permission",
+          "matching-choices",
+          "feeling-heard",
+          "extinction-beliefs",
           "promoted-books",
           "choosing-gifts",
           "ai-risk-forecasts",
@@ -242,7 +245,14 @@ async function check() {
         await readFile(`dist${href.slice(prefix.length)}.csv`, "utf8"),
         csvFor(d, lang),
       );
-      if (d.slug === "netflix-attention") {
+      if (
+        [
+          "netflix-attention",
+          "matching-choices",
+          "feeling-heard",
+          "extinction-beliefs",
+        ].includes(d.slug)
+      ) {
         const [download] = await Promise.all([
           page.waitForEvent("download"),
           chart.locator("a[download]").click(),
@@ -269,13 +279,16 @@ async function check() {
         assert.equal(await page.locator(".reading-note").count(), 4);
       }
       if (p.endsWith(publications.agency.path)) {
-        assert.equal(await page.locator(".article-chart").count(), 4);
+        assert.equal(await page.locator(".article-chart").count(), 5);
         assert.equal(await page.locator(".article-contents a").count(), 10);
         assert.equal(await page.locator(".article-art img").count(), 1);
         assert.equal(await page.locator(".article-chart .interval-chart").count(), 2);
-        assert.equal(await page.locator(".article-chart .horizontal-chart").count(), 2);
+        assert.equal(await page.locator(".article-chart .horizontal-chart").count(), 3);
         for (const slug of [
           "shopping-permission",
+          "matching-choices",
+          "feeling-heard",
+          "extinction-beliefs",
           "promoted-books",
           "choosing-gifts",
           "ai-risk-forecasts",
@@ -348,6 +361,21 @@ async function check() {
         await snap(page, `data-feature-${lang}`);
       }
     }
+    // Also check the new reading and charts with the other viewport in each language.
+    await page.setViewportSize(small ? desktop : mobile);
+    const more = ["matching-choices", "feeling-heard", "extinction-beliefs"];
+    for (const slug of more) {
+      const target = localize(`/data/${slug}`, lang);
+      await visit(page, target);
+      await page.locator(".chart").scrollIntoViewIfNeeded();
+      await snap(page, `${slug}-detail-${lang}`);
+      await accessibility(page);
+    }
+    const note = localize(publications.agency.path, lang);
+    await visit(page, note);
+    await page.locator("#agreement").scrollIntoViewIfNeeded();
+    await snap(page, `agreement-${lang}`);
+    await layout(page, note);
     await page.close();
   }
   const reader = await openPage(mobile, false);

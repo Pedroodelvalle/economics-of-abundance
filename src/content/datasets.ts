@@ -722,6 +722,7 @@ export const indicatorGroups = [
     name: term("Who decides?", "Quem decide?"),
     slugs: [
       "shopping-permission",
+      "matching-choices",
       "promoted-books",
       "shopping-agents",
       "shopping-support",
@@ -732,6 +733,7 @@ export const indicatorGroups = [
     name: term("Relationships and status", "Relações e status"),
     slugs: [
       "choosing-gifts",
+      "feeling-heard",
       "status-and-cards",
       "peers-and-ai",
       "meaning-and-relationships",
@@ -749,7 +751,7 @@ export const indicatorGroups = [
   },
   {
     name: term("Long-term forecasts", "Previsões de longo prazo"),
-    slugs: ["ai-risk-forecasts", "researcher-risk-estimates"],
+    slugs: ["ai-risk-forecasts", "researcher-risk-estimates", "extinction-beliefs"],
   },
 ].map(({ name, slugs }) => ({
   name,

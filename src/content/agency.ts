@@ -27,21 +27,30 @@ function labeled(
 
 const stages = {
   research_recommend: term(
-    "Recommends. I choose and order.",
-    "Sugere. Eu escolho e compro.",
+    "AI suggests. I choose and order.",
+    "A IA sugere. Eu escolho e compro.",
   ),
   assemble_cart: term(
-    "Fills the cart. I review and order.",
-    "Monta o carrinho. Eu reviso e compro.",
+    "AI fills the cart. I review and order.",
+    "A IA monta o carrinho. Eu reviso e compro.",
   ),
   order_after_approval: term(
-    "Orders after I approve each purchase.",
-    "Compra com minha aprovação a cada vez.",
+    "AI asks before each order.",
+    "A IA só compra se eu aprovar cada pedido.",
   ),
   order_within_limits: term(
-    "Orders within limits I set in advance.",
-    "Compra dentro dos limites que defini.",
+    "AI orders within limits I set.",
+    "A IA compra nos limites que defini.",
   ),
+};
+const menus = {
+  binary: term("Two options", "Duas opções"),
+  attraction: term("Three, including a decoy", "Três, com uma opção inferior"),
+  compromise: term("Three, with a middle option", "Três, com uma opção intermediária"),
+};
+const writers = {
+  human: term("Written by a person", "Resposta de uma pessoa"),
+  ai: term("Written by AI", "Resposta da IA"),
 };
 const bookChoices = {
   promoted: term("Choosing a promoted title", "Escolher um título promovido"),
@@ -86,6 +95,10 @@ const tournament = {
   superforecasters: term("Superforecasters", "Superprevisores"),
   ai_domain_experts: term("AI specialists", "Especialistas em IA"),
 };
+const extinctionStudies = {
+  "1a": term("July 2022", "Julho de 2022"),
+  "2": term("March 2024", "Março de 2024"),
+};
 const wordings = {
   advances: term("AI advances · no deadline", "Avanços da IA · sem prazo"),
   inability_to_control: term(
@@ -116,10 +129,7 @@ export const decisionStudies: Dataset[] = [
     image: "shop",
     audit: "ccia/README.md",
     topic: term("Permission to buy", "Permissão para comprar"),
-    name: term(
-      "How far would you let AI shop for you?",
-      "Até onde você deixaria a IA comprar por você?",
-    ),
+    name: term("Would you let AI place the order?", "Você deixaria a IA fechar a compra?"),
     question: term(
       "At what point would you want the assistant to ask first?",
       "Em que momento a IA deveria pedir sua autorização?",
@@ -148,6 +158,43 @@ export const decisionStudies: Dataset[] = [
     limitations: term(
       "People could be comfortable with several options. No scenario granted unlimited discretion. In a separate single-response question, 13% selected a past automatic purchase under preset rules. We could not verify those orders, respondent-level data or weights.",
       "Uma pessoa podia aceitar várias opções. Nenhuma dava carta branca à IA. Em outra pergunta, com resposta única, 13% assinalaram já ter feito uma compra automática com limites prévios. Não foi possível conferir as transações, os dados individuais nem os pesos.",
+    ),
+  },
+  {
+    slug: "matching-choices",
+    image: "shop",
+    audit: "twins/README.md",
+    topic: term("Predicting a choice", "Previsão de escolhas"),
+    name: term("Which guess matched more often?", "Qual palpite acertou mais?"),
+    question: term(
+      "Would an AI that knows your past answers pick the same product as you?",
+      "Uma IA que conhece suas respostas anteriores escolheria o mesmo produto que você?",
+    ),
+    description: term(
+      "A model with each person’s survey history did better on the two-option task. Choosing the most popular product among everyone else worked better on both three-option tasks.",
+      "Com duas opções, a IA com acesso ao histórico da pessoa acertou mais vezes. Nas duas situações com três opções, foi melhor apostar no produto mais popular entre os demais participantes.",
+    ),
+    period: term("501 people per task · 2025", "501 pessoas por situação · 2025"),
+    type: "bars",
+    x: term("Product options", "Opções de produto"),
+    legend: term("Share matching the person’s choice", "Acertos na previsão da escolha"),
+    series: [
+      term("GPT-4.1 with a profile", "GPT-4.1 com perfil"),
+      term("Peers’ top pick", "Mais popular entre os demais"),
+    ],
+    suffix: "%",
+    decimals: 2,
+    max: 100,
+    step: 25,
+    rows: facts.matches.map((r) => labeled(r.task, menus, r.model, r.popular)),
+    sources: ["twinsPaper", "twinsFiles", "twinsData"],
+    method: term(
+      "Each participant chose a phone, a TV and a printer. We matched the model’s answers to each person and product menu. Then we set that person’s vote aside and picked the most common answer among the others who saw the same options. This second comparison is ours. The model matched 290, 294 and 275 people. The popularity rule matched 279, 315 and 291.",
+      "Cada participante escolheu um celular, uma TV e uma impressora. Conferimos a resposta da IA para cada pessoa e lista de produtos. Depois tiramos o voto da própria pessoa e escolhemos o item mais popular entre os demais que viram as mesmas opções. Essa segunda comparação é nossa. A IA acertou 290, 294 e 275 vezes. O palpite pela popularidade acertou 279, 315 e 291 vezes.",
+    ),
+    limitations: term(
+      "Preprint. The same people appear in every row. They picked from short lists without paying. The popularity rule uses other people’s answers from the study. These results cannot tell us how much personalization helps in a store or whether buyers would be happy to delegate.",
+      "Estudo preliminar. As mesmas pessoas aparecem nas três linhas. Elas escolheram em listas curtas, sem pagar. O palpite por popularidade usa respostas dos demais participantes. Os resultados deixam em aberto o valor da personalização numa loja e a disposição de delegar a compra.",
     ),
   },
   {
@@ -189,6 +236,46 @@ export const decisionStudies: Dataset[] = [
     limitations: term(
       "Preprint. The second question covered every selected book, promoted or otherwise. It was asked before readers learned of the promotion. Readers risked a bonus and ultimately received cash. There was no own-money purchase. The public files support checks of the tables, without individual records.",
       "Trabalho preliminar. A segunda pergunta incluía qualquer livro escolhido e veio antes da revelação da promoção. Os leitores decidiram sobre um bônus e acabaram recebendo em dinheiro. Ninguém gastou dinheiro próprio. Os arquivos públicos permitem conferir tabelas, sem dados individuais.",
+    ),
+  },
+  {
+    slug: "feeling-heard",
+    image: "records",
+    audit: "heard/README.md",
+    topic: term("Feeling heard", "Sentir-se ouvido"),
+    name: term("Who wrote the reply?", "Quem escreveu a resposta?"),
+    question: term(
+      "Does it matter who you think is listening?",
+      "Saber quem escreveu muda como você recebe a resposta?",
+    ),
+    description: term(
+      "People felt less heard when told AI had replied, even when a person had written the message. When both sources were correctly identified, the difference was inconclusive.",
+      "Quem leu que a resposta vinha da IA se sentiu menos ouvido, mesmo quando outra pessoa havia escrito. Quando as duas autorias foram informadas corretamente, a diferença foi inconclusiva.",
+    ),
+    period: term("US · Published in 2024", "EUA · Publicação de 2024"),
+    type: "bars",
+    x: term("Who actually wrote it", "Quem escreveu de fato"),
+    legend: term(
+      "How heard people felt, mean score from 1 to 7",
+      "Quanto a pessoa se sentiu ouvida, média de 1 a 7",
+    ),
+    series: [
+      term("Told it was a person", "Autoria atribuída a uma pessoa"),
+      term("Told it was AI", "Autoria atribuída à IA"),
+    ],
+    suffix: "",
+    decimals: 2,
+    max: 7,
+    step: 1,
+    rows: facts.heard.map((r) => labeled(r.writer, writers, r.human, r.ai)),
+    sources: ["heardPaper", "heardData"],
+    method: term(
+      "Each person described a difficult experience. Researchers randomized who replied, another participant or Bing Chat, and separately who got credit. We recomputed six ratings for each of 455 recipients and averaged the scores within each group. The groups had 111, 110, 110 and 124 people in table order.",
+      "Cada pessoa descreveu uma situação difícil. Os autores sortearam quem responderia, outro participante ou o Bing Chat, e a quem atribuiriam a mensagem. Recalculamos a média de seis notas para cada uma das 455 pessoas e depois a média de cada grupo. Na ordem da tabela, eram 111, 110, 110 e 124 participantes.",
+    ),
+    limitations: term(
+      "All messages named a source. Each participant read just one reply. The human writer was a stranger. The study measures an immediate reaction among those who completed it. Neither lasting relationships nor purchases were observed.",
+      "Todas as respostas indicavam uma autoria. Cada pessoa recebeu uma única mensagem, escrita por um desconhecido ou pelo chatbot. O estudo mediu a reação imediata de quem o concluiu. Compras e relações duradouras ficaram fora do experimento.",
     ),
   },
   {
@@ -408,6 +495,46 @@ export const decisionStudies: Dataset[] = [
     limitations: term(
       "The sector that pays can differ from the beneficiary. The accounts include services without a checkout, such as imputed rent. Neither series identifies who chose an item, whose income funded a particular order or how much an agent could spend on its own.",
       "Quem paga pode ser diferente de quem recebe. As contas incluem serviços sem compra em loja, como o aluguel imputado. As séries não identificam quem escolheu o item, de qual renda veio o dinheiro do pedido ou quanto um agente pôde gastar sozinho.",
+    ),
+  },
+  {
+    slug: "extinction-beliefs",
+    image: "world",
+    audit: "extinction/README.md",
+    topic: term("Extinction, any cause", "Extinção por qualquer causa"),
+    name: term(
+      "How likely did people think human extinction was?",
+      "Que chance as pessoas atribuíram à extinção humana?",
+    ),
+    question: term(
+      "How much did estimates differ within each US sample?",
+      "Quanto as estimativas variaram dentro de cada amostra dos EUA?",
+    ),
+    description: term(
+      "Two US surveys asked about humanity dying out permanently within the next 100 years, from any cause. Both groups gave a median answer of 5%. The range of opinions was wide.",
+      "Duas pesquisas nos EUA perguntaram sobre a extinção definitiva da humanidade nos 100 anos seguintes, por qualquer causa. As respostas variaram bastante. Nas duas amostras, a mediana foi de 5%.",
+    ),
+    period: term("Two US samples", "Duas amostras dos EUA"),
+    type: "distribution",
+    legend: term(
+      "Personal estimates for the next 100 years, any cause",
+      "Estimativas pessoais para os 100 anos seguintes, por qualquer causa",
+    ),
+    x: term("Survey date and sample size", "Data da pesquisa e tamanho da amostra"),
+    series: percentiles,
+    suffix: "%",
+    decimals: 1,
+    max: 40,
+    step: 10,
+    rows: facts.panels.map((r) => forecasts(r.study, extinctionStudies, r)),
+    sources: ["extinctionStudy", "extinctionFiles"],
+    method: term(
+      "We applied the authors’ sample filters for studies 1a and 2 and checked the question in each questionnaire. We sorted the answers and calculated each group’s median and quartiles. The event requires that no human ever live again. The century starts at the survey date.",
+      "Aplicamos os critérios dos autores aos estudos 1a e 2 e conferimos os dois questionários. Ordenamos as respostas e calculamos a mediana e os quartis de cada grupo. A pergunta supõe que nenhum ser humano volte a existir. O prazo começa na data de cada pesquisa.",
+    ),
+    limitations: term(
+      "These volunteers estimated a risk. The bars show how their answers varied. The samples differ and cannot establish a trend or isolate AI. In 2022 the file contains 213 rows and the paper reports 198 recruits. The authors’ filters recover the reported 185 participants and summary statistics.",
+      "As barras mostram quanto as estimativas dos participantes variaram. As amostras são distintas e não permitem estabelecer uma tendência ou isolar o risco da IA. Em 2022, o arquivo tem 213 linhas e o artigo informa 198 recrutados. Os filtros dos autores reproduzem os 185 participantes da análise e suas estatísticas.",
     ),
   },
   {

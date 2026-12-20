@@ -4,7 +4,7 @@ export const project = "The Economics of Abundance";
 export const repo = "https://github.com/Pedroodelvalle/economics-of-abundance";
 export const original = "f9744af2f17e6ff6d29759db0b94274f4989efdc";
 export const draftRevision = "16bfc999dfa6151fedf7e02e36032da00a3dc396";
-export const agencyRevision = "d40490015630dd7eb2f0d68e548a69c7b6350d9f";
+export const agencyRevision = "d6c68e2b9d7536283a3a04728d4b0a7e8cca545e";
 export const author = "Pedro Del Valle";
 export const social = {
   website: "https://blog.appconty.com/autores/pedro-d-del-valle",

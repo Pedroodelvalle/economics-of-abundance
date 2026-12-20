@@ -124,6 +124,19 @@ test("Agency data separate opinions, experiments, survey responses and spending"
     return data.rows.map((r) => r.values);
   };
   assert.deepEqual(rows("shopping-permission"), [[56], [48], [46], [39]]);
+  assert.deepEqual(rows("matching-choices"), [
+    [57.88, 55.69],
+    [58.68, 62.87],
+    [54.89, 58.08],
+  ]);
+  assert.deepEqual(rows("feeling-heard"), [
+    [5.51, 4.82],
+    [6.12, 5.41],
+  ]);
+  assert.deepEqual(rows("extinction-beliefs"), [
+    [5, 0.1, 30],
+    [5, 1, 21],
+  ]);
   assert.deepEqual(rows("promoted-books"), [
     [34.4, 25.4, 43.3],
     [7.4, -1.8, 16.5],
@@ -145,7 +158,11 @@ test("Agency data separate opinions, experiments, survey responses and spending"
     [10, 1, 30],
     [5, 0.1, 20],
   ]);
-  for (const slug of ["ai-risk-forecasts", "researcher-risk-estimates"]) {
+  for (const slug of [
+    "ai-risk-forecasts",
+    "researcher-risk-estimates",
+    "extinction-beliefs",
+  ]) {
     const item = datasetBySlug(slug);
     assert(item && item.type === "distribution");
     for (const lang of locales) {

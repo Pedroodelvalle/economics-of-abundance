@@ -233,7 +233,7 @@ async function interactions() {
   await page.goBack();
   await page.locator(".data-feature > a").click();
   await page.waitForURL(`${origin}${publications.agency.path}`);
-  assert.equal(await page.locator(".article-chart").count(), 4);
+  assert.equal(await page.locator(".article-chart").count(), 5);
   await page.goBack();
   for (const [index, q] of questions.entries()) {
     await page.locator(`a[href="/questions#${q.id}"]`).click();

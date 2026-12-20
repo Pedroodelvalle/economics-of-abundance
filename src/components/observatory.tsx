@@ -24,8 +24,8 @@ export function ObservatoryFeature() {
         <p className="pub-lead">
           {
             term(
-              "In one survey, 2,252 US adults considered four ways to hand over part of a purchase. How much of the decision would you keep?",
-              "Uma pesquisa ouviu 2.252 adultos nos EUA sobre quatro maneiras de dividir uma compra com a IA. Que parte da decisão você guardaria para si?",
+              "In September 2026, Morning Consult asked 2,252 US adults which parts of shopping they’d feel comfortable handing over to AI.",
+              "Em setembro de 2026, a Morning Consult ouviu 2.252 adultos nos EUA sobre as etapas da compra que confiariam à IA.",
             )[lang]
           }
         </p>
