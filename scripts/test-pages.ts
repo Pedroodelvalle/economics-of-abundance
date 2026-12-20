@@ -227,6 +227,7 @@ async function check() {
           "o3-prices",
           "advertising-frequency",
           "shopping-permission",
+          "shopping-influence",
           "matching-choices",
           "feeling-heard",
           "relationships-brazil",
@@ -366,6 +367,7 @@ async function check() {
         assert.equal(await page.locator(".article-chart .horizontal-chart").count(), 3);
         for (const slug of [
           "shopping-permission",
+          "shopping-influence",
           "matching-choices",
           "feeling-heard",
           "relationships-brazil",

@@ -9,6 +9,20 @@ export const sources = {
     ),
     url: "https://ccianet.org/wp-content/uploads/securepdfs/2026/11/2026-SPICE-Report_Final.pdf#page=55",
   },
+  cciaInfluence: {
+    title: term(
+      "CCIA and Morning Consult, SPICE, figure 43",
+      "CCIA e Morning Consult, SPICE, figura 43",
+    ),
+    url: "https://ccianet.org/wp-content/uploads/securepdfs/2026/11/2026-SPICE-Report_Final.pdf#page=53",
+  },
+  cciaCheckout: {
+    title: term(
+      "SPICE, place of payment, figure 44",
+      "SPICE, onde a pessoa pagou, figura 44",
+    ),
+    url: "https://ccianet.org/wp-content/uploads/securepdfs/2026/11/2026-SPICE-Report_Final.pdf#page=54",
+  },
   cciaUse: {
     title: term("SPICE, reported use, figure 41", "SPICE, relatos de uso, figura 41"),
     url: "https://ccianet.org/wp-content/uploads/securepdfs/2026/11/2026-SPICE-Report_Final.pdf#page=52",

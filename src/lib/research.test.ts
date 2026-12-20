@@ -7,6 +7,7 @@ import { publications } from "@/content/publications";
 import { questions } from "@/content/questions";
 import { revisions } from "@/content/revisions";
 import { referenceGroups, sources } from "@/content/sources";
+import facts from "../../research/series.json";
 import { citation } from "./citation";
 import { csvFor } from "./data";
 import { acquisitionShare, channelValue } from "./economics";
@@ -124,6 +125,21 @@ test("Agency data separate opinions, experiments, survey responses and spending"
     return data.rows.map((r) => r.values);
   };
   assert.deepEqual(rows("shopping-permission"), [[56], [48], [46], [39]]);
+  const influence = rows("shopping-influence");
+  assert.deepEqual(influence, [
+    [28, 24],
+    [25, 23],
+    [19, 23],
+    [12, 13],
+    [8, 8],
+    [8, 9],
+  ]);
+  assert.deepEqual(
+    [0, 1].map((col) =>
+      influence.slice(1, 4).reduce((sum, pair) => sum + Number(pair[col]), 0),
+    ),
+    [56, 59],
+  );
   assert.deepEqual(rows("matching-choices"), [
     [57.88, 55.69],
     [58.68, 62.87],
@@ -368,6 +384,42 @@ test("Site references include all links in the research bibliography", () => {
     ]),
     new Set(Object.keys(sources)),
   );
+});
+
+test("Both editions of each answer quote the reviewed observations", () => {
+  const office = facts.office;
+  const outlook = office.find((r) => r.item === "outlook");
+  const outside = office.find((r) => r.item === "three_apps_outside");
+  const first = facts.netflix.find((r) => r.period === "2025H1");
+  const next = facts.netflix.find((r) => r.period === "2026H1");
+  const customers = facts.influence[0];
+  const cost = facts.passthrough.find((r) => r.item === "overall");
+  const click = facts.ads.find((r) => r.outcome === "1-2-click");
+  assert(outlook && outside && first && next && customers && cost && click);
+  const affected = facts.influence.slice(1, 4);
+  const figures = {
+    work: [String(Math.round(-outlook.estimate)), String(-outside.estimate)],
+    attention: [
+      ...[first, next].map((row) => `${row.top.toFixed(2)}%`),
+      ...[first, next].map((row) => `${row.percentile.toFixed(2)}%`),
+      String(first.percentileCount),
+      String(next.percentileCount),
+    ],
+    agents: [
+      customers.n.toLocaleString("en-US"),
+      `${affected.reduce((sum, row) => sum + row.shop, 0)}%`,
+      `${affected.reduce((sum, row) => sum + row.product, 0)}%`,
+    ],
+    distribution: [`${cost.estimate}%`],
+    trust: [`${click.estimate}%`],
+  };
+  for (const { id, evidence } of questions) {
+    for (const value of figures[id]) {
+      assert(evidence.en.includes(value), `${id}: ${value}`);
+      const pt = value.replace(/[.,]/g, (c) => (c === "." ? "," : "."));
+      assert(evidence.pt.includes(pt), `${id}: ${pt}`);
+    }
+  }
 });
 
 test("Open questions match GitHub discussions and research design in the repository", () => {

@@ -888,6 +888,7 @@ export const indicatorGroups = [
     name: term("Who decides?", "Quem decide?"),
     slugs: [
       "shopping-permission",
+      "shopping-influence",
       "last-item",
       "matching-choices",
       "promoted-books",

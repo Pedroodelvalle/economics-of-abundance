@@ -4,13 +4,10 @@ import { term } from "@/lib/locale";
 export const questions = [
   {
     id: "work",
-    name: term(
-      "Where does the time AI saves us go?",
-      "Pra onde vai o tempo que a IA economiza?",
-    ),
+    name: term("What comes after the service economy?", "O que vem depois dos serviços?"),
     answer: term(
-      "First, we expect the workday to change shape. An accountant who finishes the books early can take on another client before anyone thinks of shortening her week.",
-      "A rotina deve mudar primeiro. Se uma contadora fecha as contas do mês mais cedo, é mais provável que ganhe outro cliente pra atender do que uma tarde de folga.",
+      "For now, more services. We expect work to change within occupations first. An accountant who closes the books early is more likely to get another client than an afternoon off.",
+      "Por enquanto, mais serviços. A rotina deve mudar primeiro. Se uma contadora fecha as contas do mês mais cedo, é mais provável que ganhe outro cliente pra atender do que uma tarde de folga.",
     ),
     evidence: term(
       "Across 66 firms, people offered Copilot spent about 82 fewer minutes a week in Outlook. Activity in three work apps outside usual hours fell by 15 minutes. Those figures overlap. On some coding tasks, developers actually took longer with AI.",
@@ -18,7 +15,7 @@ export const questions = [
     ),
     prediction: term(
       "In a comparable trial, we expect email time to fall by more than half an hour a week. We expect a smaller reduction, if any, in paid hours.",
-      "Em outro teste parecido, a gente espera que cada pessoa economize mais de meia hora por semana no e-mail. A jornada paga deve encolher menos que isso ou até continuar igual.",
+      "Se outro grupo repetir o teste, esperamos uma economia média de mais de meia hora por semana no e-mail. A jornada paga deve cair menos de meia hora, se cair.",
     ),
     test: term(
       "We’ll look for an independent trial that tracks email and actual paid time for the same workers. A drop of half an hour or more in paid time would go against our prediction. We’d also check quality and work taken home.",
@@ -29,20 +26,20 @@ export const questions = [
   {
     id: "attention",
     name: term(
-      "When the catalogue grows, who gets seen?",
-      "Com tanta coisa pra assistir, quem ganha a nossa atenção?",
+      "Do bigger catalogues concentrate attention?",
+      "Com mais opções, a atenção se concentra em poucos sucessos?",
     ),
     answer: term(
-      "A bigger catalogue gives newcomers a shot. So far we see little reason to expect the biggest hits to take a much larger share of the evening.",
-      "A gente aposta que vai sobrar espaço pra quem está começando. Um catálogo maior pode dar mais opções ao público sem que os grandes sucessos tomem uma fatia muito maior da audiência.",
+      "It depends on who counts as a hit. The 100 most watched entries on Netflix kept about the same share. The top 1% gained ground, but that group also got bigger.",
+      "Depende de onde a gente corta a lista. Na Netflix, os 100 mais vistos ficaram com quase a mesma fatia da audiência. Se a gente olha pro 1% mais visto, a fatia cresceu. Só que agora cabem mais títulos nesse grupo.",
     ),
     evidence: term(
-      "Netflix listed more titles in the first half of 2026 than a year earlier. The top 100 took about 19% of listed hours both times. On Spotify, monthly playback per active account stayed close to 25 hours from 2019 to 2025.",
-      "No primeiro semestre de 2026, a Netflix listou mais títulos do que um ano antes. Nos dois períodos, os 100 mais vistos ficaram com cerca de 19% das horas assistidas. No Spotify, a média mensal ficou perto de 25 horas por conta ativa de 2019 a 2025.",
+      "Compare the first halves of 2025 and 2026. The top 100 took 19.00% and 19.07% of named viewing hours. The top 1% went from 24.50% to 25.23%. It took 162 entries to reach that cutoff the first year and 174 the next. One producer could own many of them.",
+      "Do primeiro semestre de 2025 pro de 2026, a fatia dos 100 mais vistos passou de 19,00% pra 19,07% das horas assistidas. Já a do 1% mais visto passou de 24,50% pra 25,23%. A lista cresceu de 162 pra 174 títulos. Vários deles podem ser da mesma produtora.",
     ),
     prediction: term(
       "We expect the top 100 to stay below 20% of named Netflix viewing hours in the first half of 2027. We know much less about the people behind those titles.",
-      "No primeiro semestre de 2027, nossa aposta é que os 100 mais vistos fiquem abaixo de 20% das horas assistidas na Netflix. Sobre quem produz esses títulos, ainda sabemos pouco.",
+      "No primeiro semestre de 2027, esperamos que os 100 mais vistos ainda fiquem abaixo de 20% das horas que a Netflix atribui a títulos específicos.",
     ),
     test: term(
       "We’ll rank by hours, count seasons separately and keep unnamed entries out of both sides of the fraction. A share of 20% or more misses the call. To test opportunity for newcomers, we’d also need to follow first releases by distinct producers in the same market.",
@@ -57,12 +54,12 @@ export const questions = [
       "Quando a IA compra por você, quem decide?",
     ),
     answer: term(
-      "We expect shoppers to give up the choice of shop before they give up the choice of gift. The assistant can decide which sellers get a chance even if you approve every payment.",
-      "A gente deve deixar a IA escolher a loja bem antes de deixar que ela escolha o presente. Mesmo que você aprove cada pagamento, o assistente já pode ter decidido quais lojas você vai ver.",
+      "You can keep the last word on every payment while the assistant decides which sellers you’ll ever see. A shop can lose a customer before the first automatic order.",
+      "Você pode aprovar cada pagamento e deixar que a IA decida quais lojas aparecem na sua tela. Uma loja pode perder o cliente antes mesmo da primeira compra automática.",
     ),
     evidence: term(
-      "In a US survey, 56% felt comfortable getting product suggestions from AI. Just 39% felt comfortable letting it place orders within rules they set. In a separate study, people were more willing to hand over checkout when they imagined stock running out.",
-      "Nos EUA, 56% dos entrevistados se sentiam à vontade pra receber sugestões de uma IA. Quando ela podia fechar o pedido sozinha dentro de limites combinados, eram 39%. Em outro estudo, mais gente aceitou a compra automática ao imaginar uma promoção com pouco estoque e pouco tempo.",
+      "One finding gives us pause. Of 1,323 US adults who used AI while shopping, 56% said it influenced the store and 59% the brand or product. The survey asked about influence. Someone who took advice could still have made the whole decision.",
+      "Um dado faz a gente pensar duas vezes. Nos EUA, entre 1.323 pessoas que usaram IA nas compras, 56% disseram que ela influenciou a escolha da loja e 59% a da marca ou do produto. Dá pra mudar de ideia depois de ouvir uma sugestão e ainda decidir tudo por conta própria.",
     ),
     prediction: term(
       "At the same price, more people will let AI choose the shop than the gift. We also expect more delegation on repeat orders and when a chosen item might sell out.",
@@ -70,9 +67,9 @@ export const questions = [
     ),
     test: term(
       "Randomly offer to pick the seller for a given gift or the gift at a given shop, with a manual option in both groups. Keep prices, delivery and the number of choices equal. If people delegate the gift at least as often, we’ll reconsider. Test repeat orders and the risk of missing out separately.",
-      "Um sorteio define se a IA se oferece pra escolher a loja ou o presente. O preço, o prazo e o número de opções são iguais. Sempre dá pra comprar sem IA. Se a IA for tão requisitada pra escolher o presente quanto a loja, ou até mais, vamos rever a aposta. As compras de rotina e o risco de perder uma oferta entram em testes separados.",
+      "Por sorteio, um grupo pode deixar a IA escolher a loja. O outro pode deixar a IA escolher o presente. O preço, o prazo e o número de opções são iguais. Sempre dá pra comprar sem IA. Se o segundo grupo recorrer à IA tanto quanto o primeiro ou mais, vamos rever a aposta. As compras de rotina e a pressa entram em testes separados.",
     ),
-    datasets: ["shopping-permission", "last-item"],
+    datasets: ["shopping-influence", "shopping-permission", "last-item"],
   },
   {
     id: "distribution",
@@ -81,8 +78,8 @@ export const questions = [
       "Se produzir custa menos, quem fica com a diferença?",
     ),
     answer: term(
-      "The buyer has the best shot when switching is easy. A platform can ask for more when it brings in customers the seller can’t reach anywhere else.",
-      "Se é fácil trocar de fornecedor, o cliente tem mais chance de pagar menos. Uma plataforma consegue cobrar mais quando traz compradores que a loja dificilmente alcançaria por outro caminho.",
+      "Buyers stand to gain when switching is easy. To see how much an ad is worth to a shop, compare what the shop earns with the ad to what it would earn through its best alternative.",
+      "Se é fácil trocar de fornecedor, o cliente tem mais chance de pagar menos. Pra saber quanto a loja pode pagar por um anúncio, a gente compara o lucro que ele traz, antes de cobrar pelo espaço, com o que a loja ganharia pela melhor alternativa.",
     ),
     evidence: term(
       "In a trial in Kenya, lower prices passed 22.4% of a temporary cut in maize traders’ costs to buyers. The amount sold also changed. The rest of the saving can’t simply be counted as profit.",
@@ -100,25 +97,22 @@ export const questions = [
   },
   {
     id: "trust",
-    name: term(
-      "Is it worth working with the same creator twice?",
-      "Vale a pena trabalhar de novo com o mesmo criador?",
-    ),
+    name: term("What would overturn our thesis?", "O que faria a gente rever a tese?"),
     answer: term(
-      "We’d try it when someone can show what happened after months of use. For a product you can judge in a glance, hearing from several people might be worth more.",
-      "A gente repetiria a parceria se o criador pudesse voltar meses depois e mostrar como o produto se saiu. Se dá pra avaliar o produto de cara, talvez valha mais ouvir várias pessoas.",
+      "If customers get easier to reach as production gets cheaper, intermediaries could earn less. We’d reconsider if both total profit and profit per extra sale fell persistently where supply grew fastest, compared with similar markets.",
+      "E se conquistar clientes ficar tão fácil quanto produzir? Vamos comparar mercados parecidos. Se, por vários anos, o lucro dos intermediários cair mais justamente onde a oferta mais cresceu, a gente vai ter que rever a aposta. Isso vale pro lucro total e pro lucro por venda extra.",
     ),
     evidence: term(
-      "This is our least certain answer. In one Facebook experiment, showing two friends’ names instead of one raised the click rate by 10.3% when two friends qualified. That gives us a reason to take the competing idea seriously. It tells us little about profit.",
-      "É a resposta em que temos menos confiança. Num teste do Facebook, quando dois amigos podiam aparecer num anúncio, mostrar os dois nomes em vez de um só aumentou a taxa de cliques em 10,3%. É um bom motivo pra levar a outra hipótese a sério. Mas um clique ainda está longe de ser uma venda.",
+      "Start with a smaller bet. Is it worth working with the same creator twice? There’s a case for hearing from different people. In a Facebook experiment, when two friends qualified, showing both names instead of one raised the click rate by 10.3%. That tells us little about profit.",
+      "Dá pra começar com uma aposta menor. Vale repetir uma parceria com o mesmo criador? Talvez duas pessoas diferentes convençam mais. Num teste do Facebook, quando dois amigos podiam aparecer num anúncio, mostrar os dois nomes em vez de um só aumentou a taxa de cliques em 10,3%. Mas um clique ainda está longe de ser uma venda.",
     ),
     prediction: term(
       "For products that take time to judge, we expect a follow-up by the same creator to earn more after costs than two different creators at the same budget.",
-      "Se só dá pra avaliar o produto depois de meses de uso, dois relatos do mesmo criador devem render mais lucro pra marca do que dois criadores falando uma vez cada, com o mesmo orçamento.",
+      "Se o produto leva meses pra mostrar se vale a pena, a gente aposta em ouvir o mesmo criador duas vezes. Com o mesmo orçamento, o segundo relato dele deve trazer mais lucro do que uma indicação de outra pessoa.",
     ),
     test: term(
       "Compare repeat, rotating and no-campaign groups. Count all channels, subtract fees and returns, and allow time for refunds. If repeat partnerships fail to beat either alternative, we reconsider. Pedro founded Conty, which works with creators, so he has a stake in this question.",
-      "Vamos comparar três grupos. Um vê o mesmo criador duas vezes, outro vê dois criadores e o terceiro fica sem campanha. A conta inclui todos os canais, cachês e devoluções. A parceria longa precisa superar as duas alternativas. Pedro fundou a Conty, que trabalha com criadores, e tem interesse comercial nessa resposta.",
+      "Vamos comparar três grupos. Um vê o mesmo criador duas vezes, outro vê dois criadores e o terceiro fica sem campanha. Vamos somar o resultado de todos os canais e descontar cachês e devoluções. Repetir a parceria precisa render mais do que as outras duas opções. Pedro fundou a Conty, que trabalha com criadores, e tem interesse comercial nessa resposta.",
     ),
     datasets: ["names-in-ads", "creator-purchases", "advertising-frequency"],
   },

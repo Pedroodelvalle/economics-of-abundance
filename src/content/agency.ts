@@ -161,6 +161,68 @@ export const decisionStudies: Dataset[] = [
     ),
   },
   {
+    slug: "shopping-influence",
+    image: "shop",
+    audit: "ccia/choice.md",
+    topic: term("Store or product?", "Loja ou produto?"),
+    name: term(
+      "Did AI change where you shopped or what you bought?",
+      "A IA mudou a escolha da loja ou do produto?",
+    ),
+    question: term(
+      "You went in looking for a pair of shoes. Did you end up choosing a different pair or buying from a different store?",
+      "Você foi atrás de um tênis. Acabou levando outro modelo ou comprando em outra loja?",
+    ),
+    description: term(
+      "In a US survey of people who used AI while shopping, 56% said it influenced the store and 59% the brand or product. For a switch to a familiar alternative alone, the figures were 25% and 23%. The answer depends on what counts as influence.",
+      "Nos EUA, 56% dos entrevistados que usaram IA nas compras disseram que ela influenciou a escolha da loja e 59% a da marca ou do produto. Contando só quem mudou de ideia e escolheu outra opção conhecida, a ordem se inverte. Foram 25% e 23%.",
+    ),
+    period: term("US · September 2026", "EUA · Setembro de 2026"),
+    type: "bars",
+    x: term("Reported outcome", "O que aconteceu"),
+    legend: term(
+      "The last time 1,323 respondents used AI while shopping",
+      "O que 1.323 pessoas contaram sobre a última vez que usaram IA nas compras",
+    ),
+    series: [term("Store", "Loja"), term("Brand or product", "Marca ou produto")],
+    suffix: "%",
+    max: 30,
+    step: 10,
+    rows: facts.influence.map((r) =>
+      labeled(
+        r.outcome,
+        {
+          unchanged: term("Same choice as before", "Eu já escolheria essa opção"),
+          switched_to_another_familiar_option: term(
+            "Switched to a familiar option",
+            "Troquei por outra que já conhecia",
+          ),
+          undecided_help_choosing_a_familiar_option: term(
+            "Undecided, picked a familiar option with help",
+            "Estava em dúvida e a IA me ajudou a escolher uma que eu já conhecia",
+          ),
+          first_purchase_from_seller_or_brand: term(
+            "First time buying from this store or brand",
+            "Primeira compra nessa loja ou dessa marca",
+          ),
+          no_purchase: term("Didn’t buy", "Não comprei"),
+          unknown: term("Unsure", "Não sei"),
+        },
+        r.shop,
+        r.product,
+      ),
+    ),
+    sources: ["cciaInfluence", "cciaCheckout"],
+    method: term(
+      "Morning Consult surveyed 2,252 US adults for CCIA, a tech industry association. These two questions cover the 1,323 who used AI while shopping. In each column the report counts a switch, help with an undecided choice and a first purchase from a store or brand as influence. The six rows keep everyone in the group, including people who didn’t buy.",
+      "A Morning Consult ouviu 2.252 adultos nos EUA a pedido da CCIA, uma associação de empresas de tecnologia. As duas perguntas foram feitas a quem usou IA nas compras. A pesquisa contou como influência três situações. A pessoa mudou de ideia, recebeu ajuda pra sair da dúvida ou escolheu uma loja ou marca da qual nunca tinha comprado. Mantivemos na conta até quem não comprou nada.",
+    ),
+    limitations: term(
+      "These recollections do not tell us who gave up the decision or who was buying a gift. We lack paired responses to test the difference. With the same base, 8% reported no purchase here and 11% in the question about where they paid. We can’t reconcile the two or calculate a conversion rate.",
+      "Esses relatos não dizem quem deixou a IA decidir nem quem comprava um presente. Sem as respostas de cada pessoa às duas perguntas, não dá pra testar a diferença. Aqui, 8% disseram que não compraram. Quando a pergunta foi onde pagaram, foram 11%. O relatório não explica a diferença. Por isso, não calculamos uma taxa de conversão.",
+    ),
+  },
+  {
     slug: "last-item",
     image: "shop",
     audit: "urgency/README.md",

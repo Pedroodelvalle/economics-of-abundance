@@ -27,7 +27,7 @@ export const publications = {
       "A good gift says something about how well you know someone.",
       "Às vezes, o que faz um presente ser especial é saber que alguém pensou em você.",
     ),
-    version: "0.3",
+    version: "0.4",
     github: `${repo}/blob/${agencyRevision}/research/agency`,
     image: "records",
   },

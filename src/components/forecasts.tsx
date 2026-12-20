@@ -28,13 +28,13 @@ const labels: Record<string, { name: Bilingual; slug: string }> = {
     slug: "spotify-supply",
   },
   revenue: {
-    name: term("eBay revenue per $100 sold", "Receita do eBay a cada US$ 100 vendidos"),
+    name: term("eBay revenue per $100 sold", "Receita do eBay a cada US$ 100 vendidos"),
     slug: "ebay-distribution",
   },
   income: {
     name: term(
       "eBay operating income per $100 sold",
-      "Lucro operacional do eBay a cada US$ 100 vendidos",
+      "Lucro operacional do eBay a cada US$ 100 vendidos",
     ),
     slug: "ebay-distribution",
   },
@@ -146,7 +146,7 @@ export function Forecasts() {
         {
           term(
             ", still fewer than would accept recommendations. This measures comfort. Actual use could be lower.",
-            ". A parcela que se sente à vontade com sugestões deve continuar maior. Quantas pessoas vão de fato deixar a IA comprar? A pesquisa não mede isso.",
+            ". A parcela que se sente à vontade com sugestões deve continuar maior. A resposta a essa pergunta não diz quantas compras vão acontecer assim.",
           )[lang]
         }
       </p>

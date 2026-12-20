@@ -54,11 +54,7 @@ export function OpenQuestions() {
             </p>
             <details className="question-check">
               <summary>
-                {
-                  term("What would change our minds?", "O que nos faria mudar de ideia?")[
-                    lang
-                  ]
-                }{" "}
+                {term("How would we test this?", "Como testar essa ideia?")[lang]}{" "}
                 <ChevronDown size={16} aria-hidden="true" />
               </summary>
               <p>{q.test[lang]}</p>
