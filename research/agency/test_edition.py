@@ -39,14 +39,21 @@ class ReadingEditions(unittest.TestCase):
             (HERE / "heard/cells.csv").read_text(encoding="utf-8").splitlines()))
         strict, second = data["panels"]
         self.assertEqual((strict["median"], strict["years"]), (second["median"], second["years"]))
+        _, urgent = data["urgency"]
+        family = data["bonds"]
+        self.assertTrue(all(row["family"] > 85 for row in family))
         # Pew's ranking is independently evaluated across all Q36 responses online.
         expected = [
             "2026", str(cc[0]["n"]), *(pct(r["share"]) for r in cc),
             pct(data["experience"][3]["share"]), str(br["n"]), "2026", pct(br["share"]),
-            str(deal["participants"]), str(data["matches"][0]["n"]), "4.1",
+            str(deal["participants"]), str(urgent["n"]), pct(urgent["control"], 1),
+            pct(urgent["scarce"], 1), str(data["matches"][0]["n"]), "4.1",
             *(pct(r[c], 2) for r in data["matches"] for c in ("model", "popular")),
             pct(cp["promoted"], 1), pct(persuade["promoted"], 1),
             "2021", "13", str(len(data["ties"])), pct(italy["family"]),
+            "85%", family[0]["field"][:4], family[-1]["field"],
+            pct(family[1]["friends"], 1), family[1]["field"],
+            pct(family[-1]["friends"], 1), family[-1]["field"],
             pct(gold["share"], 1), pct(pooled["share"], 1), pct(data["attitudes"][0]["share"]),
             "1", "10", str(people), share["year"], pct(share["households"], 1),
             str(supers["year"]), "5000", str(supers["end"]), pct(supers["median"], 3),

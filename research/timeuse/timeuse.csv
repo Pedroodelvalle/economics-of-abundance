@@ -1,0 +1,11 @@
+outcome,weekly_unit,pre_mean,pre_sd,itt,cluster_se,fdr,workers,worker_weeks,itt_minutes,se_minutes,all_itt,all_se,all_workers,all_worker_weeks
+outlook,hours,11.65,6.81,-1.37,0.13,q_lt_0.01,6441,250145,-82.2,7.8,-1.29,0.10,6441,313461
+email_free_blocks,hours,26.18,6.77,1.48,0.14,q_lt_0.01,6441,250145,88.8,8.4,1.44,0.11,6441,313461
+outlook_outside,hours,2.19,1.84,-0.33,0.038,q_lt_0.01,6441,250145,-19.8,2.28,-0.30,0.031,6441,313461
+emails_read,count,160.83,117.74,-6.69,1.62,q_lt_0.01,6387,223702,,,-7.46,1.28,6406,280932
+threads_replied,count,14.51,14.17,-0.16,0.17,unmarked,6441,267887,,,-0.18,0.14,6441,337149
+teams,hours,5.22,3.65,0.10,0.054,unmarked,6170,155003,6,3.24,0.081,0.046,6170,221116
+meetings,count,9.93,6.93,0.24,0.11,unmarked,6170,253723,,,0.20,0.093,6170,319836
+word,hours,1.63,1.58,0.14,0.065,unmarked,2525,104913,8.4,3.9,0.11,0.055,2525,132213
+documents,count,0.76,0.80,0.029,0.025,unmarked,2525,77138,,,0.030,0.021,2525,104438
+three_apps_outside,hours,2.72,2.16,-0.25,0.050,q_lt_0.01,6304,244944,-15,3,-0.24,0.042,6304,307005

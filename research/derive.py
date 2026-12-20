@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 
 from aces.verify import project_probability
+from bonds import check as bonds
 from consumption import wdi as spending
 from agency.spread import quartiles
 from ebay.verify import derive as ebay_rates
@@ -170,6 +171,10 @@ def agency():
         "matches": [dict(task=key, n=n, model=percent(own, n), popular=percent(mode, n))
                     for key, (n, own, mode, _) in matches.items()],
         "heard": feeling_heard(),
+        "urgency": [dict(minimum=r["min_auto_choices"], n=int(r["n"]),
+                         control=float(r["control_pct"]), scarce=float(r["scarcity_pct"]))
+                    for r in read("urgency/urgency.csv")],
+        "bonds": bonds.series(bonds.values()),
         "panels": [dict(study=r["study"], field=r["field_month"], years=int(r["horizon_years"]),
                         n=int(r["n"]), median=float(r["median_pct"]), q1=float(r["q1_pct"]),
                         q3=float(r["q3_pct"])) for r in read("extinction/panels.csv")],
@@ -213,6 +218,15 @@ def make():
     return {
         **employment(),
         **agency(),
+        "ads": [dict(outcome=f'{r["experiment"]}-{r["eligible_friends"]}-{r["outcome"]}',
+                     estimate=float(r["relative_lift_pct"]), low=float(r["lower_95_pct"]),
+                     high=float(r["upper_95_pct"])) for r in read("social-ads/estimates.csv")],
+        "passthrough": [dict(item=r["id"], n=int(r["n"]),
+                             **interval(r["display_estimate"], r["display_se"], 1))
+                        for r in read("pass-through/estimates.csv") if r["table"] == "1"],
+        "office": [dict(item=r["outcome"], n=int(r["workers"]),
+                        **interval(r["itt_minutes"], r["se_minutes"], 1))
+                   for r in read("timeuse/timeuse.csv") if r["weekly_unit"] == "hours"],
         "metr": duration(),
         "spotify": [dict(year=r["year"], annualHours=int(r["annual_hours_billion"]),
                          quarterly=[int(r[f"q{i}_mau_million"]) for i in range(1, 5)],

@@ -12,6 +12,7 @@ from derive import HERE, expect
 from work import metr, wdi
 
 PDFS = {
+    "timeuse": ("https://arxiv.org/pdf/2504.11436v4",),
     "ebay": (
         "https://ebay.q4cdn.com/610426115/files/doc_financials/2024/q4/eBay-10-K-2024.pdf",
         "https://ebay.q4cdn.com/610426115/files/doc_financials/2025/q4/eBay-Q4-2025-Earnings-Press-Release-FINAL.pdf",
@@ -62,12 +63,15 @@ def verify(online):
             **{"CHECK_" + name.upper() + "_SOURCE": str(int(online))})
     run("extinction", "-m", "unittest", "-v", "test_panels", CHECK_PANELS_SOURCE=str(int(online)))
     run("brazil", "-m", "unittest", "-v", "test_brazil", CHECK_BRAZIL_SOURCE=str(int(online)))
-    for name in ("ccia", "salvi", "deal"):
+    for name in ("ccia", "salvi", "deal", "pass-through", "urgency"):
         run(name, "verify.py", *(["--download"] if online else []))
-    for name in ("status", "peer-ai", "heard"):
+    for name in ("status", "peer-ai", "heard", "social-ads"):
         run(name, "test_method.py", "-v")
         if online:
             run(name, "reproduce.py")
+    run("bonds", "test_bonds.py", "-v")
+    if online:
+        run("bonds", "check.py")
     run("spotify", "reproduce.py")
     for name in ("spotify", "netflix"):
         run(name, "test_method.py", "-v")
@@ -89,6 +93,7 @@ def verify(online):
                                     "--proto", "=https", url, "-o", dest], check=True)
                     paths.append(dest)
             run(name, "verify.py", *paths)
+    run(".", "-m", "unittest", "-v", "forecasts.test_forecast")
     run(".", "test_release.py", "-v")
     print("Release verified" if online else "Local release verified. External source retrieval skipped.")
 

@@ -21,7 +21,7 @@ class Release(unittest.TestCase):
                      presale=4, creators=3, ebay=4, yahoo=2, o3=2, nvidia=5, erdos=12,
                      consumption=55, comfort=4, experience=6, attitudes=5, gifts=5, ties=17,
                      status=4, peers=2, xpt=2, grace=3, brazil=1, books=2, chats=3,
-                     matches=3, heard=2, panels=2)
+                     matches=3, heard=2, panels=2, bonds=5, office=6, ads=6, passthrough=3, urgency=2)
         self.assertEqual({k: len(v) for k, v in self.data.items()}, sizes)
         for key, group in self.data.items():
             self.assertEqual(len({next(iter(row.values())) for row in group}), len(group), key)
@@ -32,6 +32,20 @@ class Release(unittest.TestCase):
         self.assertEqual([r["year"] for r in self.data["us"]],
                          "1820 1870 1890 1913 1929 1938 1950 1973 1990 1998".split())
         self.assertEqual([r["share"] for r in self.data["creators"]], [30, 63, 7])
+
+    def test_new_studies(self):
+        b = self.data
+        self.assertEqual([(r["control"], r["scarce"]) for r in b["urgency"]],
+                         [(57.1, 77.3), (6.6, 26.4)])
+        self.assertEqual([r["family"] for r in b["bonds"]], [90.4, 92.6, 86.4, 87.4, 85.3])
+        self.assertEqual([r["estimate"] for r in b["office"]], [-82.2, 88.8, -19.8, 6, 8.4, -15])
+        self.assertEqual([r["estimate"] for r in b["ads"]], [10.3, 10.5, 8.0, 8.9, 5.2, 10.3])
+        self.assertEqual([r["estimate"] for r in b["passthrough"]], [22.4, 21.9, 22.8])
+        self.assertEqual({r["n"] for r in b["passthrough"]}, {1860})
+        for key in ["office", "ads", "passthrough"]:
+            for row in b[key]:
+                self.assertLess(row["low"], row["estimate"])
+                self.assertLess(row["estimate"], row["high"])
 
     def test_authority_and_social_context(self):
         d = self.data

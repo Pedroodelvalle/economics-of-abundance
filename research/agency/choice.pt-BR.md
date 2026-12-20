@@ -1,109 +1,141 @@
 # Quem decide o que a gente compra?
 
-The Economics of Abundance · Nota de pesquisa · v0.2 · 20 de dezembro de 2026
+The Economics of Abundance · Nota de pesquisa · v0.3 · 20 de dezembro de 2026
 
-[English](choice.md) · [Fontes e métodos](README.md) · [Proposta de teste](protocol.md)
+[English](choice.md) · [Fontes e métodos](README.md) · [Como testar a ideia](protocol.md)
 
 <!-- reading -->
 
-Imagine que você e seu irmão passaram um verão inteiro ouvindo o mesmo disco. Anos depois, no aniversário dele, você resolve dar uma cópia de presente.
+Você e seu irmão passaram as férias inteiras ouvindo o mesmo disco. Anos depois, perto do aniversário dele, você tem uma ideia. E se eu achasse aquele disco de novo?
 
-Talvez você deixe uma IA encontrar uma cópia bem conservada, conferir a reputação do vendedor e fechar a compra. Quem sabe até escolher a edição. Mas teria perguntado a ela o que dar de presente?
+Dá pra pedir a uma IA que procure uma cópia em bom estado, confira se a loja é de confiança e faça o pedido. Talvez você até deixe a IA escolher a edição.
 
-Na nota fiscal, a diferença não aparece.
+Mas você teria perguntado a ela o que dar de presente pro seu irmão?
 
-![Um rapaz ouve o disco que uma amiga escolheu para ele.](../../src/assets/records.webp)
+Olhando a nota fiscal, ninguém saberia a diferença.
 
-## Até onde você iria?
+![Um rapaz ouve o disco que uma amiga escolheu pra ele.](../../src/assets/records.webp)
 
-Em setembro de 2026, a Morning Consult ouviu 2.252 adultos nos Estados Unidos. Queria saber quais etapas de uma compra eles se sentiriam à vontade em delegar à IA. A CCIA, uma associação de empresas de tecnologia, encomendou a pesquisa.
+## Até onde você deixaria a IA ir?
 
-[Nos EUA, 56% se sentiriam à vontade com pesquisa e indicação, 48% com o carrinho montado, 46% com pedidos aprovados um a um e 39% com pedidos dentro de regras prévias.](../ccia/README.md)
+Em setembro de 2026, a Morning Consult ouviu 2.252 adultos nos Estados Unidos a pedido da CCIA, uma associação de empresas de tecnologia. A pergunta era até que ponto eles se sentiriam à vontade deixando uma IA cuidar de uma compra.
 
-Até na última opção alguém define as regras. Em outra pergunta, 13% escolheram a resposta que descrevia uma compra automática já feita dentro de limites prévios. Só dava para escolher uma resposta. Não temos os registros das compras para conferir esses relatos.
+[Nos EUA, 56% dos entrevistados se sentiriam à vontade se a IA pesquisasse e sugerisse produtos. Se ela montasse o carrinho, eram 48%. Se fizesse o pedido depois de receber o aval do cliente, 46%. Se pudesse comprar sozinha dentro de limites combinados, 39%.](../ccia/README.md)
 
-No Brasil, [a PYMNTS perguntou a 2.273 consumidores](https://www.pymnts.com/wp-content/uploads/2026/08/PYMNTS-Intelligence-Global-Digital-Shopping-Index-Brazil-Edition-August-2026.pdf#page=18) até quanto deixariam um agente gastar sem supervisão. Em março de 2026, 32% responderam “nunca”. A Visa Acceptance Solutions apoiou o estudo. Como a pergunta brasileira trata de um teto de gastos, os dois levantamentos não permitem dizer qual país está mais disposto a delegar.
+Cada pessoa avaliou as quatro situações separadamente. Mesmo na última, é você quem define as regras. “Toda vez que o café estiver acabando, pode comprar outro pacote. Só não paga mais do que eu paguei da última vez.”
 
-No [Project Deal](https://www.anthropic.com/features/project-deal), 69 funcionários da Anthropic se ofereceram para comprar e vender objetos pessoais com a ajuda de agentes. Cada um explicou o que queria e quanto pagaria. Os agentes negociaram sem pedir aprovação a cada oferta. As compras e vendas alteravam o saldo de um vale-presente. A experiência mostra que dá para delegar uma negociação. Quantas pessoas topariam fazer isso com o próprio dinheiro?
+Em outra pergunta da mesma pesquisa, 13% marcaram a opção que dizia que já tinham comprado assim. Cada pessoa só podia marcar uma resposta. A gente não teve acesso aos pedidos pra conferir.
+
+No Brasil, [a PYMNTS perguntou a 2.273 consumidores](https://www.pymnts.com/wp-content/uploads/2026/08/PYMNTS-Intelligence-Global-Digital-Shopping-Index-Brazil-Edition-August-2026.pdf#page=18) quanto deixariam uma IA gastar sem precisar pedir autorização. Em março de 2026, 32% responderam “nunca”. O estudo teve apoio da Visa Acceptance Solutions. Como aqui a pergunta era sobre o limite de gastos, fica difícil dizer em qual dos dois países as pessoas estão mais dispostas a deixar a IA comprar.
+
+E quando a negociação vale de verdade?
+
+No [Project Deal](https://www.anthropic.com/features/project-deal), 69 funcionários da Anthropic se ofereceram pra comprar e vender objetos pessoais. Cada um explicou ao seu assistente o que queria e quanto pagaria. Daí em diante, as IAs negociaram entre si. Ninguém precisava parar o que estava fazendo pra aprovar cada oferta. O resultado das negociações entrava no saldo de um vale-presente. Quantos topariam fazer o mesmo com dinheiro do próprio bolso?
+
+Agora imagine que só sobrou uma cópia daquele disco e o aniversário é amanhã.
+
+Em [um estudo com 201 pessoas nos EUA](../urgency/README.md), os participantes imaginaram que iam comprar seis produtos. Com tempo e estoque de sobra, 6,6% escolheram o assistente que fechava a compra sozinho pra pelo menos quatro deles. No cenário de Black Friday, com pressa e poucas unidades, foram 26,4%. Todo mundo teve que escolher entre dois tipos de assistente. Ninguém gastou dinheiro. Também não dá pra saber o que pesou mais, se foi a promoção, a pressa ou o medo de ficar sem o produto.
+
+Talvez você saiba exatamente o que quer e peça pra IA comprar por um motivo bem simples. Até a mensagem chegar e você responder, outra pessoa pode levar o disco.
 
 ## A IA escolheria o mesmo que você?
 
-Em um [estudo de Tianyi Peng e colegas](https://arxiv.org/pdf/2509.19088v5#page=119), 501 pessoas escolheram uma impressora, um celular e uma televisão em um questionário. Com as respostas que cada pessoa havia dado em pesquisas anteriores, o GPT-4.1 tentou prever suas escolhas.
+Em [um estudo de Tianyi Peng e colegas](https://arxiv.org/pdf/2509.19088v5#page=119), 501 pessoas escolheram uma impressora, um celular e uma TV num questionário. Com base no que cada uma havia respondido em pesquisas anteriores, o GPT-4.1 tentou adivinhar suas escolhas.
 
-Testamos um palpite mais simples. Se deixarmos sua resposta de fora, qual foi o produto mais escolhido pelas outras pessoas que viram as mesmas opções?
+A gente resolveu testar um palpite mais simples. Vamos tirar sua resposta da conta. Entre as outras pessoas que viram as mesmas opções, qual produto foi o mais escolhido?
 
-[Coincidências com a escolha da pessoa. Duas opções, modelo 57,88%, escolha popular 55,69%. Três opções com uma alternativa inferior, 58,68% e 62,87%. Três com uma opção intermediária, 54,89% e 58,08%.](../twins/README.md)
+[Com duas opções, a IA acertou 57,88% das escolhas e o palpite pelo mais popular acertou 55,69%. Com uma terceira opção menos atraente, os acertos foram de 58,68% e 62,87%. Com uma opção intermediária, de 54,89% e 58,08%.](../twins/README.md)
 
-Com duas opções, o modelo acertou mais vezes. Nas duas situações com três opções, foi melhor apostar no produto mais popular. Nosso palpite tinha a vantagem de conhecer as respostas dos demais. Uma loja que lança um produto talvez ainda não tenha esse histórico.
+Com duas opções, a IA acertou mais. Nas duas situações em que havia três, valeu mais a pena apostar no favorito da turma. Nosso palpite tinha uma vantagem. A gente já sabia o que os outros tinham escolhido. Uma loja que acabou de lançar um produto talvez ainda não saiba.
 
-O estudo é preliminar. Ninguém pagou pelos produtos. E uma IA que imita você à perfeição pode até repetir aquele hábito caro que você queria abandonar.
+O estudo é preliminar e ninguém pagou pelos produtos. E tem outra coisa. Uma IA que acerta todas as suas escolhas pode acabar repetindo aquele gasto que você vive tentando cortar.
 
-Há um teste mais difícil. **Quem consegue fazer o assistente mudar de ideia?**
+**E quem consegue mudar a opinião da IA?**
 
-Em um [experimento com leitores nos EUA](../salvi/README.md), os pesquisadores sortearam livros para promover. Dois grupos usaram o mesmo tipo de chat. No primeiro, os livros promovidos apareciam em destaque. No segundo, a IA também tentava convencer o leitor a escolhê-los. Na média dos modelos, a parcela que escolheu um desses títulos passou de 26,8% para 61,2%.
+Num [experimento com leitores nos Estados Unidos](../salvi/README.md), os pesquisadores sortearam alguns livros pra divulgar. Dois grupos de leitores conversaram com o mesmo tipo de assistente. Num grupo, a IA dava destaque a esses livros. No outro, também tentava convencer a pessoa a levar um deles. Na média dos modelos testados, a parcela de leitores que escolheu um dos livros em destaque passou de 26,8% para 61,2%.
 
-[Efeito da persuasão sobre a escolha de um livro promovido e sobre a decisão de ficar com o livro escolhido em vez de receber um dólar.](../salvi/README.md)
+[O que mudou na escolha do livro e na decisão de ficar com ele ou receber um dólar.](../salvi/README.md)
 
-Ficou em aberto se a persuasão também aumentou a disposição de abrir mão de um dólar pelo livro. No fim, os pesquisadores pagaram os bônus em dinheiro. O trabalho é preliminar e os leitores não gastaram dinheiro próprio.
+Depois, cada leitor podia escolher entre ficar com o livro e receber um dólar. Nessa hora, já não ficou claro se a conversa com a IA fez diferença. No fim, os pesquisadores pagaram os bônus em dinheiro. O estudo ainda é preliminar e os leitores não tiveram que gastar do próprio bolso.
 
-Você pode ser a pessoa que clica em “comprar” mesmo quando outra pessoa já tomou a decisão mais importante.
+Na hora de clicar em “comprar”, a decisão ainda é sua. Mas quem escolheu o que apareceu na sua frente?
 
-## Por que importa quem escolheu?
+## Faz diferença quem escolheu?
 
-[Adam Smith](https://www.adamsmithworks.org/documents/tms-reading-guide-part-iii-section-i) fazia uma distinção entre receber elogios e sentir que os merecemos. [Thorstein Veblen](https://www.gutenberg.org/files/833/833-h/833-h.htm) se perguntou como os bens que exibimos afetam nossa posição social. Há ainda um motivo mais simples. [Queremos fazer parte de um grupo](https://doi.org/10.1037/0033-2909.117.3.497).
+[Adam Smith](https://www.adamsmithworks.org/documents/tms-reading-guide-part-iii-section-i) já escrevia sobre a diferença entre receber um elogio e sentir que a gente fez por merecer. [Thorstein Veblen](https://www.gutenberg.org/files/833/833-h/833-h.htm) se perguntou por que a gente faz questão de mostrar que pode comprar certas coisas. Às vezes, tudo o que a gente quer é [fazer parte de um grupo](https://doi.org/10.1037/0033-2909.117.3.497).
 
-Na [pesquisa do Pew de 2021](../ties/README.md), a família foi a fonte de sentido na vida mais citada em 13 de 17 economias. Na Itália, empatou com o trabalho em 43% nos dados publicados. As respostas mostram o que vinha à cabeça das pessoas durante a pandemia. Seria um salto grande dizer o que todas as próximas gerações vão querer.
+Em [uma pesquisa do Pew de 2021](../ties/README.md), as pessoas podiam dizer, com as próprias palavras, o que dava sentido à vida delas. A família apareceu sozinha em primeiro lugar em 13 das 17 economias pesquisadas. Na Itália, ficou empatada com o trabalho, ambos com 43% segundo o Pew. Era o que vinha à cabeça das pessoas em plena pandemia. Daí a saber o que nossos netos vão querer vai uma boa distância.
 
-[Um banco na Indonésia](../status/README.md) ofereceu os mesmos benefícios extras pelo mesmo preço. Entre os clientes que atenderam à ligação, 13,7% aceitaram a oferta com o cartão Gold e 22,0% aceitaram uma das duas ofertas com o Platinum. Dizer que a pessoa tinha sido escolhida por mérito não teve efeito adicional claro.
+[No Brasil](../bonds/README.md), mais de 85% dos entrevistados disseram que a família era muito importante em cada uma das cinco pesquisas feitas entre 1991 e 2018. Quando a pergunta era sobre os amigos, 57,7% responderam o mesmo em 1997 e 38,7% em 2018. Por que começar essa comparação mais tarde? A primeira pesquisa juntava amigos e conhecidos na mesma pergunta. Nenhuma delas dizia quem apareceria na sua casa se você precisasse de ajuda.
 
-A influência dos outros pode até acelerar o uso de IA. Em [dois experimentos com pais de adolescentes](../peer-ai/README.md), os pais deram mais valor a três meses de acesso à IA para os filhos quando imaginavam que mais jovens da mesma idade a usavam. O receio de que o filho fique para trás é uma explicação possível.
+Às vezes, até o nome que vem escrito num cartão faz diferença.
 
-Na pesquisa americana sobre compras, 48% disseram confiar nas sugestões de produto da IA tanto quanto ou mais do que nas de amigos e familiares. O que acontece quando é um amigo que vai receber o presente?
+[Um banco na Indonésia](../status/README.md) ofereceu aos clientes os mesmos benefícios pelo mesmo preço. Entre os que atenderam ao telefone, 13,7% aceitaram a oferta do cartão Gold. Juntando as duas ofertas do Platinum, 22,0% aceitaram. Dizer ao cliente que ele tinha sido escolhido por mérito não parece ter feito diferença além disso.
 
-Em cinco estudos no Reino Unido, a disposição média de pedir sugestões de presente à IA foi menor para alguém próximo. A diferença variou e alguns testes estatísticos foram inconclusivos.
+A preocupação com os outros pode até levar a gente a usar mais IA. Em [dois experimentos com pais de adolescentes](../peer-ai/README.md), os pais aceitavam pagar mais por três meses de acesso a uma IA quando imaginavam que mais colegas do filho já usavam a ferramenta. Talvez estivessem com medo de que o filho ficasse pra trás.
 
-[Disposição média para pedir sugestões à IA, de 1 a 10, em cinco situações imaginadas.](../gifts/README.md)
+Naquela pesquisa americana sobre compras, 48% disseram confiar nas sugestões da IA tanto quanto ou mais do que nas de amigos e familiares. E quando é um amigo que vai ganhar o presente?
 
-Agora imagine um bilhete dentro da capa do disco. Faz diferença saber quem escreveu?
+Em cinco estudos no Reino Unido, as pessoas se mostraram, em média, menos dispostas a pedir ideias de presente à IA quando conheciam bem quem ia receber. O tamanho da diferença variou. Em alguns testes, o resultado ficou em aberto.
 
-Em um [experimento com 455 pessoas](../heard/README.md), cada participante descreveu uma situação difícil e recebeu uma resposta. Os pesquisadores variaram quem escrevia e a quem atribuíam o texto. As pessoas se sentiram menos ouvidas quando leram que a resposta vinha da IA, mesmo que uma pessoa a tivesse escrito. Já entre quem recebeu a informação correta sobre a autoria, a diferença entre a resposta de um desconhecido e a do chatbot foi inconclusiva. O estudo mediu a reação a uma única mensagem.
+[De 1 a 10, quanto as pessoas usariam a IA pra escolher um presente em cinco situações imaginárias.](../gifts/README.md)
 
-Uma IA que se lembra do gosto do seu irmão pode ajudar você a acertar no presente. Se parte do presente é o tempo que você passou pensando nele, o mesmo atalho pode diminuir o valor do gesto.
+Agora imagine que tem um bilhete dentro da capa do disco. Importa saber quem escreveu?
 
-## Vamos continuar no comando do consumo?
+Num [experimento com 455 pessoas](../heard/README.md), cada participante contou uma situação difícil que tinha vivido e recebeu uma resposta. Os pesquisadores mudaram quem escrevia a resposta e o que diziam ao participante sobre quem a escreveu. Em média, quem achou que a resposta vinha da IA se sentiu menos ouvido, mesmo quando uma pessoa tinha escrito o texto. Nos casos em que o crédito foi dado a quem de fato escreveu, não deu pra afirmar que a resposta de um desconhecido funcionou melhor ou pior que a da IA. Cada um recebeu uma única mensagem.
 
-Em 2024, o consumo final das [famílias e das instituições sem fins lucrativos a serviço delas](../consumption/README.md) equivaleu a 56,6% do PIB mundial. As contas nacionais registram a quem se atribui a despesa. Não dizem quem escolheu o disco, definiu o orçamento ou decidiu quais lojas valia a pena visitar.
+Uma IA que lembra do gosto do seu irmão pode ajudar você a acertar no presente. Mas e se parte do presente for justamente o tempo que você passou pensando nele?
 
-Um pequeno sebo pode conquistar o primeiro cliente no exterior porque uma IA encontrou ali a última cópia disponível. Se o assistente só buscar em lojas que podem pagar para aparecer, o mesmo sebo fica invisível. Seu motivo para comprar o disco continua o mesmo. O poder de decidir quais lojas sobrevivem pode mudar de mãos.
+## A gente vai continuar no comando?
 
-## E se perdermos o controle?
+Em 2024, o consumo das [famílias e das organizações sem fins lucrativos que atendem essas famílias](../consumption/README.md) equivaleu a 56,6% do PIB mundial. Essa conta ajuda a entender quem gastou o dinheiro. Ela não diz quem escolheu o disco, quem definiu quanto gastar nem quem decidiu em quais lojas procurar.
 
-**A última palavra continua nossa.** Definimos o que queremos e delegamos as compras de rotina. Podemos interromper um pedido, mudar as regras ou levar o histórico para outro serviço. Um assistente que negocie do nosso lado pode dar mais força a um pequeno comprador.
+Um sebo pode vender pela primeira vez pra alguém do outro lado do mundo porque uma IA descobriu que a última cópia do disco estava lá. Se a mesma IA só procurar em lojas que pagam pra aparecer, o sebo some da lista.
 
-**A fronteira muda.** Uma ferramenta pode se tornar parte da maneira como alguém age. Em um [estudo clínico](https://doi.org/10.1056/NEJMoa2314132), uma prótese de fala ajudou uma pessoa com esclerose lateral amiotrófica a se comunicar. Uma integração mais profunda deixa uma questão em aberto. Quando a pessoa e a empresa que fornece a tecnologia discordam, qual instrução prevalece?
+Você continua querendo dar o mesmo presente. O que mudou foi quem teve a chance de vender pra você.
 
-**Sobrevivemos com menos poder de decisão.** Poucas instituições podem controlar o acesso a bens, pagamentos ou informação. Ainda podemos querer amor, respeito e amizade e ter pouca liberdade para agir de acordo com esses desejos. A [perda gradual de influência](https://arxiv.org/abs/2501.16946) é um dos caminhos propostos. Alguns podem ganhar poder enquanto outros o perdem.
+Nossa aposta é que a gente vai deixar a IA escolher a loja bem antes de deixar que ela escolha o presente. Uma loja pode perder os clientes sem que nenhum deles tenha autorizado uma única compra automática.
 
-**A humanidade é extinta.** Não restariam compradores humanos. Máquinas talvez continuassem a alocar recursos. Nossa tese sobre a disputa pela atenção humana deixaria de explicar essa atividade.
+Dá pra testar isso. A gente mantém o pedido e o orçamento e muda quais lojas pagam pra aparecer. Quantas vendas mudam de mãos? Depois, deixa o cliente levar todo o histórico pra outro assistente. Se as vendas voltarem, talvez a vantagem do primeiro assistente estivesse na dificuldade de trocar de serviço.
 
-São possibilidades. Uma interface integrada ao corpo poderia existir tanto numa sociedade livre quanto numa sociedade sob forte controle.
+## E se a gente perder o controle?
 
-## Qual é o risco?
+**A gente continua dando a última palavra.** Você diz o que quer, deixa a IA cuidar das compras de rotina e pode cancelar um pedido, mudar as regras ou levar o histórico pra outro serviço. Com alguém negociando por você, talvez até dê pra conseguir o desconto que hoje só uma grande empresa consegue.
 
-Em 2022, um torneio de previsões perguntou qual era a chance de a IA causar a extinção humana ou reduzir a população mundial a menos de 5 mil pessoas até o fim de 2100. A mediana foi de 0,375% entre 88 participantes classificados como superprevisores e de 3% entre 29 especialistas em IA. Mesmo neste último grupo, a metade central das estimativas foi de 0,24% a 12%.
+**A tecnologia vira parte de nós.** Em [um estudo clínico](https://doi.org/10.1056/NEJMoa2314132), uma prótese de fala ajudou uma pessoa com esclerose lateral amiotrófica a se comunicar. Imagine que a gente vá muito mais longe nessa direção. No dia em que a pessoa e a empresa que fornece a tecnologia quiserem coisas diferentes, a quem a máquina vai obedecer?
 
-[Quanto as previsões variaram para o mesmo evento.](../xpt/README.md)
+**A humanidade sobrevive, mas perde parte do poder de escolha.** Poucas empresas ou governos podem passar a decidir o que chega até nós, o que podemos comprar e como podemos pagar. A gente ainda pode querer amor, respeito e amizade e ter pouca liberdade pra correr atrás disso. Há quem estude como [essa perda de influência pode acontecer aos poucos](https://arxiv.org/abs/2501.16946). Algumas pessoas podem ganhar poder à medida que outras o perdem.
 
-Uma [pesquisa de 2023 com autores de trabalhos sobre IA](../grace/README.md) fez outra pergunta. Ela juntava extinção e perda de poder humano igualmente grave e permanente. A mediana foi de 5% quando a causa citada era o avanço da IA e de 10% quando a pergunta especificava a incapacidade de controlá-la. Nenhuma das duas versões fixava prazo. No terceiro grupo, a pergunta tratava dos avanços nos 100 anos seguintes. A mediana foi de 5%.
+**A humanidade deixa de existir.** Sem pessoas, não há mais consumo humano. Talvez as máquinas continuem decidindo como usar os recursos que sobraram. A nossa tese sobre a disputa pela atenção das pessoas já não explicaria essa economia.
 
-E a extinção em sentido estrito? Em [duas pesquisas nos EUA](../extinction/README.md), a pergunta era sobre o desaparecimento definitivo da humanidade nos 100 anos seguintes, **por qualquer causa**. Em cada amostra, a mediana foi de 5%.
+Alguns desses futuros podem acontecer juntos. Mesmo que um dia a gente se integre às máquinas, ainda vai importar quem pode dizer “não”.
 
-Esses números descrevem o que os participantes acreditavam. Não dá para combiná-los numa previsão. Mesmo se soubéssemos a chance exata de sobreviver, ainda restaria a pergunta sobre quanta liberdade de escolha conservaríamos.
+## Qual é a chance de isso acontecer?
 
-## Como queremos testar a ideia
+Em 2022, um torneio de previsões fez uma pergunta bem específica. Qual é a chance de a IA causar a extinção da humanidade ou reduzir a população mundial a menos de 5 mil pessoas até o fim de 2100?
 
-Dar o mesmo orçamento para uma compra de rotina e um presente. Sortear quem escolhe por conta própria e quem usa um assistente. Variar se há uma indicação de alguém de confiança. Conferir o que cada pessoa queria antes da compra, o que manteve, do que se arrependeu e se o assistente parou quando ela pediu.
+A mediana, o valor que fica no meio quando a gente põe as respostas em ordem, foi de 0,375% entre 88 participantes classificados como superprevisores e de 3% entre 29 especialistas em IA. Mesmo entre os especialistas, a metade central das respostas ia de 0,24% a 12%.
 
-Se as pessoas delegarem as duas escolhas de bom grado, voltarem a fazer isso e derem o mesmo valor ao presente, vamos ter que rever quanto uma relação pessoal protege quem vende.
+[Quanto as previsões variaram para a mesma pergunta.](../xpt/README.md)
 
-Talvez a parte que você queira guardar para si seja a hora de dizer ao seu irmão *“ouvi isso e lembrei de você”.*
+Uma [pesquisa de 2023 com autores de trabalhos sobre IA](../grace/README.md) juntou duas possibilidades na mesma pergunta. A humanidade poderia desaparecer ou perder de vez o poder de decidir o próprio futuro, com consequências tão graves quanto a extinção.
+
+A mediana foi de 5% quando a pergunta falava dos avanços da IA e de 10% quando mencionava a nossa incapacidade de controlá-la. Nenhuma dessas versões dizia até quando. Um terceiro grupo pensou nos avanços dos próximos 100 anos. A mediana foi de 5%.
+
+E se a pergunta for só sobre extinção? Em [duas pesquisas nos Estados Unidos](../extinction/README.md), as pessoas estimaram a chance de a humanidade desaparecer de vez nos 100 anos seguintes, **por qualquer motivo**. A mediana foi de 5% nas duas.
+
+Esses números dizem o que os entrevistados achavam que podia acontecer. Tirar a média de respostas a perguntas tão diferentes só daria uma falsa impressão de precisão. Mesmo que a gente soubesse a chance exata de sobreviver, ainda teria que descobrir quanta liberdade de escolha conseguiria manter.
+
+## Como testar a nossa aposta
+
+A ideia é dar às pessoas o mesmo orçamento pra uma compra de rotina e pra um presente. Um sorteio define quem escolhe por conta própria e quem pode usar um assistente. Em cada grupo, alguns também recebem uma indicação de alguém de confiança.
+
+Antes da compra, a gente pergunta o que cada um quer. Depois, vê o que a pessoa decidiu levar, o que devolveu e do que se arrependeu. Se alguém pediu pra IA parar, ela obedeceu?
+
+Num teste à parte, vamos separar duas decisões sobre o mesmo presente. Você deixaria a IA escolher qual disco comprar? E se você escolhesse o disco, deixaria a IA escolher a loja? Nossa aposta é que mais gente vai topar a segunda opção.
+
+A gente espera que mais pessoas deixem a IA repetir uma compra de rotina do que escolher um presente pra alguém próximo, mesmo que os dois custem a mesma coisa. Mas, se a pessoa já escolheu o presente e corre o risco de ficar sem ele, a compra automática deve ganhar espaço. Pra conferir, vamos mudar só esse risco.
+
+Se as pessoas deixarem a IA fazer as duas escolhas com a mesma facilidade, voltarem a fazer isso e derem o mesmo valor ao presente, vamos ter que rever quanto uma relação pessoal ajuda a decidir uma compra.
+
+Talvez a parte que você queira guardar pra si seja a hora de dizer ao seu irmão *“ouvi isso e lembrei de você”.*

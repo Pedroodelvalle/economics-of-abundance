@@ -1,0 +1,67 @@
+[
+  {
+    "id": "services",
+    "issued": "2026-12-20",
+    "origin": "2025",
+    "target": "2027",
+    "method": "drift5",
+    "unit": "percent",
+    "estimate": "51.0",
+    "baseline": "50.6",
+    "comparisons": 28,
+    "mae": "0.50",
+    "baselineMae": "0.89"
+  },
+  {
+    "id": "viewing",
+    "issued": "2026-12-20",
+    "origin": "2026H1",
+    "target": "2027H1",
+    "method": "season2",
+    "unit": "percent",
+    "estimate": "19.04",
+    "baseline": "19.07",
+    "comparisons": 2,
+    "mae": "1.04",
+    "baselineMae": "0.88"
+  },
+  {
+    "id": "listening",
+    "issued": "2026-12-20",
+    "origin": "2025",
+    "target": "2027",
+    "method": "mean3",
+    "unit": "hours",
+    "estimate": "24.7",
+    "baseline": "24.8",
+    "comparisons": 3,
+    "mae": "0.30",
+    "baselineMae": "0.30"
+  },
+  {
+    "id": "revenue",
+    "issued": "2026-12-20",
+    "origin": "2025",
+    "target": "2027",
+    "method": "mean3",
+    "unit": "USD/100",
+    "estimate": "13.84",
+    "baseline": "13.94",
+    "comparisons": 0,
+    "mae": null,
+    "baselineMae": null
+  },
+  {
+    "id": "income",
+    "issued": "2026-12-20",
+    "origin": "2025",
+    "target": "2027",
+    "method": "mean3",
+    "unit": "USD/100",
+    "estimate": "2.87",
+    "baseline": "2.86",
+    "comparisons": 0,
+    "mae": null,
+    "baselineMae": null
+  }
+]

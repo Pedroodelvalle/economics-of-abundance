@@ -1,0 +1,46 @@
+{
+  "title": "Competition and Entry in Agricultural Markets: Experimental Evidence from Kenya",
+  "authors": ["Lauren Falcao Bergquist", "Michael Dinerstein"],
+  "journal": "American Economic Review",
+  "publication": "2020-12",
+  "volume": 110,
+  "issue": 12,
+  "pages": "3705-3747",
+  "doi": "https://doi.org/10.1257/aer.20171397",
+  "replication_archive": "https://doi.org/10.3886/E119743V1",
+  "registration": "https://doi.org/10.1257/rct.682-3.0",
+  "rct_id": "AEARCTR-0000682",
+  "registered_version_date": "2016-03-10",
+  "registered_intervention_start": "2016-03-14",
+  "registered_intervention_end": "2016-07-01",
+  "setting": "Western Kenya, rural maize markets",
+  "markets": 60,
+  "cost_block_weeks": 4,
+  "currency": "KES",
+  "bag_kg": 90,
+  "subsidies": [
+    {"arm": "low", "markets": 45, "kes_per_bag": 200, "published_cost_change_kes_per_kg": "-2.22"},
+    {"arm": "high", "markets": 15, "kes_per_bag": 400, "published_cost_change_kes_per_kg": "-4.44"}
+  ],
+  "files": {
+    "article": {
+      "url": "https://www.povertyactionlab.org/sites/default/files/research-paper/6372_Competition-%26amp%3B-Entry-in-Ag-Mkts_Kenya_Dec2020.pdf",
+      "sha256": "789fb1e5f7078a3bbb259a5d8a366c006332f6383d1793fe2305b5244a836477",
+      "pdf_pages": {"1": 16, "3": 26, "5": 34}
+    },
+    "second_copy": {
+      "url": "https://cepr.org/system/files/publication-files/JA%203854.pdf",
+      "sha256": "742ef7d9450f37508f98d778bfee2601c7e776bede021110c80cacae0b1309de",
+      "pdf_pages": {"1": 17, "3": 27, "5": 35}
+    },
+    "appendix": {
+      "url": "https://www.aeaweb.org/content/file?id=13465",
+      "sha256": "20e6169cef6b37ee59432b371d01b9c2777395704d81574e4dd3335c6af09c57",
+      "pdf_pages": {"H.3": 27, "H.4": 28}
+    },
+    "registry": {
+      "url": "https://www.socialscienceregistry.org/trials/682",
+      "selected_text_sha256": "9d6fbc6a7a469aa5030d5bae39e3f8015501181fd29e5fe8a11ca8a056cce94a"
+    }
+  }
+}

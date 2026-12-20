@@ -1,0 +1,3 @@
+study,n,products,min_auto_choices,control_pct,scarcity_pct,chi2_df1,p_relation,p_bound_or_value,cramers_v
+2A,201,6,1,57.1,77.3,9.30,eq,0.002,0.22
+2A,201,6,4,6.6,26.4,13.54,lt,0.001,0.26

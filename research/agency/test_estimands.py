@@ -3,7 +3,7 @@ from fractions import Fraction as F
 from itertools import product
 import unittest
 
-from agency.estimands import interaction, rate
+from agency.estimands import difference, interaction, rate
 
 
 class Design(unittest.TestCase):
@@ -25,6 +25,19 @@ class Design(unittest.TestCase):
             observed.append(sum((1 if a == r else -1) * F(s + x, n)
                                 for ((a, r), (s, _, n)), x in zip(self.toy.items(), fill, strict=True)))
         self.assertEqual(interaction(incomplete), (min(observed), max(observed)))
+
+    def test_permission_gaps(self):
+        self.assertEqual(difference((4, 0, 5), (7, 0, 10)), (F(1, 10), F(1, 10)))
+        for missing_a, missing_b in product(range(4), repeat=2):
+            values = [F(2+x, 5) - F(4+y, 7)
+                      for x in range(missing_a+1) for y in range(missing_b+1)]
+            a, b = (2, missing_a, 5), (4, missing_b, 7)
+            self.assertEqual(difference(a, b), (min(values), max(values)))
+            self.assertEqual(difference(b, a), (-max(values), -min(values)))
+        self.assertEqual(difference((0, 1, 1), (0, 2, 2)), (-1, 1))
+        for invalid in [(0, 0, 0), (1, 2, 2), (-1, 0, 1), (True, 0, 1)]:
+            with self.assertRaises(ValueError):
+                difference(invalid, (0, 0, 3))
 
     def test_unknown_is_not_zero(self):
         self.assertIsNone(rate(0, 0))

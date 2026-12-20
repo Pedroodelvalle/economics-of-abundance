@@ -2,86 +2,124 @@
 
 ### Inteligência artificial, custos de produção e o valor da distribuição
 
-Pedro Del Valle · Dezembro de 2026 · Versão preliminar 0.2
+Pedro Del Valle · Dezembro de 2026 · Rascunho 0.3
 
-[English](essay.md) · [Hipóteses e testes](hypotheses.md) · [Referências](references.md)
+[English](essay.md) · [Como testar as ideias](hypotheses.md) · [Fontes](references.md)
 
-## Resumo
+## A ideia
 
-Este ensaio investiga quem captura o valor econômico criado pela queda no custo de produzir bens e serviços com inteligência artificial. Examino três recursos que podem continuar escassos. São eles a capacidade computacional, os direitos sobre descobertas validadas e o acesso à demanda. A hipótese central é que, em mercados onde a oferta cresce mais rápido que a capacidade de avaliar alternativas, os intermediários que influenciam a escolha do consumidor podem ganhar poder de negociação. Apresento as condições em que essa hipótese falharia e proponho formas de testá-la.
+Se a IA baratear o trabalho de uma empresa, o cliente vai pagar menos ou a empresa vai ganhar mais? E se quem sai ganhando for quem apresentou um ao outro?
+
+Acho que três coisas podem continuar valendo muito. A infraestrutura que faz a IA funcionar, os direitos sobre uma descoberta que deu certo e a capacidade de conquistar clientes.
+
+Minha aposta é na terceira. Se você me oferecesse ajuda pra vender, eu faria duas perguntas. Você consegue mudar a escolha do cliente? Se você sair de cena, quem mais consegue?
 
 **Palavras-chave** · inteligência artificial, atenção, distribuição, mudança tecnológica, escolha do consumidor
 
-## 1. O problema das mil empresas
+## 1. Mil empresas atrás do mesmo cliente
 
-Uma empresa que vende software de contabilidade pode passar a entregar o fechamento do mês. Essa mudança permite cobrar por uma parte maior do trabalho que o cliente precisa realizar. É a oportunidade descrita por Julien Bek em [Services: The New Software](references.md#production).
+Imagine que você venda um programa de contabilidade. Um dia, percebe que já consegue usar a IA pra fazer o fechamento do mês inteiro pro seu cliente. Por que vender só o programa se dá pra cobrar pelo serviço completo?
 
-O que acontece quando outras mil empresas conseguem fazer a mesma coisa?
+É a oportunidade que Julien Bek descreve em [Services: The New Software](references.md#production).
 
-Se o serviço for comparável e trocar de fornecedor for fácil, a concorrência pode transferir boa parte da economia para o cliente por meio de preços menores. Mas o cliente ainda precisa descobrir quais empresas existem, avaliar a qualidade do serviço e decidir a quem confiar seus dados.
+Agora imagine que outras mil empresas consigam fazer a mesma coisa.
 
-A questão é saber em que condições reduzir o custo de executar o trabalho aumenta o valor de influenciar essa escolha.
+Se todas entregarem um serviço parecido e for fácil trocar de contador, o cliente tem uma boa chance de pagar menos. Só que, antes, ele precisa descobrir quais empresas existem, quem faz um bom trabalho e a quem confiar as finanças do negócio.
+
+É aí que começa a minha dúvida. Se ficou tão barato fazer o trabalho, quanto passa a valer a capacidade de influenciar essa escolha?
 
 ## 2. O que vem depois dos serviços?
 
-As [séries de emprego por setor](references.md#employment) mostram como a participação da agricultura no trabalho mundial diminuiu enquanto os serviços ganharam espaço. A divisão entre agricultura, indústria e serviços descreve onde as pessoas trabalham. Ela diz pouco sobre quais tarefas realizam ou quem fica com os ganhos de produtividade.
+Nos [dados de emprego no mundo](research/work/WDI.md), dá pra ver a agricultura perdendo espaço e os serviços ganhando. A gente sabe em que setor as pessoas trabalham. O que elas fazem o dia inteiro é outra história.
 
-Um escritório pode automatizar a conciliação bancária e dedicar mais horas ao aconselhamento de clientes. Continua classificado como prestador de serviços. Para observar a mudança, precisamos medir as horas dedicadas a cada tarefa por cliente e acompanhar o que acontece com preços e margens.
+Pensa numa contadora que passa a manhã conferindo se o extrato do banco bate com os lançamentos da empresa. Se a IA assumir essa tarefa, ela pode passar a manhã ajudando o dono a entender por que falta dinheiro no caixa. No gráfico, nada mudou. Ela continua no setor de serviços.
 
-## 3. Três fontes potenciais de valor
+Minha aposta é que a profissão vai mudar por dentro primeiro. Pra enxergar essa mudança, a gente precisa acompanhar as tarefas por cliente, a jornada de trabalho, o preço cobrado e quanto sobra no fim do mês.
 
-### 3.1. Infraestrutura computacional
+Num [teste em 66 empresas](research/timeuse/README.md), quem recebeu acesso a um assistente passou cerca de 82 minutos a menos por semana no Outlook. O estudo não diz quanto a jornada encurtou. Em [outro teste](research/work/METR.md), programadores experientes levaram mais tempo quando puderam usar IA em projetos que já conheciam bem. Até o tempo que a gente imagina ter economizado precisa ser medido.
 
-Quanto mais barato fica executar uma tarefa, mais aplicações podem se tornar economicamente viáveis. O consumo total de energia cresce quando o aumento no número de tarefas supera a redução do consumo por tarefa. Para comparar períodos, é preciso manter a qualidade da tarefa constante.
+## 3. O que pode continuar valioso
 
-A [Agência Internacional de Energia](references.md#production) estima que o consumo de eletricidade dos centros de dados dedicados à IA cresceu 50% em 2025. Esse dado é compatível com a expansão do uso. Isoladamente, ele não identifica quanto desse crescimento se deve à maior eficiência.
+### 3.1. A infraestrutura por trás da IA
 
-As mil empresas de contabilidade podem concorrer entre si e ainda comprar capacidade dos mesmos fornecedores. O poder de negociação desses fornecedores depende do tempo e do custo necessários para ampliar a capacidade ou substituí-la.
+Uma tarefa que custava caro pode ficar barata o bastante pra ser feita milhões de vezes. Imagine que amanhã dê pra fazer o mesmo trabalho, com a mesma qualidade, usando metade da energia. Se a gente passar a fazer esse trabalho mais que o dobro de vezes, o consumo total vai subir.
 
-### 3.2. Descoberta e validação
+Em junho de 2025, a OpenAI [reduziu em 80% os preços da versão padrão do o3](research/cost/README.md). No trimestre que terminou em outubro de 2026, [a divisão de data centers da NVIDIA](research/work/NVIDIA.md) faturou cerca de 28 vezes o que tinha faturado quatro anos antes.
 
-Em matemática, muitas soluções podem ser verificadas passo a passo. Isso permite explorar vários caminhos e descartar tentativas que falham. Em uma [avaliação interna da OpenAI](references.md#discovery), a pontuação do mesmo modelo em problemas selecionados passou de 67,3% para 78,5% quando o modo persistente permitiu até 24 horas por problema.
+Dá pra imaginar como a IA pode ficar mais barata de usar e, ainda assim, a procura por infraestrutura aumentar. São mercados diferentes. Esses números não permitem atribuir o crescimento de uma empresa ao preço que a outra cobra.
 
-Na pesquisa de medicamentos, propor uma molécula e demonstrar que ela funciona em pacientes exigem recursos diferentes. Se o número de candidatas crescer mais rápido que a capacidade de testá-las, o acesso a laboratórios, dados e ensaios pode se tornar mais valioso.
+Voltando aos nossos mil escritórios de contabilidade, boa parte deles pode acabar comprando dos mesmos fornecedores. Quanto esses fornecedores conseguem cobrar depende, em parte, do tempo e do dinheiro que seriam necessários pra aumentar a oferta ou encontrar uma alternativa.
 
-A parcela do retorno que cabe ao descobridor depende também da proteção da descoberta, das alternativas disponíveis e de quem consegue produzir e distribuir a solução.
+### 3.2. A distância entre ter uma ideia e provar que ela funciona
 
-### 3.3. Atenção, confiança e acesso à demanda
+Em matemática, muitas vezes dá pra conferir cada passo de uma solução. Isso permite tentar caminhos diferentes e descartar os que deram errado. Mas primeiro alguém precisa escrever o problema de um jeito que o computador consiga verificar.
 
-Uma pessoa pode delegar a busca por uma música. Ainda precisa dedicar tempo a ouvi-la. Segundo as [estimativas apresentadas no ensaio original](references.md#attention), o consumo mensal de conteúdo por usuário do Spotify ficou próximo de 25 horas em 2019 e em 2025, apesar da expansão do catálogo.
+Em dezembro de 2025, 283 problemas do [catálogo de Erdős](research/erdos/README.md) tinham um enunciado em Lean, uma linguagem usada pra escrever matemática no computador. Em novembro de 2026, eram 1.025. Entre escrever o enunciado e encontrar uma prova podem se passar anos.
 
-A Omdia estima que 1% dos vídeos do YouTube concentravam 91% do tempo assistido em dezembro de 2025. Esse retrato mostra concentração. Para saber se ela aumentou, precisamos comparar períodos com as mesmas regras de medição.
+Com remédios, dá pra imaginar uma dificuldade parecida. Uma coisa é sugerir uma molécula. Outra é descobrir se ela funciona em pacientes. Se o número de candidatas crescer mais depressa do que a nossa capacidade de testá-las, conseguir espaço num laboratório, dados e acesso a testes clínicos pode valer cada vez mais.
 
-Há outra questão. Uma recomendação pode mudar o que uma pessoa deseja, além de ajudá-la a encontrar algo que já procurava. Os [experimentos sobre influência social e publicidade](references.md#choice) ajudam a separar esses mecanismos. Uma venda registrada por um canal pode ter acontecido mesmo sem ele.
+Quanto disso fica com quem fez a descoberta? Depende de quem tem os direitos sobre ela, das alternativas que já existem e de quem consegue fabricar e distribuir o produto.
 
-## 4. Quem captura o ganho?
+### 3.3. A atenção e a confiança de quem escolhe
 
-Considere dois custos por venda adicional. A produção custa P e a aquisição do cliente custa D. A participação da aquisição na soma desses dois custos é dada por
+Posso pedir a uma IA que encontre uma música pra mim. Ouvir a música ainda toma o meu tempo.
+
+[Pelas nossas contas](research/spotify/README.md), tanto em 2019 quanto em 2025, a média no Spotify ficou perto de 25 horas por mês por conta ativa.
+
+Na [Netflix](research/netflix/README.md), os 100 títulos mais vistos ficaram com cerca de 19% das horas assistidas no primeiro semestre de 2025. Um ano depois, no primeiro semestre de 2026, o relatório trazia mais títulos, mas a fatia dos mais vistos quase não mudou. Na conta só entram os que a Netflix identifica pelo nome.
+
+Quando comecei a estudar o assunto, dei pouca atenção a uma possibilidade. Se ficar mais fácil encontrar o filme certo, uma produtora pequena pode finalmente chegar a quem gostaria de assistir ao que ela faz.
+
+Uma boa indicação pode ajudar você a encontrar o que já queria. Também pode fazer você querer algo que nem conhecia. Os [experimentos sobre influência e publicidade](references.md#choice) ajudam a pensar nessa diferença. Só porque o cliente comprou pelo link de alguém, não dá pra concluir que ele deixaria de comprar sem aquele link.
+
+Também importa saber o que ainda está em jogo. Posso ter certeza de qual disco quero dar pro meu irmão e deixar a IA escolher a loja. Em [uma pesquisa nos EUA](research/ccia/README.md), 56% se sentiam à vontade pra receber sugestões da IA. Quando ela podia fazer o pedido sem pedir autorização a cada compra, dentro de limites combinados, eram 39%.
+
+Uma loja pode perder a venda antes mesmo de eu autorizar minha primeira compra automática.
+
+## 4. Quem fica com a diferença?
+
+Imagine que, pra conseguir mais uma venda, você só tenha dois gastos. Um é produzir o que vai vender (P). O outro é conquistar o cliente (D). Que fatia do total vai pra esse segundo gasto?
 
 $$
-S = \\frac{D}{P+D}
+S = \frac{D}{P+D}
 $$
 
-| Cenário ilustrativo | Produção | Aquisição | Participação da aquisição |
+| Exemplo | Produzir | Conquistar o cliente | Fatia gasta em conquistar o cliente |
 | --- | ---: | ---: | ---: |
-| Inicial | 80 | 20 | 20% |
-| Após a redução no custo de produção | 20 | 20 | 50% |
-| Se a aquisição também ficar mais barata | 20 | 10 | 33,3% |
+| No começo | 80 | 20 | 20% |
+| Produzir fica mais barato | 20 | 20 | 50% |
+| Conquistar o cliente também fica mais barato | 20 | 10 | 33,3% |
 
-No terceiro cenário, o gasto por aquisição cai pela metade e sua participação ainda aumenta. A empresa responsável pela distribuição pode receber menos por venda mesmo quando a distribuição pesa mais no orçamento.
+Na última linha, a gente gasta metade do que gastava pra conquistar o cliente. Mesmo assim, essa despesa pesa mais no orçamento do que no começo. Quem ajudou a trazer o cliente pode até estar recebendo menos por venda.
 
-Para testar a tese, precisamos observar quanto o intermediário recebe por venda adicional, quanto gasta para gerá-la e quantas vendas deixariam de ocorrer na sua ausência. Também precisamos distinguir lucro por venda de lucro total.
+Pra saber se o negócio melhorou pra quem fez a divulgação, precisamos ver quanto recebeu, quanto gastou e quantas vendas só aconteceram por causa desse trabalho. E vale olhar tanto o lucro por venda quanto o lucro total. Um pode subir enquanto o outro cai.
 
-## 5. Quando a hipótese pode falhar
+Vamos fazer outra conta. Sem anunciar, uma loja vende seis pares de tênis. Com um anúncio numa newsletter, vende dez. Depois dos outros custos, sobram US$ 40 por par. Antes de pagar pelo anúncio, a loja ganhou US$ 160 a mais.
 
-Agentes de compra podem comparar milhares de propostas, verificar reputações e trocar de fornecedor a baixo custo. Se o cliente puder mudar de agente com facilidade, a concorrência pode devolver a ele boa parte da economia. Se poucos agentes controlarem as recomendações, o poder de negociação pode migrar para essas plataformas.
+Agora imagine que, em vez de anunciar, a loja pudesse divulgar de graça num grupo de corrida da cidade e vender nove pares. Quanto ainda faria sentido pagar pelo anúncio?
 
-O [plano de pesquisa](hypotheses.md) propõe comparar mercados e testar recomendações com grupos de controle. Um resultado contrário à tese seria uma queda persistente tanto da margem por venda adicional quanto do lucro total dos intermediários nos mercados em que a oferta mais cresceu, em relação a mercados comparáveis.
+No máximo, US$ 40. Anunciar ainda traz quatro vendas a mais do que não fazer nada. Mas, se a outra opção é o grupo de corrida, a vantagem da newsletter cai pra uma venda.
 
-## 6. Conclusão
+Esse é o limite do que a loja pagaria no nosso exemplo. O preço de verdade depende da negociação. Quem publica a newsletter também tem custos. E o cliente pode ter descoberto um tênis muito melhor, mesmo que a loja tenha ganhado pouco com isso.
 
-Voltando às mil empresas de contabilidade, minha aposta é investigar quem consegue trazer clientes para todas elas. A pergunta decisiva é quantos desses clientes jamais teriam contratado o serviço sem aquela intervenção. A resposta determina quanto valor a distribuição criou. A capacidade de negociar uma parte desse valor determina se a oportunidade é economicamente atraente.
+## 5. O que me faria mudar de ideia
+
+Uma IA pode comparar milhares de propostas, conferir a reputação das lojas e trocar de fornecedor. Se o cliente também puder trocar de assistente com facilidade, parte da economia pode chegar a ele em forma de preços menores. Se quase todo mundo depender dos mesmos assistentes, as empresas por trás deles podem passar a dar as cartas.
+
+Com a mesma queda de custo, espero que o preço caia mais onde o cliente puder levar o histórico de compras pra um concorrente. Se ficar fácil trocar e os preços quase não mudarem, eu olharia com mais cuidado pra quem define as sugestões que aparecem primeiro e pra quem paga por esse espaço.
+
+No [plano da pesquisa](hypotheses.md), propomos comparar mercados parecidos e testar o efeito das recomendações. Vou ter que rever minha aposta se, por um bom tempo, o lucro dos intermediários cair mais justamente onde a oferta mais crescer. Isso teria que acontecer tanto no lucro total quanto no lucro por venda extra.
+
+Tudo isso parte da ideia de que ainda conseguimos agir de acordo com o que queremos. Dá pra imaginar um futuro em que a gente conviva com as máquinas, ou até se integre a elas, e perca boa parte dessa liberdade. Se a humanidade desaparecer, a disputa pela atenção humana deixa de explicar o que acontece com os recursos. Exploramos esses cenários no [texto sobre quem decide o que a gente compra](research/agency/choice.pt-BR.md).
+
+## 6. A minha aposta
+
+Eu ainda gostaria de conhecer quem consegue trazer clientes pros mil escritórios de contabilidade. Só que, antes de investir, faria mais uma pergunta. Se essa pessoa parasse amanhã, quantos desses clientes os escritórios conseguiriam conquistar por conta própria?
+
+Acho que uma das coisas mais difíceis de substituir vai ser a recomendação de alguém em quem a gente confia. Se um assistente novo conseguir fazer isso tão bem quanto essa pessoa, a minha aposta na distribuição fica bem menos interessante.
+
+Estas são as [previsões que vamos conferir](research/forecasts/README.md).
 
 ---
 
-Ensaio conceitual sem revisão por pares. Os exemplos motivam hipóteses. O projeto ainda não realizou os testes propostos. [Declaração de interesses](README.md#author-disclosure) · [Fontes e limitações](references.md)
+Este rascunho ainda não passou por revisão por pares. Os exemplos ajudam a formular as hipóteses. Ainda não fizemos os testes propostos. [Meu interesse no assunto](README.md#author-disclosure) · [Fontes e limitações](references.md)

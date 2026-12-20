@@ -4,7 +4,7 @@
 
 ![One customer facing a thousand robot accountants competing for his business](figures/cover.png)
 
-Pedro Del Valle · December 2026 · Working draft 0.2
+Pedro Del Valle · December 2026 · Working draft 0.3
 
 [English manuscript](essay.md) · [Texto em português](essay.pt-BR.md) · [Research design](hypotheses.md) · [References](references.md)
 
@@ -18,9 +18,17 @@ This conceptual paper proposes five empirical tests. It reports no original expe
 
 **Keywords** · economics of artificial intelligence, attention, distribution, technological change, consumer choice
 
+## Our first answers
+
+[Five answers and our 2027 forecasts](https://pedroodelvalle.github.io/economics-of-abundance/questions/#forecasts) · [Previsões para 2027](https://pedroodelvalle.github.io/economics-of-abundance/pt/questions/#forecasts) · [Forecast register and scoring](research/forecasts/)
+
+We expect shoppers to delegate the choice of store before the choice of a personal gift. A seller may lose access to customers before a single shopper gives up the right to approve payment. Our working explanation depends on whether the channel brings customers the seller would otherwise miss and how easy it is to replace.
+
+The [new design](hypotheses.md) lays out the predictions we could get wrong. We have five numerical projections, with historical checks where available, and two conditional calls on future surveys. We keep those separate from the proposed experiments.
+
 ## Who decides what we buy?
 
-[Research note, v0.2](research/agency/choice.md) · [Quem decide o que a gente compra?](research/agency/choice.pt-BR.md) · [Evidence and scenarios](research/agency/) · [Field test design](research/agency/protocol.md)
+[Research note, v0.3](research/agency/choice.md) · [Quem decide o que a gente compra?](research/agency/choice.pt-BR.md) · [Evidence and scenarios](research/agency/) · [Field test design](research/agency/protocol.md)
 
 Would you let a machine pick a record for your brother? We [compare a model’s predictions with a simple guess](research/twins/), look at the [value of knowing who wrote a message](research/heard/) and ask what happens to the thesis if people lose control over demand.
 

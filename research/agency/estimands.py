@@ -17,6 +17,17 @@ def bounds(retained, missing, assigned):
     return lo, hi
 
 
+def difference(first, second):
+    """Bounds on the permission rate difference in one unweighted block.
+
+    Each arm supplies granted, missing and assigned counts. No sampling
+    assumptions are made about the outcomes of people we cannot observe.
+    """
+    lo_a, hi_a = bounds(*first)
+    lo_b, hi_b = bounds(*second)
+    return lo_a - hi_b, hi_a - lo_b
+
+
 def interaction(cells):
     """Each (offer, advice) arm supplies retained, missing, assigned counts.
 

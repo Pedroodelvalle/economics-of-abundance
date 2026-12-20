@@ -8,11 +8,12 @@ Follow the [evidence register](research/README.md) for source URLs, version iden
 
 | Area | Records |
 | --- | --- |
-| Employment | [Maddison's US table](research/historical/), [ILO estimates via World Bank](research/work/WDI.md), [METR replication](research/work/METR.md), [support workers](research/work/QJE.md) |
+| Employment | [Maddison's US table](research/historical/), [ILO estimates via World Bank](research/work/WDI.md), [METR replication](research/work/METR.md), [support workers](research/work/QJE.md), [time on email](research/timeuse/) |
 | Production and discovery | [NVIDIA filings](research/work/NVIDIA.md), [o3 prices](research/cost/), [Erdős statements](research/erdos/) |
 | Attention | [Spotify reports](research/spotify/), [Netflix workbooks](research/netflix/) |
-| Purchase decisions | [ACES](research/aces/), [ABXLab](research/abxlab/), [pre-sale assistance](research/presale/) |
-| Distribution and trust | [eBay accounts](research/ebay/), [Pew Research Center](research/creators/), [ad frequency](research/yahoo/) |
+| Purchase decisions | [ACES](research/aces/), [ABXLab](research/abxlab/), [pre-sale assistance](research/presale/), [choices and agency](research/agency/), [scarcity](research/urgency/), [values in Brazil](research/bonds/) |
+| Distribution and trust | [eBay accounts](research/ebay/), [Pew Research Center](research/creators/), [ad frequency](research/yahoo/), [social ads](research/social-ads/), [price pass-through](research/pass-through/) |
+| Predictions | [First release, rules and historical checks](research/forecasts/) |
 
 ## Employment
 
@@ -25,6 +26,7 @@ Follow the [evidence register](research/README.md) for source URLs, version iden
 
 - [Julien Bek, Services: The New Software](https://sequoiacap.com/article/services-the-new-software)
 - [IEA, Key Questions on Energy and AI](https://www.iea.org/reports/key-questions-on-energy-and-ai/executive-summary)
+- [IEA, task-level electricity use, p. 9](https://www.iea.org/files/3179f7f8-01f6-4dd6-bffa-c9f7b73f1dc9/KeyQuestionsonEnergyandAI.pdf#page=9). The original article interprets at least a tenfold reduction as at least 90% (1 − 1/10). It is a summary of recent efficiency gains. The report also emphasizes differences between tasks and the growth in energy-intensive applications. Do not extrapolate this as an annual law.
 - [NVIDIA fiscal Q3 2027](https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/default.aspx)
 
 ## Discovery

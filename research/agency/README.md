@@ -2,15 +2,19 @@
 
 [Research note](choice.md) · [Texto em português](choice.pt-BR.md) · [Test design and estimands](protocol.md) · [Open question 03](../../hypotheses.md#agents)
 
-Version 0.2, 20 December 2026. A critical selection of evidence for the project’s distribution hypothesis. This is an exploratory reading, without peer review or a claim of systematic coverage. We asked which steps people delegate, how well a model represents them, what social motives could survive automation and when the underlying assumption of human demand might fail.
+Version 0.3, 20 December 2026. A critical selection of evidence for the project’s distribution hypothesis. This is an exploratory reading, without peer review or a claim of systematic coverage. We asked which steps people delegate, how well a model represents them, what social motives could survive automation and when the underlying assumption of human demand might fail.
 
-[Previous edition](https://github.com/Pedroodelvalle/economics-of-abundance/tree/d40490015630dd7eb2f0d68e548a69c7b6350d9f/research/agency) · This update adds a real trading pilot, two tests of preference matching, the recipient’s view of AI assistance and two panels on all-cause extinction. We retained the first food-choice example below and now lead with a comparison anyone can repeat.
+[Version 0.2](https://github.com/Pedroodelvalle/economics-of-abundance/tree/d6c68e2b9d7536283a3a04728d4b0a7e8cca545e/research/agency) · Version 0.3 adds the [Brazilian questionnaires](../bonds/), [time pressure and scarcity](../urgency/), revised Brazilian prose and [predictions to check](../forecasts/). The first questionnaire combines friends with acquaintances. We begin the friends comparison in 1997.
+
+[Version 0.1](https://github.com/Pedroodelvalle/economics-of-abundance/tree/d40490015630dd7eb2f0d68e548a69c7b6350d9f/research/agency) · Version 0.2 added a real trading pilot, two tests of preference matching, the recipient’s view of AI assistance and two panels on all-cause extinction. We retained the first food-choice example below and now lead with a comparison anyone can repeat.
 
 ## Trace a claim
 
 | Question | Observation | What we checked | What remains unknown |
 |---|---|---|---|
 | Would people delegate a purchase? | [US adults, September 2026](../ccia/) | All printed cells in three figures, the group definitions and rounding. Separate comfort from reported use and trust. | Transaction history, individual overlap and unrestricted authorization. |
+| Does urgency change delegation? | [US shopping scenarios](../urgency/) | Both thresholds for choosing automation, printed tests and feasibility of the implied cells. | Real orders, a fully voluntary choice and the effect of timing alone. |
+| What persists? | [World Values Survey, Brazil](../bonds/) | Five questionnaires and both OWID exports, plus four WVS country reports. | Whether reported importance describes a durable need or an actual relationship. |
 | Is refusal an option? | [Brazilian consumers, March 2026](../brazil/) | The “never” option, the question described in the caption and the full reported base. | Exact Portuguese wording, individual weights and subsequent purchases. |
 | Can agents already settle on trades? | [Project Deal](../deal/) | Participant instructions, the consequential run and simulated markets in the company report. | The number invited, veto rights, a transaction ledger and verified deliveries. |
 | Would a profile beat a simple guess? | [Product choices](../twins/) | Nine menus, 501 participants, the authors’ predicted choices and independent comparisons with peers. | Unprompted choices in stores, welfare and repeatability. |
