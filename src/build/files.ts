@@ -24,7 +24,8 @@ function sitemap(origin: string) {
       `<xhtml:link rel="alternate" hreflang="x-default" href="${pageUrl(origin, path)}"/>`,
     ].join("");
     return locales.map(
-      (lang) => `<url><loc>${pageUrl(origin, localize(path, lang))}</loc>${alternates}</url>`,
+      (lang) =>
+        `<url><loc>${pageUrl(origin, localize(path, lang))}</loc>${alternates}</url>`,
     );
   });
   return `<?xml version="1.0" encoding="UTF-8"?>
@@ -36,6 +37,7 @@ ${nodes.join("\n")}
 export function feed(origin: string, lang: Locale) {
   const link = (path: string) => pageUrl(origin, localize(path, lang));
   const entries = [
+    publications.agency,
     publications.study,
     publications.manuscript,
     publications.essay,

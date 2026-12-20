@@ -1,6 +1,7 @@
 import { ArrowRight, ArrowUp, Printer, TableOfContents } from "lucide-react";
 import type { Token, Tokens } from "marked";
 import { Fragment, type ReactNode } from "react";
+import { decisionStudies } from "@/content/agency";
 import essayEN from "@/content/archive/essay.md?article";
 import essayPT from "@/content/archive/essay.pt-BR.md?article";
 import { datasetBySlug } from "@/content/datasets";
@@ -10,21 +11,40 @@ import { documentLink } from "@/lib/citation";
 import { type Locale, term } from "@/lib/locale";
 import { bindMenus } from "@/lib/menus";
 import { revealReading } from "@/lib/reveal";
-import { author, date } from "@/lib/site";
+import { author, date, project } from "@/lib/site";
 import draftEN from "../../essay.md?article";
 import draftPT from "../../essay.pt-BR.md?article";
+import agencyEN from "../../research/agency/choice.md?article";
+import agencyPT from "../../research/agency/choice.pt-BR.md?article";
 import { Chart } from "./chart";
 import { Cite } from "./cite";
-import { disclosure, Endnotes, limitations, methodology, references } from "./endnotes";
+import {
+  AgencyNotes,
+  disclosure,
+  Endnotes,
+  limitations,
+  methodology,
+  references,
+} from "./endnotes";
 import { IconAction } from "./icon-action";
 import { Study } from "./study";
 import { ArticleArt, SectionLabel, SiteLink, useLocale } from "./ui";
 
 const content = {
+  agency: { en: agencyEN, pt: agencyPT },
   essay: { en: essayEN, pt: essayPT },
   manuscript: { en: draftEN, pt: draftPT },
 };
 const sectionIds = {
+  agency: [
+    "permission",
+    "agreement",
+    "relationships",
+    "demand",
+    "control",
+    "forecasts",
+    "test",
+  ],
   essay: ["work", "computing", "discovery", "choice", "abundance", "investment"],
   manuscript: [
     "abstract",
@@ -40,7 +60,14 @@ const sectionIds = {
   ],
 };
 
+function decisionSource(href: string) {
+  return decisionStudies.find((d) => href === `../${d.audit}`);
+}
+
 function internalHref(href: string) {
+  const data = decisionSource(href);
+  if (data) return `/data/${data.slug}`;
+  if (href.startsWith("https://") && !href.startsWith("https://github.com/")) return href;
   if (href.startsWith("references.md#")) return `#ref-${href.split("#")[1]}`;
   if (href === "references.md") return "#references";
   if (href === "hypotheses.md") return "/questions";
@@ -178,7 +205,13 @@ function essayInsert(text: string, lang: Locale) {
 
 function renderParagraph(token: Tokens.Paragraph, essay: boolean, lang: Locale) {
   const image = token.tokens[0];
+  if (image?.type === "link" && token.tokens.length === 1) {
+    const data = decisionSource(image.href);
+    if (data) return <ArticleChart slug={data.slug} />;
+  }
   if (image?.type === "image") {
+    if (image.href === "../../src/assets/records.webp")
+      return <ArticleArt name="records" alt={image.text} />;
     const name = image.href.slice("figures/".length, -4);
     if (name === "cover") return null;
     if (essay && name === "history")
@@ -257,7 +290,7 @@ function renderTable(token: Tokens.Table) {
   );
 }
 
-function manuscript(paper: "essay" | "manuscript", lang: Locale) {
+function manuscript(paper: keyof typeof content, lang: Locale) {
   const blocks = content[paper][lang];
   const sections: { id: string; title: string }[] = [];
   let heading = 0;
@@ -292,6 +325,15 @@ function manuscript(paper: "essay" | "manuscript", lang: Locale) {
         throw new Error(`Unsupported manuscript block ${block.type}`);
     }
   });
+  if (heading !== sectionIds[paper].length) throw new Error(`Missing sections in ${paper}`);
+  if (paper === "agency") {
+    sections.push(
+      { id: "methodology", title: methodology[lang] },
+      { id: "references", title: references[lang] },
+      { id: "disclosure", title: disclosure[lang] },
+    );
+    return { sections, body };
+  }
   sections.push(
     { id: "methodology", title: methodology[lang] },
     { id: "limitations", title: limitations[lang] },
@@ -320,7 +362,12 @@ function ArticleHeader({ paper, contents }: { paper: Publication; contents?: Rea
       </div>
       <div className="article-meta">
         <div className="article-credit">
-          <SiteLink href="/contributors">{author}</SiteLink> · {date[lang]}
+          {paper === "agency" ? (
+            <SiteLink href="/about">{project}</SiteLink>
+          ) : (
+            <SiteLink href="/contributors">{author}</SiteLink>
+          )}{" "}
+          · {date[lang]}
         </div>
         <div className="article-tools" ref={bindMenus}>
           {contents && (
@@ -370,7 +417,7 @@ export function Article({ paper }: { paper: Publication }) {
       {content ? (
         <div className="reading wrap">
           <div className="prose">{content.body}</div>
-          <Endnotes essay={paper === "essay"} />
+          {paper === "agency" ? <AgencyNotes /> : <Endnotes essay={paper === "essay"} />}
         </div>
       ) : (
         <Study />

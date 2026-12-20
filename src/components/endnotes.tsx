@@ -1,3 +1,4 @@
+import { publications } from "@/content/publications";
 import { referenceGroups } from "@/content/sources";
 import { term } from "@/lib/locale";
 import { repo } from "@/lib/site";
@@ -101,6 +102,66 @@ export function Endnotes({ essay }: { essay: boolean }) {
         <SiteLink href="/about" className="text-link" arrow>
           {term("About the project", "Sobre o projeto")[lang]}
         </SiteLink>
+      </section>
+    </div>
+  );
+}
+
+export function AgencyNotes() {
+  const lang = useLocale();
+  const source = publications.agency.github;
+  return (
+    <div className="endnotes">
+      <section id="methodology">
+        <h2>{methodology[lang]}</h2>
+        <p>
+          {
+            term(
+              "We checked the published figures against their source tables. Where public records allowed, we also repeated the calculations. For food choices we could verify only the published range. The field test is a proposal. We haven’t run it.",
+              "Conferimos os números com as tabelas de origem e refizemos os cálculos quando havia dados públicos. Na comparação de escolhas de alimentos, só pudemos conferir os resultados publicados. O teste de compras é uma proposta. Ainda não o realizamos.",
+            )[lang]
+          }
+        </p>
+        <div className="link-row">
+          <SiteLink href="/questions#agents" arrow>
+            {term("The open question", "A questão em aberto")[lang]}
+          </SiteLink>
+          <IconAction
+            href={`${source}/protocol.md`}
+            label={term("Field test design on GitHub", "Desenho do teste no GitHub")[lang]}
+          />
+        </div>
+      </section>
+      <section id="references">
+        <h2>{references[lang]}</h2>
+        <p>
+          {
+            term(
+              "The links above lead to the evidence for each claim. The source notes include the survey questions, the limits of each comparison and our checks on the forecasts.",
+              "Os links do texto levam às evidências de cada trecho. Nas notas de pesquisa estão as perguntas originais, os limites de cada comparação e as verificações das previsões.",
+            )[lang]
+          }
+        </p>
+        <div className="link-row">
+          <TextLink href="/data">
+            {term("Explore the data", "Explorar os dados")[lang]}
+          </TextLink>
+          <IconAction
+            href={`${source}/README.md`}
+            label={term("Source notes on GitHub", "Notas sobre as fontes no GitHub")[lang]}
+          />
+        </div>
+      </section>
+      <section id="disclosure">
+        <h2>{disclosure[lang]}</h2>
+        <p>
+          {
+            term(
+              "Pedro Del Valle founded Conty, which works with creators and could benefit if distribution gains value. We used no private customer data. AI assisted with research, writing, translation, code and illustrations. This note hasn’t been peer reviewed.",
+              "Pedro Del Valle fundou a Conty, que trabalha com criadores e pode se beneficiar se a distribuição ganhar valor. Não usamos dados privados de clientes. A IA ajudou na pesquisa, redação, tradução, programação e ilustração. Esta nota ainda não passou por revisão por pares.",
+            )[lang]
+          }
+        </p>
       </section>
     </div>
   );

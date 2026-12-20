@@ -31,9 +31,14 @@ export function researchMarkdown(): Plugin {
       const file = id.slice(0, -8);
       this.addWatchFile(file);
       const raw = await readFile(file, "utf8");
-      const body = raw
-        .replace(/^[\s\S]*?(?=^## |^!\[)/m, "")
-        .replace(/^\$\$\nS = \\+frac\{D\}\{P\+D\}\n\$\$$/gm, "S = D / (P + D)");
+      const marker = "<!-- reading -->";
+      const start = raw.includes(marker)
+        ? raw.slice(raw.indexOf(marker) + marker.length).trimStart()
+        : raw.replace(/^[\s\S]*?(?=^## |^!\[)/m, "");
+      const body = start.replace(
+        /^\$\$\nS = \\+frac\{D\}\{P\+D\}\n\$\$$/gm,
+        "S = D / (P + D)",
+      );
       return `export default ${JSON.stringify(marked.lexer(readingCopy(body)))}`;
     },
   };

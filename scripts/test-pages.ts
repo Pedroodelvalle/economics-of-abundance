@@ -200,7 +200,14 @@ async function check() {
         await page
           .locator(".indicator-picker select")
           .selectOption({ label: d.topic[lang] });
-      else await page.getByRole("button", { name: d.topic[lang], exact: true }).click();
+      else {
+        const group = page
+          .locator(".indicator-list details")
+          .filter({ has: page.locator(`[data-indicator="${d.slug}"]`) });
+        if (!(await group.evaluate((el) => el.hasAttribute("open"))))
+          await group.locator("summary").click();
+        await page.getByRole("button", { name: d.topic[lang], exact: true }).click();
+      }
       await chart.getByText(d.name[lang], { exact: true }).waitFor();
       await layout(page, path);
       const href = prefix + localize(`/data/${d.slug}`, lang);
@@ -215,6 +222,12 @@ async function check() {
           "shopping-support",
           "o3-prices",
           "advertising-frequency",
+          "shopping-permission",
+          "promoted-books",
+          "choosing-gifts",
+          "ai-risk-forecasts",
+          "researcher-risk-estimates",
+          "world-consumption",
         ].includes(d.slug)
       ) {
         await snap(page, `${d.slug}-${lang}`);
@@ -255,6 +268,43 @@ async function check() {
         assert.equal(await page.locator(".article-chart").count(), 3);
         assert.equal(await page.locator(".reading-note").count(), 4);
       }
+      if (p.endsWith(publications.agency.path)) {
+        assert.equal(await page.locator(".article-chart").count(), 4);
+        assert.equal(await page.locator(".article-contents a").count(), 10);
+        assert.equal(await page.locator(".article-art img").count(), 1);
+        assert.equal(await page.locator(".article-chart .interval-chart").count(), 2);
+        assert.equal(await page.locator(".article-chart .horizontal-chart").count(), 2);
+        for (const slug of [
+          "shopping-permission",
+          "promoted-books",
+          "choosing-gifts",
+          "ai-risk-forecasts",
+          "researcher-risk-estimates",
+          "meaning-and-relationships",
+          "status-and-cards",
+          "peers-and-ai",
+          "world-consumption",
+        ]) {
+          const dst = `${prefix}${localize(`/data/${slug}`, lang)}/`;
+          assert(
+            (await page.locator(`.prose a[href="${dst}"]`).count()) > 0,
+            `Missing evidence: ${p}, ${slug}`,
+          );
+        }
+        await snap(page, `note-${lang}`);
+        await page.locator(".article-contents summary").click();
+        await page.locator(".article-contents a[href='#forecasts']").click();
+        await page.waitForURL(/#forecasts$/);
+        await page.locator("#forecasts").scrollIntoViewIfNeeded();
+        await snap(page, `risk-${lang}`);
+        await page
+          .getByRole("button", { name: term("Cite", "Citar")[lang], exact: true })
+          .click();
+        const citation = await page.getByRole("dialog").innerText();
+        assert(citation.includes(publications.agency.name[lang]));
+        assert(citation.includes(lang === "pt" ? "choice.pt-BR.md" : "choice.md"));
+        await page.keyboard.press("Escape");
+      }
       if (p.includes("/data/")) {
         const source = page.locator(".chart .icon-action");
         if (await source.count()) {
@@ -288,6 +338,11 @@ async function check() {
         }
       }
       if (p === "/pt" || p === "/") {
+        assert.equal(await page.locator(".data-feature .measure").count(), 4);
+        assert.equal(
+          await page.locator(".data-feature > a").getAttribute("href"),
+          `${prefix}${localize(publications.agency.path, lang)}/`,
+        );
         if (small) await snap(page, "home-pt");
         await page.locator(".data-feature").scrollIntoViewIfNeeded();
         await snap(page, `data-feature-${lang}`);

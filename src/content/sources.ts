@@ -2,6 +2,142 @@ import { term } from "@/lib/locale";
 
 // New data sources appear with their indicators. The original papers retain their own bibliography.
 export const sources = {
+  ccia: {
+    title: term(
+      "CCIA and Morning Consult, SPICE, figure 45",
+      "CCIA e Morning Consult, SPICE, figura 45",
+    ),
+    url: "https://ccianet.org/wp-content/uploads/securepdfs/2026/11/2026-SPICE-Report_Final.pdf#page=55",
+  },
+  cciaUse: {
+    title: term("SPICE, reported use, figure 41", "SPICE, relatos de uso, figura 41"),
+    url: "https://ccianet.org/wp-content/uploads/securepdfs/2026/11/2026-SPICE-Report_Final.pdf#page=52",
+  },
+  cciaTrust: {
+    title: term(
+      "SPICE, trust, figure 46 and survey methods on p. 65",
+      "SPICE, confiança, figura 46 e método na p. 65",
+    ),
+    url: "https://ccianet.org/wp-content/uploads/securepdfs/2026/11/2026-SPICE-Report_Final.pdf#page=56",
+  },
+  promotion: {
+    title: term(
+      "Salvi et al., study 1, tables 4–7 (preprint)",
+      "Salvi e outros, estudo 1, tabelas 4 a 7 (preliminar)",
+    ),
+    url: "https://arxiv.org/pdf/2604.04263v1#page=18",
+  },
+  promotionDesign: {
+    title: term(
+      "Instructions, incentives and debriefing",
+      "Instruções, incentivos e explicações aos participantes",
+    ),
+    url: "https://arxiv.org/pdf/2604.04263v1#page=9",
+  },
+  giftPaper: {
+    title: term("Fu, Dose and Dimitriu, studies 1–5", "Fu, Dose e Dimitriu, estudos 1 a 5"),
+    url: "https://doi.org/10.1002/mar.22050",
+  },
+  giftFile: {
+    title: term(
+      "University of Exeter, paper and appendices (PDF)",
+      "Universidade de Exeter, artigo e apêndices (PDF)",
+    ),
+    url: "https://ndownloader.figshare.com/files/56857187",
+  },
+  cards: {
+    title: term(
+      "Bursztyn et al., figure II and table I",
+      "Bursztyn e outros, figura II e tabela I",
+    ),
+    url: "https://home.uchicago.edu/~bursztyn/Status_Goods.pdf#page=13",
+  },
+  cardData: {
+    title: term(
+      "Harvard Dataverse, experiment records",
+      "Harvard Dataverse, dados dos experimentos",
+    ),
+    url: "https://doi.org/10.7910/DVN/UXMULN",
+  },
+  peers: {
+    title: term(
+      "Bursztyn et al., parents’ decisions, PNAS",
+      "Bursztyn e outros, decisões dos pais, PNAS",
+    ),
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC13439080/",
+  },
+  peerTables: {
+    title: term("Supplement, experiments 7 and 8", "Suplemento, experimentos 7 e 8"),
+    url: "https://pmc-oa-opendata.s3.amazonaws.com/PMC13439080.1/pnas.2533193123.sapp.pdf",
+  },
+  meaning: {
+    title: term(
+      "Pew Research Center, question 36, pp. 79–80",
+      "Pew Research Center, pergunta 36, pp. 79 e 80",
+    ),
+    url: "https://www.pewresearch.org/global/wp-content/uploads/sites/2/2021/11/PG_11.18.21_meaning-in-life_fullreport.pdf#page=79",
+  },
+  meaningMethods: {
+    title: term(
+      "Pew Research Center, meaning in relationships",
+      "Pew Research Center, sentido da vida e relações pessoais",
+    ),
+    url: "https://www.pewresearch.org/global/2021/11/18/finding-meaning-in-others/",
+  },
+  finalHouseholds: {
+    title: term(
+      "World Bank, households and nonprofit institutions",
+      "Banco Mundial, famílias e instituições sem fins lucrativos",
+    ),
+    url: "https://databank.worldbank.org/metadataglossary/world-development-indicators/series/NE.CON.PRVT.ZS",
+  },
+  finalGovernment: {
+    title: term("World Bank, general government", "Banco Mundial, governo geral"),
+    url: "https://databank.worldbank.org/metadataglossary/world-development-indicators/series/NE.CON.GOVT.ZS",
+  },
+  accounts: {
+    title: term(
+      "UN, System of National Accounts 2025, §§9.45 and 10.37",
+      "ONU, Sistema de Contas Nacionais 2025, §§9.45 e 10.37",
+    ),
+    url: "https://unstats.un.org/Unsd/nationalaccount/docs/2025_SNA_Pre-edit.pdf",
+  },
+  xptStudy: {
+    title: term(
+      "Karger et al., forecasting tournament, table 2",
+      "Karger e outros, torneio de previsões, tabela 2",
+    ),
+    url: "https://doi.org/10.1016/j.ijforecast.2024.11.008",
+  },
+  xptQuestion: {
+    title: term(
+      "XPT, question 4 and resolution criteria",
+      "XPT, pergunta 4 e critérios de avaliação",
+    ),
+    url: "https://github.com/forecastingresearch/xpt-lib/blob/251acb5254448c9bdb4caa4b5011481c2c149aef/QuestionInfo.csv",
+  },
+  xptSource: {
+    title: term(
+      "Forecasting Research Institute, replication files",
+      "Forecasting Research Institute, dados e código originais",
+    ),
+    url: "https://github.com/forecastingresearch/xpt-ijf-replication/tree/10773d8a2c59ca0a10936ef7f43c4689d7bbd512",
+  },
+  espai: {
+    title: term(
+      "Grace et al., section 4.3 and figure E9",
+      "Grace e outros, seção 4.3 e figura E9",
+    ),
+    url: "https://jair.org/index.php/jair/article/download/19087/27230/49506#page=10",
+  },
+  espaiQuestions: {
+    title: term("2023 questionnaire, pp. 78–79", "Questionário de 2023, pp. 78 e 79"),
+    url: "https://wiki.aiimpacts.org/_media/ai_timelines/predictions_of_human-level_ai_timelines/ai_timeline_surveys/2023_espai_paid.pdf#page=78",
+  },
+  espaiTable: {
+    title: term("Author manuscript, version 3, table 2", "Versão 3 dos autores, tabela 2"),
+    url: "https://arxiv.org/pdf/2401.02843v3#page=15",
+  },
   industry: {
     title: term(
       "World Bank, employment in industry",

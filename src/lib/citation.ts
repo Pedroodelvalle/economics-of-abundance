@@ -5,6 +5,8 @@ import { draftRevision, project } from "./site";
 export function documentLink(key: Publication, locale: Locale) {
   const paper = publications[key];
   if (key === "study") return paper.github;
+  if (key === "agency")
+    return `${paper.github}/${locale === "pt" ? "choice.pt-BR.md" : "choice.md"}`;
   return `${paper.github}/${locale === "pt" ? "essay.pt-BR.md" : "essay.md"}`;
 }
 export function citation(key: Publication, lang: Locale, format: "text" | "bib") {
@@ -16,8 +18,8 @@ export function citation(key: Publication, lang: Locale, format: "text" | "bib")
   const note = term("Research proposal", "Proposta de pesquisa")[lang];
   if (format === "bib")
     return [
-      `@misc{delvalle2026${key},`,
-      "  author = {Del Valle, Pedro},",
+      `@misc{${key === "agency" ? "abundance" : "delvalle"}2026${key},`,
+      key === "agency" ? `  author = {{${project}}},` : "  author = {Del Valle, Pedro},",
       `  title = {{${title}}},`,
       "  year = {2026},",
       "  month = dec,",
@@ -26,5 +28,6 @@ export function citation(key: Publication, lang: Locale, format: "text" | "bib")
       `  url = {${target}}`,
       "}",
     ].join("\n");
+  if (key === "agency") return `${project} (2026). ${title} (${version}). ${target}`;
   return `Del Valle, P. (2026). ${title} (${version}). ${project}. ${target}`;
 }

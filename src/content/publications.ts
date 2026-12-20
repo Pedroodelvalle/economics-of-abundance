@@ -1,6 +1,6 @@
 import type { ShareArt } from "@/lib/art";
 import { type Bilingual, term } from "@/lib/locale";
-import { original, repo } from "@/lib/site";
+import { agencyRevision, original, repo } from "@/lib/site";
 
 export const publications = {
   essay: {
@@ -18,6 +18,18 @@ export const publications = {
     version: "0.1",
     github: `${repo}/blob/${original}`,
     image: "shop",
+  },
+  agency: {
+    path: "/research/who-decides-what-we-buy",
+    name: term("Who decides what we buy?", "Quem decide o que a gente compra?"),
+    type: term("Research note", "Nota de pesquisa"),
+    description: term(
+      "You might let an assistant order a gift. Would you let it choose one?",
+      "Você deixaria uma IA comprar um presente. E escolher qual?",
+    ),
+    version: "0.1",
+    github: `${repo}/blob/${agencyRevision}/research/agency`,
+    image: "records",
   },
   manuscript: {
     path: "/research/the-economics-of-abundance",

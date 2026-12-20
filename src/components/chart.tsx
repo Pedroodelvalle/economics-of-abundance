@@ -120,7 +120,14 @@ function Intervals({ data }: { data: Dataset }) {
   );
   return (
     <div className="interval-chart">
-      <p>{term("Estimate and 95% interval", "Estimativa e intervalo de 95%")[lang]}</p>
+      <p>
+        {data.type === "distribution"
+          ? term(
+              "Median and middle 50% of responses",
+              "Mediana e 50% centrais das respostas",
+            )[lang]
+          : term("Estimate and 95% interval", "Estimativa e intervalo de 95%")[lang]}
+      </p>
       {data.rows.map((row) => {
         const [estimate, low, high] = row.values;
         if (estimate === undefined || low === undefined || high === undefined) {
@@ -377,7 +384,7 @@ export function Chart({
       </div>
       {table ? (
         <DataTable data={data} />
-      ) : data.type === "interval" ? (
+      ) : data.type === "interval" || data.type === "distribution" ? (
         <Intervals data={data} />
       ) : data.type === "bars" ? (
         <Horizontal data={data} />

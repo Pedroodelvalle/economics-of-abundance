@@ -1,6 +1,7 @@
 import type { ShareArt } from "@/lib/art";
 import { type Bilingual, term } from "@/lib/locale";
 import facts from "../../research/series.json";
+import { decisionStudies } from "./agency";
 import type { Source } from "./sources";
 
 export type Observation = {
@@ -18,7 +19,7 @@ export type Dataset = {
   question: Bilingual;
   description: Bilingual;
   period: Bilingual;
-  type: "line" | "columns" | "bars" | "interval";
+  type: "line" | "columns" | "bars" | "interval" | "distribution";
   x: Bilingual;
   legend: Bilingual;
   series: Bilingual[];
@@ -702,7 +703,58 @@ export const datasets: Dataset[] = [
       "Uma pergunta pode ganhar versão em Lean muito antes de alguém resolvê-la. A contagem reflete o trabalho da comunidade e a atualização da base. Não verificamos cada tradução nem medimos quantas descobertas vieram da IA.",
     ),
   },
+  ...decisionStudies,
 ];
+
+export const indicatorGroups = [
+  {
+    name: term("Work and production", "Trabalho e produção"),
+    slugs: [
+      "world-employment",
+      "us-employment",
+      "developer-time",
+      "o3-prices",
+      "nvidia-data-centers",
+      "lean-statements",
+    ],
+  },
+  {
+    name: term("Who decides?", "Quem decide?"),
+    slugs: [
+      "shopping-permission",
+      "promoted-books",
+      "shopping-agents",
+      "shopping-support",
+      "world-consumption",
+    ],
+  },
+  {
+    name: term("Relationships and status", "Relações e status"),
+    slugs: [
+      "choosing-gifts",
+      "status-and-cards",
+      "peers-and-ai",
+      "meaning-and-relationships",
+    ],
+  },
+  {
+    name: term("Attention and value", "Atenção e valor"),
+    slugs: [
+      "spotify-supply",
+      "netflix-attention",
+      "creator-purchases",
+      "ebay-distribution",
+      "advertising-frequency",
+    ],
+  },
+  {
+    name: term("Long-term forecasts", "Previsões de longo prazo"),
+    slugs: ["ai-risk-forecasts", "researcher-risk-estimates"],
+  },
+].map(({ name, slugs }) => ({
+  name,
+  items: slugs.map((slug) => required(datasetBySlug(slug))),
+}));
 
 export function datasetBySlug(slug: string) {
   return datasets.find((d) => d.slug === slug);

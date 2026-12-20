@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import { staticFiles } from "@/build/files";
-import { datasetBySlug, datasets } from "@/content/datasets";
+import { datasetBySlug, datasets, indicatorGroups } from "@/content/datasets";
 import { publications } from "@/content/publications";
 import { questions } from "@/content/questions";
 import { revisions } from "@/content/revisions";
@@ -13,6 +13,7 @@ import { acquisitionShare } from "./economics";
 import { basePath, language, localeOf, locales, localize, term } from "./locale";
 import { headTags, pages, publicPaths } from "./metadata";
 import {
+  agencyRevision,
   draftRevision,
   issue,
   mainQuestion,
@@ -52,6 +53,12 @@ test("Each public page has two distinct, reciprocal, localized URLs", () => {
       head.find((tag) => tag.attributes.property === "og:image")?.attributes.content,
       metadata.image,
     );
+    if (base === publications.agency.path) {
+      assert.equal(metadata["@type"], "Article");
+      assert.equal(metadata.author["@type"], "Organization");
+      assert.equal(metadata.author.name, project);
+      assert.equal(metadata.version, publications.agency.version);
+    }
     if (metadata["@type"] === "Dataset") {
       const data = datasetBySlug(base.split("/").at(-1) ?? "");
       assert(data);
@@ -103,6 +110,52 @@ test("Feeds include every publication and data page, with local URLs and no dupl
   }
 });
 
+test("Indicator groups cover the full collection exactly once", () => {
+  const listed = indicatorGroups.flatMap((g) => g.items.map((d) => d.slug));
+  assert.deepEqual(listed.sort(), datasets.map((d) => d.slug).sort());
+  for (const lang of locales)
+    assert.equal(new Set(datasets.map((d) => d.topic[lang])).size, datasets.length);
+});
+
+test("Agency data separate opinions, experiments, survey responses and spending", () => {
+  const rows = (slug: string) => {
+    const data = datasetBySlug(slug);
+    assert(data);
+    return data.rows.map((r) => r.values);
+  };
+  assert.deepEqual(rows("shopping-permission"), [[56], [48], [46], [39]]);
+  assert.deepEqual(rows("promoted-books"), [
+    [34.4, 25.4, 43.3],
+    [7.4, -1.8, 16.5],
+  ]);
+  assert.deepEqual(rows("choosing-gifts").at(-1), [4.55, 5.26]);
+  assert.deepEqual(rows("peers-and-ai"), [
+    [17.9785, 26.0212],
+    [19.6206, 25.5811],
+  ]);
+  assert.deepEqual(rows("status-and-cards"), [[13.653], [20.996], [22.968]]);
+  assert.equal(rows("meaning-and-relationships").length, 17);
+  assert.equal(rows("world-consumption").length, 55);
+  assert.deepEqual(rows("ai-risk-forecasts"), [
+    [0.375, 0.01, 1.106475],
+    [3, 0.24, 12],
+  ]);
+  assert.deepEqual(rows("researcher-risk-estimates"), [
+    [5, 1, 20],
+    [10, 1, 30],
+    [5, 0.1, 20],
+  ]);
+  for (const slug of ["ai-risk-forecasts", "researcher-risk-estimates"]) {
+    const item = datasetBySlug(slug);
+    assert(item && item.type === "distribution");
+    for (const lang of locales) {
+      const csv = csvFor(item, lang);
+      assert(!csv.includes("95%"));
+      assert(csv.includes("25") && csv.includes("75"));
+    }
+  }
+});
+
 test("Each indicator has a source trail, chart limits, localized labels and matching CSV files", () => {
   assert.equal(new Set(datasets.map((d) => d.slug)).size, datasets.length);
   for (const d of datasets) {
@@ -120,7 +173,7 @@ test("Each indicator has a source trail, chart limits, localized labels and matc
         const total = row.values.reduce((a, b) => a + b, 0);
         assert(Math.abs(total - 100) <= 0.00001, `${d.slug} ${row.key}`);
       }
-      if (d.type === "interval") {
+      if (d.type === "interval" || d.type === "distribution") {
         const [value, lower, upper] = row.values;
         assert(value !== undefined && lower !== undefined && upper !== undefined);
         assert(lower < value && value < upper);
@@ -221,6 +274,13 @@ test("Two eBay ratios share one denominator and reconcile to the published take 
 test("Citations identify the archived essay, current manuscript and study separately", () => {
   for (const locale of locales) {
     const file = locale === "en" ? "essay.md" : "essay.pt-BR.md";
+    const note = citation("agency", locale, "bib");
+    const noteFile = locale === "pt" ? "choice.pt-BR.md" : "choice.md";
+    assert(note.includes(`${agencyRevision}/research/agency/${noteFile}`));
+    assert(note.includes(`author = {{${project}}}`));
+    assert(!note.includes("Del Valle"));
+    assert(existsSync(`research/agency/${noteFile}`));
+    assert(existsSync("src/assets/records.webp"));
     const essay = citation("essay", locale, "bib");
     assert(essay.includes(`${original}/${file}`));
     assert(essay.includes("v0.1"));

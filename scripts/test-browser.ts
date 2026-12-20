@@ -231,8 +231,9 @@ async function interactions() {
   await page.mouse.click(bounds.x + bounds.width / 2, bounds.y + bounds.height / 2);
   await page.waitForURL(origin + publications.essay.path);
   await page.goBack();
-  await page.locator(".data-feature a").click();
-  await page.waitForURL(`${origin}/data/spotify-supply`);
+  await page.locator(".data-feature > a").click();
+  await page.waitForURL(`${origin}${publications.agency.path}`);
+  assert.equal(await page.locator(".article-chart").count(), 4);
   await page.goBack();
   for (const [index, q] of questions.entries()) {
     await page.locator(`a[href="/questions#${q.id}"]`).click();
@@ -346,6 +347,11 @@ async function interactions() {
   await page.keyboard.press("End");
   assert.match(await page.locator(".chart-readout").innerText(), /1998/);
   for (const d of datasets) {
+    const group = page
+      .locator(".indicator-list details")
+      .filter({ has: page.locator(`[data-indicator="${d.slug}"]`) });
+    if (!(await group.evaluate((el) => el.hasAttribute("open"))))
+      await group.locator("summary").click();
     await page.getByRole("button", { name: d.topic.en, exact: true }).click();
     await page.getByRole("button", { name: "Table", exact: true }).click();
     assert.equal(await page.locator("table tbody tr").count(), d.rows.length);

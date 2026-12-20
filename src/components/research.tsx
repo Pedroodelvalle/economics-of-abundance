@@ -42,11 +42,11 @@ export function FeaturedEssay({ onResearchPage = false }: { onResearchPage?: boo
 
 export function Publications() {
   const lang = useLocale();
-  const { manuscript, study } = publications;
+  const { agency, manuscript, study } = publications;
   return (
     <section className="section wrap publications">
       <FeaturedEssay onResearchPage />
-      {[manuscript, study].map((pub) => (
+      {[agency, manuscript, study].map((pub) => (
         <article key={pub.path} className="publication-row">
           <p className="eyebrow pub-type">
             <span>{pub.type[lang]}</span>

@@ -1,6 +1,7 @@
-import { ArrowLeft, ArrowRight, Download, Plus } from "lucide-react";
+import { ArrowLeft, ArrowRight, ChevronDown, Download, Plus } from "lucide-react";
 import { useState } from "react";
-import { type Dataset, datasetBySlug, datasets } from "@/content/datasets";
+import { type Dataset, datasetBySlug, datasets, indicatorGroups } from "@/content/datasets";
+import { publications } from "@/content/publications";
 import { type Source, sources } from "@/content/sources";
 import { formatNumber, localize, term } from "@/lib/locale";
 import { publicFile } from "@/lib/paths";
@@ -13,26 +14,32 @@ import { PageHeading, SectionLabel, SiteLink, TextLink, useLocale } from "./ui";
 const name = term("Data", "Dados");
 export function ObservatoryFeature() {
   const lang = useLocale();
-  const data = datasetBySlug("spotify-supply");
+  const data = datasetBySlug("shopping-permission");
   if (!data) throw new Error("Missing featured indicator");
   return (
     <section className="section wrap data-feature" ref={revealSection}>
       <div>
         <SectionLabel>{name[lang]}</SectionLabel>
         <h2>{data.name[lang]}</h2>
-        <p className="pub-lead">{data.description[lang]}</p>
+        <p className="pub-lead">
+          {
+            term(
+              "In one survey, 2,252 US adults considered four ways to hand over part of a purchase. How much of the decision would you keep?",
+              "Uma pesquisa ouviu 2.252 adultos nos EUA sobre quatro maneiras de dividir uma compra com a IA. Que parte da decisão você guardaria para si?",
+            )[lang]
+          }
+        </p>
       </div>
       <figure className="chart">
-        <figcaption>{data.legend[lang]}</figcaption>
-        <Horizontal
-          data={{
-            ...data,
-            rows: data.rows.filter((r) => ["2019", "2022", "2025"].includes(r.key)),
-          }}
-        />
+        <figcaption>
+          <SiteLink href={`/data/${data.slug}`} arrow>
+            {data.legend[lang]}
+          </SiteLink>
+        </figcaption>
+        <Horizontal data={data} />
       </figure>
-      <TextLink href={`/data/${data.slug}`}>
-        {term("Explore the data", "Explorar os dados")[lang]}
+      <TextLink href={publications.agency.path}>
+        {term("Read the note", "Ler o texto")[lang]}
       </TextLink>
     </section>
   );
@@ -81,8 +88,8 @@ export function SourceList({ ids }: { ids: readonly Source[] }) {
 
 export function Observatory() {
   const locale = useLocale();
-  const [index, setIndex] = useState(0);
-  const current = datasets[index];
+  const [slug, setSlug] = useState("world-employment");
+  const current = datasetBySlug(slug);
   if (!current) return null;
   return (
     <>
@@ -101,29 +108,46 @@ export function Observatory() {
             <SectionLabel>{term("Indicators", "Indicadores")[locale]}</SectionLabel>
             <SuggestIndicator />
             <div className="indicator-list">
-              {datasets.map((item, i) => (
-                <button
-                  type="button"
-                  key={item.slug}
-                  aria-pressed={index === i}
-                  onClick={() => setIndex(i)}
+              {indicatorGroups.map(({ name, items }) => (
+                <details
+                  key={name.en}
+                  name="indicators"
+                  open={items.some((item) => item.slug === slug)}
                 >
-                  <span>{item.topic[locale]}</span>
-                  {index === i && (
-                    <ArrowRight size={19} strokeWidth={1.5} aria-hidden="true" />
-                  )}
-                </button>
+                  <summary>
+                    {name[locale]}
+                    <ChevronDown aria-hidden="true" size={16} strokeWidth={1.5} />
+                  </summary>
+                  {items.map((item) => (
+                    <button
+                      type="button"
+                      key={item.slug}
+                      data-indicator={item.slug}
+                      aria-pressed={slug === item.slug}
+                      onClick={() => setSlug(item.slug)}
+                    >
+                      <span>{item.topic[locale]}</span>
+                      {slug === item.slug && (
+                        <ArrowRight size={18} strokeWidth={1.5} aria-hidden="true" />
+                      )}
+                    </button>
+                  ))}
+                </details>
               ))}
             </div>
             <select
               aria-label={term("Select an indicator", "Escolher indicador")[locale]}
-              value={index}
-              onChange={(e) => setIndex(Number(e.currentTarget.value))}
+              value={slug}
+              onChange={(e) => setSlug(e.currentTarget.value)}
             >
-              {datasets.map((d, i) => (
-                <option key={d.slug} value={i}>
-                  {d.topic[locale]}
-                </option>
+              {indicatorGroups.map(({ name, items }) => (
+                <optgroup key={name.en} label={name[locale]}>
+                  {items.map((d) => (
+                    <option key={d.slug} value={d.slug}>
+                      {d.topic[locale]}
+                    </option>
+                  ))}
+                </optgroup>
               ))}
             </select>
           </div>

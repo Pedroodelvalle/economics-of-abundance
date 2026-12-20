@@ -40,14 +40,14 @@ export const questions = [
       "A opinião de quem pesa quando a IA compra por você?",
     ),
     evidence: term(
-      "In a simulated shop, three AI models favored products with a store endorsement. In a real store we can see what happens when a bot answers questions. The customer still makes the call.",
-      "Numa loja simulada, três modelos de IA favoreceram produtos indicados pela loja. Numa loja real, temos dados de um robô que responde a dúvidas. Quem decide a compra ainda é o cliente.",
+      "A shopper can keep the last word while an assistant quietly shapes the shortlist. In a book experiment, changing what the assistant tried to sell changed what readers chose.",
+      "Você pode dar a última palavra e ainda depender da lista que a IA preparou. Em um experimento com livros, mudar a orientação de venda do assistente mudou a escolha dos leitores.",
     ),
     test: term(
       "We’d randomly assign people to shop on their own or through an agent. In each group, some would get a recommendation from someone they trust. Would it matter as much for toothpaste as for the shoes they’ll wear to a wedding?",
       "Sortearíamos quem compra por conta própria e quem delega a um agente. Parte de cada grupo receberia uma indicação de alguém de confiança. Ela pesaria tanto na escolha da pasta de dente quanto na do sapato para um casamento?",
     ),
-    datasets: ["shopping-agents", "shopping-support"],
+    datasets: ["shopping-permission", "promoted-books"],
   },
   {
     id: "distribution",

@@ -152,6 +152,7 @@ export function headTags(pathname: string, origin: string): Tag[] {
   const url = pageUrl(origin, localize(base, lang));
   const ogImage = origin + sharingImage(page.image);
   const article = page.type === "Article";
+  const teamNote = base === publications.agency.path;
   const structured = {
     "@context": "https://schema.org",
     "@type": page.type,
@@ -164,7 +165,9 @@ export function headTags(pathname: string, origin: string): Tag[] {
       isPartOf: { "@type": "WebSite", name: project, url: `${origin}/` },
     }),
     ...(article && {
-      author: { "@type": "Person", name: author, url: social.website },
+      author: teamNote
+        ? { "@type": "Organization", name: project, url: `${origin}/` }
+        : { "@type": "Person", name: author, url: social.website },
       headline: name,
       version: page.version,
       datePublished: "2026-12",
@@ -225,7 +228,7 @@ export function headTags(pathname: string, origin: string): Tag[] {
     { name: "meta", attributes: { name: "twitter:card", content: "summary_large_image" } },
     ...(article
       ? Object.entries({
-          citation_author: author,
+          citation_author: teamNote ? project : author,
           citation_title: name,
           citation_publication_date: "2026/12",
           citation_language: l,
