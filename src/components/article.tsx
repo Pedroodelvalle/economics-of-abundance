@@ -3,8 +3,8 @@ import type { Token, Tokens } from "marked";
 import { Fragment, type ReactNode } from "react";
 import { decisionStudies } from "@/content/agency";
 import essayEN from "@/content/archive/essay.md?article";
-import essayPT from "@/content/archive/essay.pt-BR.md?article";
-import { datasetBySlug } from "@/content/datasets";
+import essayPT from "@/content/article.pt-BR.md?article";
+import { datasetBySlug, datasets } from "@/content/datasets";
 import { type Publication, publicationHeading, publications } from "@/content/publications";
 import { type Art, art, captions } from "@/lib/art";
 import { documentLink } from "@/lib/citation";
@@ -67,6 +67,11 @@ function decisionSource(href: string) {
 function internalHref(href: string) {
   const data = decisionSource(href);
   if (data) return `/data/${data.slug}`;
+  if (href === "research/forecasts/README.md") return "/questions#forecasts";
+  if (/^research\/agency\/choice(?:\.pt-BR)?\.md$/.test(href))
+    return publications.agency.path;
+  const series = datasets.find((d) => href === `research/${d.audit}`);
+  if (series) return `/data/${series.slug}`;
   if (href.startsWith("https://") && !href.startsWith("https://github.com/")) return href;
   if (href.startsWith("references.md#")) return `#ref-${href.split("#")[1]}`;
   if (href === "references.md") return "#references";
@@ -132,13 +137,13 @@ function viewingNote(lang: Locale) {
   );
 }
 
-// The archived essay is a fixed edition. These additions use its paragraph openings as anchors.
+// Place notes by the relevant paragraph in each language. The original citation stays fixed.
 function essayInsert(text: string, lang: Locale) {
   if (/^(As an entrepreneur, I started|Como empreendedor, fiquei)/.test(text))
     return <ArticleArt name="cover" alt={captions.cover[lang]} />;
   if (text.startsWith("Passei um bom tempo olhando"))
     return <ArticleChart slug="us-employment" />;
-  if (/^(Four years later|Uma multiplicação de 28)/.test(text))
+  if (/^(Four years later|A receita foi 28)/.test(text))
     return <ArticleChart slug="nvidia-data-centers" />;
   if (/^(By June 2026|Em 18 deles)/.test(text))
     return (
@@ -180,7 +185,7 @@ function essayInsert(text: string, lang: Locale) {
         {
           term(
             "An imagined scene. The dialogue is paraphrased and the date remains unverified.",
-            "Cena imaginada. O diálogo é uma paráfrase e a data ainda precisa de confirmação.",
+            "Ilustração inspirada no relato. A fala foi recontada com outras palavras e a data ainda precisa ser confirmada.",
           )[lang]
         }
       </ArticleArt>
@@ -351,6 +356,7 @@ function ArticleHeader({ paper, contents }: { paper: Publication; contents?: Rea
       <div className="article-title">
         <p className="eyebrow pub-type">
           <span>{doc.type[lang]}</span>
+          {paper === "essay" && lang === "pt" && " · Texto revisto"}
           {"version" in doc ? (
             <> · v{doc.version}</>
           ) : (

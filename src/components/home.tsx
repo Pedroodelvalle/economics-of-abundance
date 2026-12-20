@@ -36,8 +36,8 @@ export function Hero() {
             </>
           ) : (
             <>
-              O que continuará escasso quando <br />a inteligência se tornar{" "}
-              <em>abundante?</em>
+              O que vai continuar escasso <br />
+              quando a inteligência for <em>abundante?</em>
             </>
           )}
         </h1>
@@ -117,7 +117,7 @@ export function Closing() {
               {
                 term(
                   "Tell us what’s changed in your work.",
-                  "Conta o que mudou no seu trabalho.",
+                  "Conta pra gente o que mudou no seu trabalho.",
                 )[lang]
               }
             </h2>

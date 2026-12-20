@@ -1,6 +1,6 @@
 import type { ShareArt } from "@/lib/art";
 import { type Bilingual, term } from "@/lib/locale";
-import { agencyRevision, original, repo } from "@/lib/site";
+import { agencyRevision, draftRevision, original, repo } from "@/lib/site";
 
 export const publications = {
   essay: {
@@ -12,7 +12,7 @@ export const publications = {
     type: term("Article", "Artigo"),
     description: term(
       "If a thousand companies could do the same job at almost no cost, which one would you back?",
-      "Se mil empresas pudessem fazer o mesmo trabalho a um custo quase zero, em qual delas você apostaria?",
+      "Se mil empresas fizessem o mesmo trabalho por quase nada, em qual delas você apostaria?",
     ),
     cta: term("Read article", "Ler o artigo"),
     version: "0.1",
@@ -25,9 +25,9 @@ export const publications = {
     type: term("Research note", "Nota de pesquisa"),
     description: term(
       "A good gift says something about how well you know someone.",
-      "Um bom presente diz o quanto você conhece alguém.",
+      "Às vezes, o que faz um presente ser especial é saber que alguém pensou em você.",
     ),
-    version: "0.2",
+    version: "0.3",
     github: `${repo}/blob/${agencyRevision}/research/agency`,
     image: "records",
   },
@@ -39,14 +39,14 @@ export const publications = {
       "Artificial intelligence, production costs and the value of distribution",
       "Inteligência artificial, custos de produção e o valor da distribuição",
     ),
-    version: "0.2",
-    github: `${repo}/blob/main`,
+    version: "0.3",
+    github: `${repo}/blob/${draftRevision}`,
     image: "history",
   },
   study: {
     path: "/research/the-cost-of-being-chosen",
     name: term("The Cost of Being Chosen", "O custo de ser escolhido"),
-    type: term("Proposed study", "Ideia de estudo"),
+    type: term("Proposed study", "Proposta de estudo"),
     description: term(
       "When it costs less to make a product, does it cost more to win a customer?",
       "Quando produzir fica mais barato, conquistar um cliente fica mais caro?",
@@ -82,7 +82,7 @@ export const areas = [
     name: term("The cost of intelligence", "O custo da inteligência"),
     question: term(
       "If a small team can afford the model, can it also afford the chips and electricity to run it?",
-      "Uma equipe pequena pode pagar pelo modelo. E pelos chips e pela energia para rodá-lo?",
+      "Uma equipe pequena já consegue pagar pelo modelo. E pelos chips e pela energia que ele consome?",
     ),
   },
   {
@@ -91,7 +91,7 @@ export const areas = [
     name: term("The pace of discovery", "O ritmo das descobertas"),
     question: term(
       "If a million hypotheses fit on a laptop, who gets time in the lab?",
-      "Se um milhão de hipóteses cabem num computador, quem consegue tempo no laboratório?",
+      "Se dá pra levantar um milhão de hipóteses num computador, quem consegue espaço no laboratório pra testar as melhores?",
     ),
   },
   {
@@ -106,5 +106,5 @@ export const areas = [
 ] as const;
 export const researchDescription = term(
   "What if building a product gets easier and finding a customer gets harder?",
-  "E se ficar mais fácil criar um produto e mais difícil conquistar um cliente?",
+  "E se o produto ficar cada vez mais fácil de fazer e o cliente cada vez mais difícil de conquistar?",
 );

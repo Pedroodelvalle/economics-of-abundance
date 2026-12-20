@@ -96,10 +96,10 @@ const reviewRules = {
   drop: term("Omit missing cases", "Excluir casos sem registro"),
 };
 const comparisons = {
-  "1": term("Bot vs. no service", "Robô vs. sem atendimento"),
-  "2": term("Bot vs. human", "Robô vs. pessoa"),
-  "3": term("Bot + human vs. no service", "Dupla vs. sem atendimento"),
-  "4": term("Bot + human vs. human", "Dupla vs. pessoa"),
+  "1": term("Bot vs. no service", "Robô ou nenhum atendente"),
+  "2": term("Bot vs. human", "Robô ou atendente"),
+  "3": term("Bot + human vs. no service", "Dupla ou nenhum atendente"),
+  "4": term("Bot + human vs. human", "Dupla ou atendente"),
 };
 const adGroups = {
   Half: term("Half the slots on average", "Metade dos espaços, em média"),
@@ -108,7 +108,7 @@ const adGroups = {
 const answers = new Map([
   ["yes", term("Yes", "Sim")],
   ["no", term("No", "Não")],
-  ["unsure", term("Not sure", "Sem certeza")],
+  ["unsure", term("Not sure", "Não sabe")],
 ]);
 
 export const datasets: Dataset[] = [
@@ -117,14 +117,14 @@ export const datasets: Dataset[] = [
     image: "world",
     audit: "work/WDI.md",
     topic: term("Jobs worldwide", "Emprego no mundo"),
-    name: term("Where the world works", "Onde o mundo trabalha"),
+    name: term("Where the world works", "Em que setores as pessoas trabalham?"),
     question: term(
       "How many jobs are in services?",
-      "Qual é o peso dos serviços no emprego?",
+      "De cada cem pessoas que trabalham, quantas prestam serviços?",
     ),
     description: term(
       "In 1991, about one worker in three worked in services. By 2025, it was one in two.",
-      "Em 1991, uma em cada três pessoas ocupadas no mundo trabalhava no setor de serviços. Em 2025, era uma em cada duas.",
+      "Em 1991, cerca de um em cada três trabalhadores no mundo estava no setor de serviços. Em 2025, já era um em cada dois.",
     ),
     period: both("1991–2025"),
     type: "line",
@@ -139,11 +139,11 @@ export const datasets: Dataset[] = [
     sources: ["agriculture", "industry", "services", "iloModel"],
     method: term(
       "The ILO estimates employment by the main activity of the employer. We used the World Bank’s world totals for all 35 years and checked every value against a second export. The chart rounds each share separately.",
-      "A OIT classifica o emprego pela atividade principal do empregador. Usamos os totais mundiais publicados pelo Banco Mundial para 35 anos e conferimos cada valor em uma segunda exportação. O gráfico arredonda cada parcela separadamente.",
+      "A Organização Internacional do Trabalho (OIT) leva em conta a atividade principal de quem emprega a pessoa. Usamos 35 anos de dados mundiais publicados pelo Banco Mundial e conferimos cada número em outro arquivo da mesma edição. Arredondamos cada setor separadamente.",
     ),
     limitations: term(
       "The ILO fills gaps with model estimates and revises past years. An accountant can go from checking receipts to advising clients without changing sectors. This chart would miss that shift.",
-      "A OIT estima valores ausentes e revisa anos anteriores. Uma contadora pode trocar a conferência de recibos pela orientação a clientes e continuar no mesmo setor. A mudança passaria despercebida aqui.",
+      "A OIT faz estimativas quando faltam dados e pode rever os números de anos anteriores. Se uma contadora passar a semana orientando clientes em vez de conferir recibos, por exemplo, ela continua no mesmo setor. O gráfico não mostra essa mudança.",
     ),
   },
   {
@@ -151,10 +151,10 @@ export const datasets: Dataset[] = [
     image: "history",
     audit: "historical/README.md",
     topic: term("US employment", "Emprego nos EUA"),
-    name: term("Where Americans worked", "Onde os americanos trabalhavam"),
+    name: term("Where Americans worked", "Onde trabalhavam os americanos?"),
     question: term(
       "Where did people work as production changed?",
-      "Para onde foi o trabalho quando a produção mudou?",
+      "Como o trabalho nos EUA mudou ao longo de quase dois séculos?",
     ),
     description: term(
       "In 1820, seven in ten American workers worked in agriculture. By 1998, nearly three in four worked in services.",
@@ -172,19 +172,19 @@ export const datasets: Dataset[] = [
     sources: ["maddison"],
     method: term(
       "The dots mark ten US estimates in Angus Maddison’s growth accounts. We checked all 30 entries against his table. Agriculture includes forestry and fishing. The spacing reflects the years between observations.",
-      "Os pontos marcam dez estimativas dos Estados Unidos nas contas de Angus Maddison. Conferimos os 30 valores na tabela original. A agricultura inclui silvicultura e pesca. A distância entre os pontos reflete os anos entre as observações.",
+      "Cada ponto representa um dos dez anos que Angus Maddison estudou nos EUA. Conferimos os 30 números na tabela original. A categoria agricultura inclui pesca e cultivo de florestas. Datas mais distantes ficam mais afastadas no gráfico.",
     ),
     limitations: term(
       "These estimates cover one country and end in 1998. They cannot tell us how workers divided their time between tasks or what AI will do to employment.",
-      "As estimativas cobrem um único país e terminam em 1998. Elas não mostram a divisão do tempo entre tarefas nem permitem prever o efeito da IA no emprego.",
+      "Os dados terminam em 1998 e cobrem apenas os EUA. Não dá para saber quanto tempo as pessoas dedicavam a cada tarefa nem prever como a IA vai afetar os empregos.",
     ),
   },
   {
     slug: "developer-time",
     image: "ambition",
     audit: "work/METR.md",
-    topic: term("Time with AI", "Tempo com IA"),
-    name: term("When AI took more time", "Quando a IA custou tempo"),
+    topic: term("Time with AI", "Programação com IA"),
+    name: term("When AI took more time", "Quando a IA deu mais trabalho"),
     question: term(
       "Did AI save experienced developers time?",
       "A IA poupou tempo de programadores experientes?",
@@ -195,10 +195,10 @@ export const datasets: Dataset[] = [
     ),
     period: term("Early 2025", "Início de 2025"),
     type: "interval",
-    x: term("Missing review time", "Tempo de revisão ausente"),
+    x: term("Missing review time", "Como contar revisões sem registro de tempo"),
     legend: term(
       "Time with AI allowed, by treatment of missing review times",
-      "Tempo com IA permitida, por tratamento de revisões sem registro",
+      "Quanto o tempo mudou quando era permitido usar IA",
     ),
     series: [term("Time change", "Variação do tempo"), ...limits],
     suffix: "%",
@@ -209,11 +209,11 @@ export const datasets: Dataset[] = [
     sources: ["metr", "metrData", "metrUpdate"],
     method: term(
       "METR randomly allowed AI on some tasks. We adjusted log duration for the developer’s forecast without AI and converted the result back to a percentage. The first row fills missing review times with the group average. The others test zero and omission. Each line shows a 95% interval using METR’s HC3 method.",
-      "A METR sorteou as tarefas em que o uso de IA seria permitido. Ajustamos o logaritmo do tempo pela previsão do programador sem IA e convertemos o resultado em percentual. Para as revisões sem tempo registrado, testamos a média do grupo, zero e a exclusão do caso. As linhas mostram intervalos de 95% pelo método HC3 da METR.",
+      "A METR sorteou em quais tarefas os programadores podiam usar IA. Antes, cada um estimou quanto tempo levaria sem ela. Usamos essa previsão para ajustar o logaritmo do tempo gasto e passamos o resultado para porcentagem. Quando faltou o tempo de revisão, testamos três saídas. Usar a média do grupo, contar zero ou deixar a tarefa de fora. Os intervalos de 95% seguem o método HC3 usado pela METR.",
     ),
     limitations: term(
       "The paper mentions 27 tasks awaiting review. The public file has 16 missing review times. We followed the released code for those 16. All rows use the same experiment, with self-reported times and tools available then. The last row covers 230 tasks.",
-      "O artigo menciona 27 tarefas à espera de revisão. O arquivo público traz 16 tempos de revisão em branco. Seguimos o código publicado para esses 16 casos. As três linhas usam o mesmo experimento, os tempos declarados pelos participantes e as ferramentas da época. A última inclui 230 tarefas.",
+      "O artigo menciona 27 tarefas à espera de revisão. Já o arquivo público tem 16 tarefas sem registro desse tempo. Para essas 16, seguimos o código dos autores. As três linhas usam o mesmo experimento, os tempos informados pelos participantes e as ferramentas disponíveis na época. Na última linha, sobraram 230 tarefas.",
     ),
   },
   {
@@ -224,7 +224,7 @@ export const datasets: Dataset[] = [
     name: term("About 25 hours a month", "Cerca de 25 horas por mês"),
     question: term(
       "As Spotify grew, did each account listen longer?",
-      "Com o crescimento do Spotify, cada conta ouviu mais?",
+      "Com tanta gente nova no Spotify, a média de horas por conta também subiu?",
     ),
     description: term(
       "Spotify went from 73 billion hours of playback in 2019 to 211 billion in 2025. Monthly listening per active account stayed between 24.3 and 25.1 hours.",
@@ -245,7 +245,7 @@ export const datasets: Dataset[] = [
     sources: ["spotify2019", "spotify2025", "spotifyQ425", "spotifyFinancials"],
     method: term(
       "We divided annual playback hours by 12 and by the average number of monthly active accounts at four quarter ends. We checked all seven totals and 28 account counts against Spotify’s filings and investor reports.",
-      "Dividimos as horas anuais de reprodução por 12 e pela média de contas ativas mensais no fim de cada trimestre. Conferimos os sete totais e as 28 contagens nas declarações do Spotify e nos relatórios aos investidores.",
+      "Dividimos o total de horas do ano por 12. Depois, dividimos pela média de contas ativas nos quatro fechamentos de trimestre. Conferimos os sete totais anuais e as 28 contagens de contas nos documentos que o Spotify enviou ao regulador e aos investidores.",
     ),
     calculation: {
       title: term("How we estimated listening time", "Como estimamos o tempo de escuta"),
@@ -277,12 +277,12 @@ export const datasets: Dataset[] = [
       ],
       note: term(
         "Multiply annual hours in billions by 1,000 to match accounts in millions. Round the result once, to a tenth of an hour.",
-        "Multiplicamos as horas anuais em bilhões por mil para usar a mesma unidade das contas em milhões. Arredondamos apenas o resultado, para um décimo de hora.",
+        "O Spotify informa as horas em bilhões e as contas em milhões. Multiplicamos as horas por mil para deixar tudo na mesma unidade. Só arredondamos no fim, para uma casa decimal.",
       ),
     },
     limitations: term(
       "The totals include podcasts and background playback. One person can have several accounts. Spotify rounds the totals and the four snapshots miss changes within each quarter. Small differences are hard to interpret.",
-      "Os totais incluem podcasts e reprodução em segundo plano. Uma pessoa pode ter várias contas. O Spotify arredonda os totais e os quatro registros não captam as variações dentro do trimestre. Diferenças pequenas são difíceis de interpretar.",
+      "Entram podcasts e até o áudio que fica tocando em segundo plano. Uma pessoa pode usar várias contas. O Spotify arredonda os totais, e quatro datas por ano não mostram o que acontece entre elas. Pequenas diferenças pedem cautela.",
     ),
   },
   {
@@ -290,21 +290,24 @@ export const datasets: Dataset[] = [
     image: "cover",
     audit: "netflix/README.md",
     topic: term("Netflix viewing", "Audiência da Netflix"),
-    name: term("Who gets the viewing hours?", "Quem fica com as horas de audiência?"),
+    name: term(
+      "Who gets the viewing hours?",
+      "Quanto da audiência vai para os grandes sucessos?",
+    ),
     question: term(
       "Does the top of the list keep getting bigger?",
       "Os mais vistos ganham cada vez mais espaço?",
     ),
     description: term(
       "The top 100 entries took 19.00% of listed hours in the first half of 2025, rose to 20.38% in the second half and returned to 19.07% in early 2026.",
-      "As 100 produções mais vistas ficaram com 19,00% das horas listadas no primeiro semestre de 2025. A fatia foi a 20,38% no segundo semestre e voltou a 19,07% na primeira metade de 2026.",
+      "Os 100 títulos mais vistos responderam por 19,00% das horas assistidas entre os títulos listados no primeiro semestre de 2025. A fatia subiu para 20,38% no segundo semestre e voltou a 19,07% no início de 2026.",
     ),
     period: term("H2 2023 – H1 2026", "2º sem. 2023 – 1º sem. 2026"),
     type: "line",
     x: halfYear,
     legend: term(
       "Netflix · Share of individually listed hours",
-      "Netflix · Parcela das horas listadas por título",
+      "Netflix · Fatia das horas com título identificado",
     ),
     series: [term("Top 100", "100 mais vistos"), term("Top 1%", "1% mais visto")],
     suffix: "%",
@@ -318,19 +321,19 @@ export const datasets: Dataset[] = [
     sources: ["netflixFirst", "netflixLast"],
     method: term(
       "We ranked individual rows in Netflix’s six global reports by hours watched, combining films and shows. Each half-year we divided the hours of the top 100 and the top 1% by all listed hours. We rounded the number of entries in the top 1% up.",
-      "Ordenamos as linhas individuais dos seis relatórios globais da Netflix por horas assistidas, reunindo filmes e séries. Em cada semestre, dividimos as horas dos 100 mais vistos e do 1% mais visto pelo total das linhas individuais. Arredondamos para cima a quantidade de linhas do grupo de 1%.",
+      "Em cada um dos seis relatórios mundiais, juntamos filmes e séries e colocamos os títulos em ordem de horas assistidas. Dividimos as horas dos 100 primeiros pelo total de horas com título identificado. Repetimos a conta com o 1% mais visto, arredondando para cima o número de títulos que entra nesse grupo.",
     ),
     calculation: {
-      title: term("Check the two shares", "Conferir as duas parcelas"),
+      title: term("Check the two shares", "Como chegamos às duas fatias"),
       index: halfYear,
       periods: facts.netflix.map((d) => d.period),
       rows: [
         {
-          label: term("Listed entries", "Linhas individuais"),
+          label: term("Listed entries", "Títulos identificados"),
           values: facts.netflix.map((d) => d.entries),
         },
         {
-          label: term("Listed hours", "Horas listadas"),
+          label: term("Listed hours", "Horas com título identificado"),
           values: facts.netflix.map((d) => d.namedHours),
         },
         {
@@ -338,7 +341,7 @@ export const datasets: Dataset[] = [
           values: facts.netflix.map((d) => d.topHours),
         },
         {
-          label: term("Top 1% entries", "Linhas no grupo de 1%"),
+          label: term("Top 1% entries", "Títulos no grupo de 1%"),
           values: facts.netflix.map((d) => d.percentileCount),
         },
         {
@@ -348,27 +351,27 @@ export const datasets: Dataset[] = [
       ],
       note: term(
         "In H1 2026 the top 1% consisted of 174 entries. The top 100 belong to both groups. Adding the two shares would count their hours twice.",
-        "No primeiro semestre de 2026, o grupo de 1% reuniu 174 linhas. As 100 mais vistas aparecem nos dois grupos. Somar as parcelas contaria essas horas duas vezes.",
+        "No primeiro semestre de 2026, o grupo de 1% tinha 174 títulos. Os 100 mais vistos já estão nesse grupo. Se a gente somasse as duas fatias, contaria as mesmas horas duas vezes.",
       ),
     },
     limitations: term(
       "Netflix rounds hours and lists seasons separately. We excluded grouped entries from every period. Including them in the denominator for H1 2026 would lower the top 100 share to 18.91%. A single creator can appear many times. Six periods cannot tell us what caused the swings.",
-      "A Netflix arredonda as horas e separa as temporadas. Excluímos linhas agrupadas de todos os semestres. Se entrassem no denominador no início de 2026, a fatia dos 100 mais vistos cairia para 18,91%. Um criador pode aparecer várias vezes. Seis semestres não explicam a causa da oscilação.",
+      "A Netflix arredonda as horas e conta cada temporada separadamente. Excluímos as horas em que o relatório não identifica o título. Se entrassem no total do primeiro semestre de 2026, a fatia dos 100 mais vistos cairia para 18,91%. Uma produtora pode ter vários títulos. Seis semestres não bastam para explicar as mudanças.",
     ),
   },
   {
     slug: "shopping-agents",
     image: "shop",
     audit: "aces/README.md",
-    topic: term("AI shopping", "Compras por IA"),
-    name: term("The store’s pick", "A escolha da loja"),
+    topic: term("AI shopping", "Recomendações da loja"),
+    name: term("The store’s pick", "A IA segue a sugestão da loja?"),
     question: term(
       "Will an AI shopper take the store’s word for it?",
-      "Uma IA que compra por você segue a indicação da loja?",
+      "Quanto pesa um selo de recomendação quando quem escolhe é uma IA?",
     ),
     description: term(
       "Imagine a product with a 10% chance of being chosen. In a simulated store, an “Overall Pick” badge raised its estimated chance to between 19.9% and 42.6%, depending on the AI model.",
-      "Imagine um produto com 10% de chance de ser escolhido. Em uma loja simulada, o selo de recomendação da loja levou a chance estimada para algo entre 19,9% e 42,6%, conforme o modelo de IA.",
+      "Imagine um produto com 10% de chance de ser escolhido. Numa loja simulada, só de colocar nele o selo de recomendação da loja, essa chance passaria para algo entre 19,9% e 42,6%, dependendo da IA.",
     ),
     period: term("August 2025", "Agosto de 2025"),
     type: "bars",
@@ -381,7 +384,7 @@ export const datasets: Dataset[] = [
     rows: [
       {
         key: "base",
-        label: term("Assumed chance without badge", "Hipótese sem selo"),
+        label: term("Assumed chance without badge", "Exemplo sem o selo"),
         values: [required(facts.aces[0]).baseline],
       },
       ...facts.aces.map((r) => dated(r.model, r.probability)),
@@ -389,11 +392,11 @@ export const datasets: Dataset[] = [
     sources: ["aces", "acesTables"],
     method: term(
       "The researchers randomized badges and positions in eight-product displays. We reproduced their example from the three August coefficients, keeping everything else fixed. The starting 10% is an assumption. The other bars estimate the chance with the badge.",
-      "Os autores sortearam os selos e as posições em telas com oito produtos. Reproduzimos o exemplo com os três coeficientes de agosto, mantendo o restante fixo. Os 10% de partida são uma hipótese. As outras barras estimam a chance com o selo.",
+      "Os autores sortearam os selos e a posição de oito produtos na tela. Aplicamos os três resultados de agosto ao mesmo exemplo. A chance inicial de 10% é hipotética. As outras barras mostram a estimativa com o selo, sem mudar mais nada.",
     ),
     limitations: term(
       "The models picked from screenshots. Nobody paid or returned anything. The effect weakened when the instructions emphasized price. We checked the paper’s tables and arithmetic. We did not rerun the models.",
-      "Os modelos escolheram a partir de imagens da loja. Ninguém pagou ou devolveu um produto. O efeito diminuiu quando o pedido priorizou preço. Conferimos as tabelas e as contas do artigo, sem repetir as chamadas aos modelos.",
+      "A IA escolheu olhando imagens da loja. Ninguém pagou ou devolveu um produto. Quando o pedido dava prioridade ao preço, o selo pesou menos. Conferimos as tabelas e refizemos as contas do artigo, sem rodar os modelos de novo.",
     ),
   },
   {
@@ -401,21 +404,21 @@ export const datasets: Dataset[] = [
     image: "choice",
     audit: "presale/README.md",
     topic: term("Sales support", "Atendimento"),
-    name: term("Who answers before a sale?", "Quem responde antes da venda?"),
+    name: term("Who answers before a sale?", "Um robô ajuda a fechar a venda?"),
     question: term(
       "What changes when a chatbot answers shoppers?",
-      "O que muda quando um robô responde ao cliente?",
+      "Depois de pedir ajuda, o cliente tem mais chance de comprar se um robô responder?",
     ),
     description: term(
       "When shoppers would otherwise see a message that help was unavailable, a chatbot raised the chance of an order by an estimated 1.31 percentage points. The comparison with a human was inconclusive.",
-      "Quando a alternativa era um aviso de atendimento indisponível, o robô aumentou a chance de pedido em cerca de 1,31 ponto percentual. A comparação com um atendente foi inconclusiva.",
+      "Comparado ao aviso de que não havia atendimento disponível, o robô aumentou a chance de compra em cerca de 1,31 ponto percentual. Na comparação com um atendente, a diferença ficou em aberto.",
     ),
     period: term("2023 main experiment", "Experimento principal de 2023"),
     type: "interval",
-    x: term("Support comparison", "Comparação de atendimento"),
+    x: term("Support comparison", "Tipo de atendimento"),
     legend: term(
       "Change in order probability, percentage points",
-      "Variação na chance de pedido, em pontos percentuais",
+      "Diferença na chance de compra, em pontos percentuais",
     ),
     series: [term("Change (pp)", "Variação (p.p.)"), ...limits],
     suffix: "",
@@ -426,11 +429,11 @@ export const datasets: Dataset[] = [
     sources: ["presale"],
     method: term(
       "One online retailer randomized support for shoppers who asked for help. We checked the four comparisons in appendix C and converted the effects to percentage points. Each line shows an approximate 95% interval, using the estimate plus or minus 1.96 standard errors.",
-      "Uma loja online sorteou o tipo de atendimento para clientes que pediram ajuda. Conferimos as quatro comparações do apêndice C e convertemos os efeitos em pontos percentuais. Cada linha mostra um intervalo aproximado de 95%, pela estimativa mais ou menos 1,96 erro padrão.",
+      "Uma loja online sorteou o tipo de atendimento entre os clientes que pediram ajuda. Conferimos as quatro comparações do apêndice C e passamos os resultados para pontos percentuais. Para estimar cada intervalo de 95%, somamos e subtraímos 1,96 vezes o erro padrão.",
     ),
     limitations: term(
       "Customers made their own purchases. Only the first comparison has full sample details. Groups can overlap. We had no transaction logs. This is a working paper and three authors worked for or advised the retailer.",
-      "Os clientes decidiram as compras. Só a primeira comparação detalha toda a amostra. Os grupos podem se sobrepor. Não tivemos acesso às transações. O trabalho é preliminar e três autores trabalharam para a loja ou prestaram consultoria.",
+      "A decisão de comprar era do cliente. Só temos a descrição completa do grupo da primeira comparação. Algumas pessoas podem aparecer em mais de uma linha. Não vimos os pedidos individuais. O trabalho é preliminar. Três autores trabalharam ou prestaram consultoria para a loja.",
     ),
   },
   {
@@ -452,7 +455,7 @@ export const datasets: Dataset[] = [
     x: year,
     legend: term(
       "Share of gross merchandise volume",
-      "Parcela do valor bruto de transações",
+      "Para cada US$ 100 vendidos na plataforma",
     ),
     series: [
       term("Net revenue", "Receita líquida"),
@@ -465,7 +468,7 @@ export const datasets: Dataset[] = [
     sources: ["ebay2024", "ebay2025"],
     method: term(
       "We divided net revenue and operating income separately by gross merchandise volume (GMV). The first ratio matches eBay’s reported take rate in all four years. Both lines use the same denominator.",
-      "Dividimos a receita líquida e o lucro operacional, separadamente, pelo valor bruto de transações (GMV). A primeira razão coincide com a taxa publicada pelo eBay nos quatro anos. As duas linhas usam o mesmo denominador.",
+      "Usamos o valor total das vendas na plataforma, que o eBay chama de GMV. Dividimos por ele a receita líquida e, depois, o lucro operacional. Nos quatro anos, o percentual da receita bate com a taxa publicada pela empresa.",
     ),
     calculation: {
       title: term("Check the annual accounts", "Conferir as contas anuais"),
@@ -488,20 +491,20 @@ export const datasets: Dataset[] = [
       ],
       note: term(
         "Amounts in millions of current US dollars. GMV includes tax and shipping, before adjustments for returns and cancellations.",
-        "Valores em milhões de dólares correntes. O GMV inclui impostos e frete, antes de ajustes por devoluções e cancelamentos.",
+        "Valores em milhões de dólares da época. O total vendido inclui impostos e frete. O eBay ainda não descontou as devoluções nem os cancelamentos nessa conta.",
       ),
     },
     limitations: term(
       "Revenue includes advertising and other services. Costs and one-off charges affect operating income. We cannot see how much an individual seller paid, the seller’s cost of production or which sales the platform made possible.",
-      "A receita inclui publicidade e outros serviços. Custos e despesas pontuais afetam o lucro operacional. Os dados não mostram quanto cada vendedor pagou, quanto custou produzir ou quais vendas só aconteceram por causa da plataforma.",
+      "A receita também inclui anúncios e outros serviços. Gastos que ocorrem uma vez só podem afetar o lucro do ano. A conta não mostra quanto cada vendedor pagou, quanto custou produzir nem quais vendas dependiam do eBay.",
     ),
   },
   {
     slug: "creator-purchases",
     image: "race",
     audit: "creators/README.md",
-    topic: term("Creator influence", "Influência de criadores"),
-    name: term("A post before a purchase", "Um post antes da compra"),
+    topic: term("Creator influence", "Criadores e compras"),
+    name: term("A post before a purchase", "Quem comprou depois de ver um post?"),
     question: term(
       "How many people remember buying something after seeing a creator post about it?",
       "Quantas pessoas lembram de comprar algo depois de ver um criador falar do produto?",
@@ -526,11 +529,11 @@ export const datasets: Dataset[] = [
     sources: ["pew", "pewReport"],
     method: term(
       "Pew Research Center asked 4,628 adult social media users whether they had ever made such a purchase. We checked the weighted shares against question ONLSHOP4. Pew rounded the values and reported fewer than 0.5% without an answer.",
-      "O Pew Research Center perguntou a 4.628 adultos que usavam redes sociais se já tinham feito esse tipo de compra. Conferimos os percentuais ponderados na pergunta ONLSHOP4. O instituto arredondou os valores e registrou menos de 0,5% sem resposta.",
+      "O Pew Research Center conversou com 4.628 adultos que usavam redes sociais. Conferimos os percentuais da pergunta ONLSHOP4, já com os pesos da pesquisa. O Pew arredondou as respostas. Menos de 0,5% não responderam.",
     ),
     limitations: term(
       "The question asks about memory. It cannot establish that the post caused a sale, that the creator was paid or that a second post would work. The published margin of error for the full survey does not apply to this subgroup.",
-      "A pergunta depende da memória. Ela não permite saber se o post gerou a venda, se o criador recebeu ou se uma segunda publicação funcionaria. A margem de erro da pesquisa completa não vale para esse recorte.",
+      "A resposta depende da memória de cada pessoa. Ela não diz se foi o post que levou à compra, se o criador recebeu pelo trabalho ou se adiantaria publicar de novo. A margem de erro da pesquisa inteira não vale para esse grupo.",
     ),
   },
   {
@@ -538,14 +541,14 @@ export const datasets: Dataset[] = [
     image: "race",
     audit: "yahoo/README.md",
     topic: term("Ad frequency", "Frequência de anúncios"),
-    name: term("What did another ad add?", "Quanto rendeu mais um anúncio?"),
+    name: term("What did another ad add?", "Vale a pena mostrar o anúncio de novo?"),
     question: term(
       "What can a test tell us about repeating an ad?",
-      "O que um teste revela sobre repetir um anúncio?",
+      "Quanto a loja vendeu a mais quando repetiu os anúncios?",
     ),
     description: term(
       "In a two-week experiment, the retailer sold an estimated $0.48 more per exposed customer at full intensity and $0.22 more at half intensity. Both comparisons use the same control group.",
-      "Em duas semanas, uma loja vendeu cerca de US$ 0,48 a mais por cliente exposto com a campanha completa e US$ 0,22 a mais com metade da frequência. As duas estimativas usam o mesmo grupo de controle.",
+      "Em duas semanas, as vendas da loja aumentaram cerca de US$ 0,48 por cliente que viu a campanha completa e US$ 0,22 com os anúncios em metade dos espaços. A comparação usa o mesmo grupo de controle.",
     ),
     period: term("US · 2010", "EUA · 2010"),
     type: "interval",
@@ -564,11 +567,11 @@ export const datasets: Dataset[] = [
     sources: ["adStudy", "adCompanion"],
     method: term(
       "Yahoo randomly filled half or all of the experimental slots with retailer ads. The control saw Yahoo Search ads. We checked the published estimates for 1,714,704 people shown at least one experimental ad of either kind. Lines show approximate 95% intervals, using the estimate plus or minus 1.96 robust standard errors.",
-      "O Yahoo sorteou quem veria os anúncios da loja em metade ou em todos os espaços do teste. O controle viu anúncios do Yahoo Search. Conferimos as estimativas para 1.714.704 pessoas expostas a pelo menos um anúncio do teste. As linhas mostram intervalos aproximados de 95%, pela estimativa mais ou menos 1,96 erro padrão robusto.",
+      "O Yahoo sorteou quem veria a loja em todos os espaços do teste, em metade deles ou em nenhum. O último grupo viu anúncios do Yahoo Search. Conferimos os resultados de 1.714.704 pessoas que viram ao menos um anúncio do teste. Para estimar os intervalos de 95%, somamos e subtraímos 1,96 vezes o erro padrão robusto.",
     ),
     limitations: term(
       "The study could not establish the extra gain from doubling frequency. It measured sales at one retailer, with no creator partnerships or profit data. Yahoo employed the researchers and funded the study. Individual records were unavailable.",
-      "O estudo não conseguiu determinar o ganho extra de dobrar a frequência. Mediu vendas de uma loja, sem dados de lucro ou parcerias com criadores. O Yahoo empregava os pesquisadores e financiou o estudo. Os registros individuais não estão disponíveis.",
+      "Ainda não dá para saber quanto a loja ganhou ao dobrar a frequência. O estudo mediu vendas de uma única loja. Não mediu lucro nem parcerias com criadores. O Yahoo financiou o trabalho e empregava os pesquisadores. Os dados de cada cliente são privados.",
     ),
   },
   {
@@ -579,7 +582,7 @@ export const datasets: Dataset[] = [
     name: term("A price cut for the same model", "O mesmo modelo por um preço menor"),
     question: term(
       "What changed on the bill for a million tokens?",
-      "Quanto mudou a conta de um milhão de tokens?",
+      "Quanto passou a custar um milhão de tokens?",
     ),
     description: term(
       "In June 2025, OpenAI cut both standard token prices for o3 by 80%. A million output tokens went from $40 to $8.",
@@ -604,11 +607,11 @@ export const datasets: Dataset[] = [
     sources: ["o3April", "o3June", "o3Model"],
     method: term(
       "We checked the April price table against the June 10 announcement and the API documentation. Both quotes refer to the standard o3 model. We kept uncached input and output separate and checked each percentage change.",
-      "Conferimos a tabela de abril, o anúncio de 10 de junho e a documentação da API. Os preços se referem à versão padrão do o3. Separamos a entrada sem cache da saída e conferimos a queda em cada tarifa.",
+      "Conferimos a tabela de abril, o anúncio de 10 de junho e a documentação da API. Para a versão padrão do o3, fizemos duas contas. Uma para o texto enviado sem reaproveitar conteúdo salvo e outra para o texto gerado pela IA.",
     ),
     limitations: term(
       "OpenAI said the model stayed the same. We did not retest quality. A task can take several attempts, extra tools and a person’s time. These historical quotes cover only the tokens.",
-      "Segundo a OpenAI, o modelo continuou o mesmo. Não testamos a qualidade. Uma tarefa pode exigir várias tentativas, outras ferramentas e o tempo de uma pessoa. Esses preços históricos cobrem só os tokens.",
+      "Segundo a OpenAI, o modelo era o mesmo. Não testamos a qualidade das respostas. O preço cobre só os tokens. Para terminar uma tarefa, talvez ainda seja preciso tentar de novo, usar outra ferramenta ou pedir a alguém que confira o resultado.",
     ),
   },
   {
@@ -619,7 +622,7 @@ export const datasets: Dataset[] = [
     name: term("NVIDIA data center revenue", "Receita da NVIDIA com data centers"),
     question: term(
       "How much has one supplier’s business grown?",
-      "Quanto cresceu o negócio de um fornecedor?",
+      "Quanto a NVIDIA faturou com data centers?",
     ),
     description: term(
       "NVIDIA reported about 28 times as much Data Center revenue in the quarter ending in October 2026 as in the same quarter of 2022.",
@@ -637,11 +640,11 @@ export const datasets: Dataset[] = [
     sources: ["nvidiaEarly", "nvidiaLate", "nvidiaArchive"],
     method: term(
       "We matched the Data Center figures in five quarterly filings to two market breakdowns published by NVIDIA. The calendar years correspond to fiscal Q3 of 2023 through 2027. The CSV retains the reported precision in current US dollars.",
-      "Conferimos cinco declarações trimestrais com duas tabelas por mercado publicadas pela NVIDIA. Os anos de calendário correspondem ao terceiro trimestre dos anos fiscais de 2023 a 2027. O CSV mantém a precisão original em dólares correntes.",
+      "Comparamos cinco relatórios trimestrais com duas tabelas da própria NVIDIA. Cada ponto mostra o terceiro trimestre de um ano fiscal, de 2023 a 2027, identificado pelo ano em que o trimestre terminou. O CSV traz os números publicados, em dólares da época.",
     ),
     limitations: term(
       "Product mix, prices and market share can move one supplier’s revenue. NVIDIA changed some subcategories. We used the Data Center total throughout. This series cannot measure global spending, installed capacity or the cost of an AI task.",
-      "Preços, produtos e participação de mercado afetam a receita de um fornecedor. A NVIDIA mudou algumas subcategorias. Usamos o total de data centers em toda a série. Ela não mede o investimento mundial, a capacidade instalada ou o custo de uma tarefa de IA.",
+      "Usamos o total de data centers porque a NVIDIA mudou algumas das divisões internas. A receita da empresa também varia com os preços, o que ela vende e sua fatia de mercado. Esse dado não mede o investimento mundial nem diz quanta capacidade existe ou quanto custa uma tarefa de IA.",
     ),
   },
   {
@@ -649,10 +652,13 @@ export const datasets: Dataset[] = [
     image: "mathematics",
     audit: "erdos/README.md",
     topic: term("Formal mathematics", "Matemática formal"),
-    name: term("What can a computer read?", "O que um computador consegue ler?"),
+    name: term(
+      "What can a computer read?",
+      "Quantos problemas de matemática já estão escritos em Lean?",
+    ),
     question: term(
       "How much of the Erdős catalogue has been stated in Lean?",
-      "Quanto do catálogo de Erdős tem enunciado em Lean?",
+      "Quanto do catálogo de problemas de Erdős já ganhou uma versão em Lean?",
     ),
     description: term(
       "In December 2025, 283 of 1,128 problems had a statement in Lean, a language for formal mathematics. By November 2026, the catalogue listed 1,025 out of 1,221.",
@@ -677,7 +683,7 @@ export const datasets: Dataset[] = [
     sources: ["erdosStats", "erdosHistory"],
     method: term(
       "For each complete month we took the last available update in UTC, counted entries marked as formalized and divided by all entries. Our counts matched the project’s history in all twelve snapshots.",
-      "Usamos a última atualização disponível em UTC de cada mês completo. Dividimos o número de enunciados marcados como formais pelo total de problemas. As contagens coincidiram com o histórico do projeto nos doze meses.",
+      "Para cada mês completo, consultamos a última atualização disponível no horário UTC. Dividimos o número de enunciados já escritos em Lean pelo total de problemas naquele mês. Os números bateram com o histórico do projeto nos doze meses.",
     ),
     calculation: {
       title: term("Check the monthly counts", "Conferir as contagens mensais"),
@@ -695,12 +701,171 @@ export const datasets: Dataset[] = [
       ],
       note: term(
         "The catalogue changes. Each month uses its own denominator. The source files include exact dates and revision identifiers.",
-        "O catálogo muda. Cada mês usa seu próprio denominador. Os arquivos de origem incluem datas exatas e versões.",
+        "Como o catálogo muda, usamos o total de problemas de cada mês. Os arquivos originais trazem as datas e as versões.",
       ),
     },
     limitations: term(
       "A question can be written in Lean long before anyone solves it. This count reflects community work and record keeping. We did not verify each translation or measure how many discoveries AI made.",
-      "Uma pergunta pode ganhar versão em Lean muito antes de alguém resolvê-la. A contagem reflete o trabalho da comunidade e a atualização da base. Não verificamos cada tradução nem medimos quantas descobertas vieram da IA.",
+      "Um problema pode ser escrito em Lean muitos anos antes de alguém descobrir a solução. A contagem acompanha o trabalho de quem mantém o catálogo. Não conferimos cada versão em Lean nem contamos descobertas feitas por IA.",
+    ),
+  },
+  {
+    slug: "workday",
+    image: "history",
+    audit: "timeuse/README.md",
+    topic: term("Time at work", "Tempo no trabalho"),
+    name: term("Less email. A shorter day?", "Menos e-mails, mais tempo livre?"),
+    question: term(
+      "What changed when workers got access to Copilot?",
+      "O que mudou na rotina de quem ganhou acesso ao Copilot?",
+    ),
+    description: term(
+      "People offered Copilot spent about 82 fewer minutes a week in Outlook. Outside usual hours, time in three work apps fell by 15 minutes. These measures overlap.",
+      "Quem ganhou acesso ao Copilot passou cerca de 82 minutos a menos por semana no Outlook. Fora do expediente, o tempo em três aplicativos caiu 15 minutos. Um mesmo minuto pode entrar nas duas contas.",
+    ),
+    period: term("66 firms · 2023–24", "66 empresas · 2023 e 2024"),
+    type: "interval",
+    x: term("Activity", "Atividade"),
+    legend: term(
+      "Change in minutes per week with access",
+      "Quanto o tempo mudou, em minutos por semana",
+    ),
+    series: [term("Change (minutes)", "Variação em minutos"), ...limits],
+    suffix: "",
+    decimals: 1,
+    min: -120,
+    max: 120,
+    step: 60,
+    rows: facts.office.map((r) =>
+      interval(
+        r.item,
+        {
+          outlook: term("Outlook", "Outlook"),
+          email_free_blocks: term(
+            "Long blocks without email",
+            "Períodos longos sem e-mail",
+          ),
+          outlook_outside: term("Outlook after hours", "Outlook fora do expediente"),
+          teams: term("Teams meetings", "Reuniões no Teams"),
+          word: term("Word", "Word"),
+          three_apps_outside: term("All three after hours", "Os três fora do expediente"),
+        },
+        r,
+      ),
+    ),
+    sources: ["copilotTime"],
+    method: term(
+      "Microsoft randomly offered access within companies. We use all six time measures in column 2 of table 2 for weeks 13–24, including workers who never used the tool. Long blocks last at least 30 minutes during usual hours without Outlook activity. The researchers inferred usual hours from earlier use. We converted hours to minutes and estimated each 95% interval from the reported standard error.",
+      "A Microsoft sorteou quem receberia acesso em cada empresa. A comparação inclui até quem nunca usou a ferramenta. Usamos as seis medidas de tempo da coluna 2 da tabela 2, da 13ª à 24ª semana. Os autores estimaram o horário de trabalho pelo uso anterior do Outlook. Contaram como períodos longos os de pelo menos meia hora sem usar o aplicativo durante o expediente. Passamos os valores para minutos e calculamos os intervalos de 95% com os erros padrão publicados.",
+    ),
+    limitations: term(
+      "Time on screen is only part of a workday. The study didn’t track pay or total hours. Samples vary by app. Our intervals show one result at a time. After accounting for multiple comparisons, the authors found no clear change in Word or Teams time. Microsoft ran the study and employed several authors.",
+      "O tempo nos aplicativos é só uma parte da jornada. O estudo não acompanhou salários nem o total de horas trabalhadas. Cada aplicativo teve um número diferente de participantes. Nossos intervalos mostram um resultado por vez. Depois de levar em conta o número de comparações, os autores não conseguiram confirmar uma mudança no Word ou no Teams. A Microsoft conduziu o estudo e empregava parte dos autores.",
+    ),
+  },
+  {
+    slug: "lower-prices",
+    image: "shop",
+    audit: "pass-through/README.md",
+    topic: term("Cost and price", "Custo e preço"),
+    name: term(
+      "How much of a cost cut reaches the customer?",
+      "Se o custo cai, quanto o cliente economiza?",
+    ),
+    question: term(
+      "How did maize prices respond to a subsidy for sellers?",
+      "Quanto o preço do milho caiu com um subsídio para os vendedores?",
+    ),
+    description: term(
+      "In 60 markets in western Kenya, prices fell by an estimated 22.4% of a temporary cut in traders’ costs. Sales volume also changed.",
+      "Em 60 mercados no oeste do Quênia, em média, 22,4% do que o vendedor economizou por quilo de milho chegou ao comprador na forma de um preço menor.",
+    ),
+    period: term("Western Kenya · 2016", "Oeste do Quênia · 2016"),
+    type: "interval",
+    x: term("Subsidy per 90 kg bag", "Subsídio por saco de 90 kg"),
+    legend: term(
+      "Share of the cost cut passed on in lower prices",
+      "Quanto da economia do vendedor chegou a quem comprou",
+    ),
+    series: [term("Pass-through", "Repasse ao comprador"), ...limits],
+    suffix: "%",
+    decimals: 1,
+    min: 0,
+    max: 40,
+    step: 10,
+    rows: facts.passthrough.map((r) =>
+      interval(
+        r.item,
+        {
+          overall: term("Both levels together", "Os dois valores juntos"),
+          low: term("200 shillings", "200 xelins"),
+          high: term("400 shillings", "400 xelins"),
+        },
+        r,
+      ),
+    ),
+    sources: ["maize", "maizeTrial"],
+    method: term(
+      "Each market went through three four-week periods in random order. The authors compared effective prices per kilogram during a subsidy with prices during a control period. All rows use the same 1,860 observations. The first pools both subsidy levels. We calculated approximate 95% intervals separately from the reported standard errors.",
+      "Cada mercado passou por três períodos de quatro semanas, em ordem sorteada. Os autores compararam o preço pago por quilo no período com subsídio e no período de controle. As três linhas usam as mesmas 1.860 observações. A primeira reúne os dois valores de subsídio. Calculamos um intervalo aproximado de 95% para cada resultado com os erros padrão do artigo.",
+    ),
+    limitations: term(
+      "A 22.4% pass-through means a fraction of the cost saving, not a 22.4% drop in the price of maize. We don’t know the change in profit. The trial took place in one region and concerns a temporary subsidy. A lasting improvement in software could play out differently.",
+      "Os 22,4% se referem à economia do vendedor. A queda no preço do milho foi bem menor. A quantidade vendida também mudou, por isso não dá para saber quanto sobrou de lucro. O subsídio durou pouco e o teste se limitou a uma região. Uma tecnologia que reduz os custos por anos pode ter outro efeito.",
+    ),
+  },
+  {
+    slug: "names-in-ads",
+    image: "records",
+    audit: "social-ads/README.md",
+    topic: term("Friends in ads", "Amigos nos anúncios"),
+    name: term(
+      "Does a familiar name make you click?",
+      "Você clicaria se visse o nome de um amigo?",
+    ),
+    question: term(
+      "What changed when an ad showed another friend who liked the page?",
+      "O que mudou quando mais um amigo apareceu no anúncio?",
+    ),
+    description: term(
+      "When two friends had liked a Facebook page and both could be shown, naming both instead of one raised the click rate by 10.3% relative to the one-name rate.",
+      "Quando dois amigos tinham curtido uma página e os dois podiam aparecer no anúncio, mostrar os dois nomes aumentou a taxa de cliques em 10,3% em relação a mostrar um só.",
+    ),
+    type: "interval",
+    period: term("Facebook · 2011", "Facebook · 2011"),
+    x: term("Outcome and eligible friends", "Ação e número de amigos que podiam aparecer"),
+    legend: term(
+      "Relative change in click or like rate",
+      "Aumento relativo na taxa de cliques ou de curtidas",
+    ),
+    series: [term("Relative change", "Variação relativa"), ...limits],
+    suffix: "%",
+    decimals: 1,
+    min: 0,
+    max: 15,
+    step: 5,
+    rows: facts.ads.map((r) =>
+      interval(
+        r.outcome,
+        {
+          "1-2-click": term("Clicks · 2 friends", "Cliques · 2 amigos"),
+          "1-2-page_like": term("Likes · 2 friends", "Curtidas · 2 amigos"),
+          "1-3-click": term("Clicks · 3 friends", "Cliques · 3 amigos"),
+          "1-3-page_like": term("Likes · 3 friends", "Curtidas · 3 amigos"),
+          "2-1-click": term("Clicks · 1 friend", "Cliques · 1 amigo"),
+          "2-1-page_like": term("Likes · 1 friend", "Curtidas · 1 amigo"),
+        },
+        r,
+      ),
+    ),
+    sources: ["socialAd"],
+    method: term(
+      "The first four rows compare showing two names with showing one, even when three friends qualified. The last two compare one name with a count of page likes. Facebook varied what people saw at random. We checked the reported estimates and 95% intervals against two editions of the paper.",
+      "Nas quatro primeiras linhas, o anúncio mostrava um ou dois nomes, mesmo quando três amigos podiam aparecer. Nas duas últimas, mostrava o nome de um amigo ou o total de curtidas da página. O Facebook sorteou qual versão apareceria. Conferimos os resultados e os intervalos de 95% em duas versões do artigo.",
+    ),
+    limitations: term(
+      "The researchers measured clicks and page likes. They didn’t compare repeat partnerships with new creators or follow sales. Ad height could vary slightly in the first experiment. Some authors worked at Facebook.",
+      "O estudo mediu cliques e curtidas. Não acompanhou vendas nem comparou parcerias longas com campanhas avulsas. No primeiro teste, a altura do anúncio podia variar um pouco. Parte dos autores trabalhava no Facebook.",
     ),
   },
   ...decisionStudies,
@@ -713,6 +878,7 @@ export const indicatorGroups = [
       "world-employment",
       "us-employment",
       "developer-time",
+      "workday",
       "o3-prices",
       "nvidia-data-centers",
       "lean-statements",
@@ -722,6 +888,7 @@ export const indicatorGroups = [
     name: term("Who decides?", "Quem decide?"),
     slugs: [
       "shopping-permission",
+      "last-item",
       "matching-choices",
       "promoted-books",
       "shopping-agents",
@@ -737,6 +904,7 @@ export const indicatorGroups = [
       "status-and-cards",
       "peers-and-ai",
       "meaning-and-relationships",
+      "relationships-brazil",
     ],
   },
   {
@@ -747,6 +915,8 @@ export const indicatorGroups = [
       "creator-purchases",
       "ebay-distribution",
       "advertising-frequency",
+      "names-in-ads",
+      "lower-prices",
     ],
   },
   {

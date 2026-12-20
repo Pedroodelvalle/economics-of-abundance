@@ -42,7 +42,7 @@ export const captions = {
   ),
   records: term(
     "A listener hears a record chosen by a friend in a vast music library.",
-    "Um ouvinte escuta o disco que uma amiga escolheu entre milhares de opções.",
+    "Um rapaz ouve o disco que uma amiga escolheu pra ele entre milhares de outros.",
   ),
   energy: term(
     "A steam engine passes a modern data center.",
@@ -66,7 +66,7 @@ export const captions = {
   ),
   choice: term(
     "A friend introduces a customer to one accountant among thousands.",
-    "Uma amiga apresenta um cliente a um contador entre milhares.",
+    "No meio de milhares de opções, uma amiga apresenta um contador a um cliente.",
   ),
   ambition: term(
     "A builder looks out over a growing city at sunrise.",

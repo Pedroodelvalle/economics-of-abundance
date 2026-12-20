@@ -6,9 +6,9 @@ import { IconAction } from "./icon-action";
 import { SourceList } from "./observatory";
 import { SiteLink, TextLink, useLocale } from "./ui";
 
-export const methodology = term("How we got here", "Como chegamos até aqui");
+export const methodology = term("How we got here", "Como fizemos a pesquisa");
 export const references = term("References", "Referências");
-export const disclosure = term("Conty and this project", "A Conty e este projeto");
+export const disclosure = term("Conty and this project", "A Conty e a pesquisa");
 export const limitations = term("What we still need to check", "O que falta conferir");
 
 export function Disclosure() {
@@ -18,7 +18,7 @@ export function Disclosure() {
       {
         term(
           "I founded Conty, where we help companies work with creators. If distribution becomes more valuable, my company could benefit. We use no private customer data here. We used AI to help write, translate and illustrate these pages, find sources and check the calculations.",
-          "Fundei a Conty, onde ajudamos empresas a trabalhar com criadores. Se a distribuição ganhar valor, minha empresa pode se beneficiar. Não usamos dados privados de clientes aqui. Usamos IA para escrever, traduzir e ilustrar estas páginas, buscar fontes e conferir os cálculos.",
+          "Fundei a Conty, que ajuda empresas a trabalhar com criadores. Se conquistar clientes ficar mais valioso, minha empresa pode ganhar com isso. Não usamos dados privados de clientes. Tivemos ajuda da IA pra buscar fontes, conferir contas, escrever, traduzir e ilustrar os textos.",
         )[lang]
       }
     </p>
@@ -35,13 +35,20 @@ export function Endnotes({ essay }: { essay: boolean }) {
           {
             term(
               "The idea came from looking at earlier shifts in the economy and reading company reports. We’ve sketched out five ways to test it. We haven’t run those tests yet, and the work hasn’t been peer reviewed.",
-              "A ideia surgiu ao comparar mudanças na economia ao longo do tempo e ler relatórios de empresas. Pensamos em cinco maneiras de testar a tese. Ainda não fizemos esses testes e o texto não passou por revisão por pares.",
+              "A ideia veio de comparar épocas diferentes e de ler os relatórios das empresas. Chegamos a cinco maneiras de testar o que pensamos. Ainda não fizemos esses testes e o texto não passou por revisão por pares.",
             )[lang]
           }
         </p>
+        {essay && lang === "pt" && (
+          <p>
+            Revimos o texto em português para facilitar a leitura. A citação remete à versão
+            original. As notas junto aos gráficos mostram o que conseguimos conferir depois
+            da publicação.
+          </p>
+        )}
         <div className="link-row">
           <TextLink href="/questions">
-            {term("See the five tests", "Ver os cinco testes")[lang]}
+            {term("See the five tests", "Ver as cinco respostas")[lang]}
           </TextLink>
           <IconAction
             href={`${repo}/blob/main/hypotheses.md`}
@@ -51,28 +58,42 @@ export function Endnotes({ essay }: { essay: boolean }) {
       </section>
       <section id="limitations">
         <h2>{limitations[lang]}</h2>
-        <p>
-          {
-            term(
-              "We keep the US and world employment estimates separate. Our Spotify figures measure playback per active account. The older catalogue estimates use different definitions, and the public YouTube report leaves the viewing period unclear.",
-              "Mantemos separadas as estimativas de emprego dos Estados Unidos e do mundo. No Spotify, medimos horas de reprodução por conta ativa. As antigas estimativas do catálogo usam definições diferentes. O relatório público sobre o YouTube deixa em aberto o período da audiência.",
-            )[lang]
-          }
-        </p>
-        <p>
-          {
-            term(
-              "Growth in electricity use cannot by itself establish how much additional demand efficiency created. The mathematics evaluation covers selected problems. A growing count of solved problems includes human work and older solutions that resurfaced.",
-              "O aumento do consumo de eletricidade, sozinho, não indica quanta demanda surgiu com a maior eficiência. A avaliação de matemática cobre problemas selecionados. O total de soluções inclui trabalho humano e respostas antigas redescobertas.",
-            )[lang]
-          }
-        </p>
+        {!essay && (
+          <p>
+            {
+              term(
+                "Employment by sector misses changes inside jobs. Streaming totals cannot tell us which creators gained an audience. Our examples use hypothetical costs and assume a store can choose one channel at a time.",
+                "Os números por setor não mostram como as tarefas mudaram dentro de cada profissão. As horas assistidas não dizem quais criadores ganharam público. Nos exemplos, inventamos os custos e supomos que a loja só possa usar um canal de cada vez.",
+              )[lang]
+            }
+          </p>
+        )}
+        {essay && (
+          <>
+            <p>
+              {
+                term(
+                  "We keep the US and world employment estimates separate. Our Spotify figures measure playback per active account. The older catalogue estimates use different definitions, and the public YouTube report leaves the viewing period unclear.",
+                  "Os números de emprego dos EUA e os do mundo vêm de pesquisas diferentes, por isso aparecem separados. No Spotify, calculamos as horas por conta ativa. As duas contagens antigas do catálogo não seguem a mesma regra. No caso do YouTube, o relatório público não diz de qual período é a audiência.",
+                )[lang]
+              }
+            </p>
+            <p>
+              {
+                term(
+                  "Growth in electricity use cannot by itself establish how much additional demand efficiency created. The mathematics evaluation covers selected problems. A growing count of solved problems includes human work and older solutions that resurfaced.",
+                  "Só pelo aumento no consumo de energia não dá pra saber quanto o ganho de eficiência estimulou o uso da IA. O teste de matemática usou uma seleção de problemas. A lista de soluções inclui a ajuda de pessoas e até respostas antigas que voltaram a aparecer.",
+                )[lang]
+              }
+            </p>
+          </>
+        )}
         {essay && (
           <p>
             {
               term(
                 "We still need primary sources for the Langley and geometry examples, who solved the problems counted in June, the meeting and its date, and the Starbucks valuation. The dialogue is a paraphrase. The coffee example alone can’t explain why a business gained value.",
-                "Ainda precisamos conferir nas fontes originais os exemplos de Langley e de geometria, a autoria das soluções de junho, o encontro e sua data e o valor de mercado da Starbucks. O diálogo é uma paráfrase. O exemplo do café, por si só, não explica por que a empresa se valorizou.",
+                "Ainda estamos conferindo os relatos sobre Langley, o problema de geometria, os autores das soluções de junho, a data e os detalhes do encontro e o valor de mercado da Starbucks. A conversa foi recontada com outras palavras. A história do café, sozinha, não explica a valorização da empresa.",
               )[lang]
             }
           </p>
@@ -118,17 +139,19 @@ export function AgencyNotes() {
           {
             term(
               "We checked the published tables and repeated the calculations where records were public. The comparison with other shoppers’ most popular choice is ours. The proposed field test has yet to run.",
-              "Conferimos as tabelas e refizemos os cálculos quando havia dados públicos. A comparação com o produto mais escolhido pelos outros participantes é nossa. O teste de compras ainda é uma proposta.",
+              "Conferimos as tabelas e, quando os dados eram públicos, refizemos as contas. Foi nossa a ideia de comparar a IA com um palpite no produto mais popular. O teste de compras ainda está no papel.",
             )[lang]
           }
         </p>
         <div className="link-row">
           <SiteLink href="/questions#agents" arrow>
-            {term("The open question", "A questão em aberto")[lang]}
+            {term("The open question", "Nossa resposta até aqui")[lang]}
           </SiteLink>
           <IconAction
             href={`${source}/protocol.md`}
-            label={term("Field test design on GitHub", "Desenho do teste no GitHub")[lang]}
+            label={
+              term("Field test design on GitHub", "Como seria o teste, no GitHub")[lang]
+            }
           />
         </div>
       </section>
@@ -138,7 +161,7 @@ export function AgencyNotes() {
           {
             term(
               "The links above lead to the evidence for each claim. The source notes include the survey questions, the limits of each comparison and our checks on the forecasts.",
-              "Os links do texto levam às evidências de cada trecho. Nas notas de pesquisa estão as perguntas originais, os limites de cada comparação e as verificações das previsões.",
+              "Os links ao longo do texto levam às fontes. Lá dá pra ver as perguntas feitas aos participantes, o que a gente conferiu e até onde vai cada comparação.",
             )[lang]
           }
         </p>
@@ -158,7 +181,7 @@ export function AgencyNotes() {
           {
             term(
               "Pedro Del Valle founded Conty, which works with creators and could benefit if distribution gains value. We used no private customer data. AI assisted with research, writing, translation, code and illustrations. This note hasn’t been peer reviewed.",
-              "Pedro Del Valle fundou a Conty, que trabalha com criadores e pode se beneficiar se a distribuição ganhar valor. Não usamos dados privados de clientes. A IA ajudou na pesquisa, redação, tradução, programação e ilustração. Esta nota ainda não passou por revisão por pares.",
+              "Pedro Del Valle fundou a Conty, que trabalha com criadores e pode ganhar com a valorização de quem ajuda a conquistar clientes. Não usamos dados privados de clientes. A IA ajudou a pesquisar, escrever, traduzir, programar e ilustrar. O texto ainda não passou por revisão por pares.",
             )[lang]
           }
         </p>

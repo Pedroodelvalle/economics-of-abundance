@@ -270,6 +270,125 @@
   font-size: clamp(16px, 1.2vw, 18px);
   max-width: 40em;
 }
+.questions-title .text-link,
+.question-nav {
+  margin-top: 22px;
+}
+.detailed .question-body .answer,
+.detailed .question-body .prediction,
+.forecast-register h3 {
+  font: 440 clamp(21px, 1.6vw, 24px) / 1.4 var(--serif);
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+.detailed .question-body .prediction {
+  color: var(--green);
+  margin-block: 23px 16px;
+  padding-left: 17px;
+  border-left: 2px solid var(--rule);
+}
+.prediction > span {
+  display: block;
+  margin-bottom: 5px;
+  font: 540 13px / 1.5 var(--sans);
+  letter-spacing: 0;
+}
+.question-check {
+  margin-block: 20px;
+  font-size: 15px;
+}
+.question-check summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  font-weight: 530;
+  color: var(--green);
+  min-height: 36px;
+}
+.question-check summary:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.question-check summary::-webkit-details-marker {
+  display: none;
+}
+.question-check[open] svg {
+  rotate: 180deg;
+}
+.question-check p {
+  margin-top: 8px;
+}
+.detailed .forecast-register {
+  border-top: 1px solid var(--green);
+  margin-top: 20px;
+  padding-top: clamp(40px, 5vw, 68px);
+}
+.forecast-register .eyebrow {
+  margin-bottom: 24px;
+}
+.forecast-register h3 {
+  margin: 36px 0 12px;
+  font-size: clamp(26px, 2.1vw, 32px);
+}
+.forecast-register table {
+  border-collapse: collapse;
+  margin-top: 26px;
+  width: 100%;
+  text-align: right;
+  font-size: clamp(13px, 1.1vw, 16px);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+}
+.forecast-register td,
+.forecast-register th {
+  padding: 15px 0 15px clamp(9px, 2vw, 26px);
+  border-bottom: 1px solid var(--line);
+}
+.forecast-register td {
+  white-space: nowrap;
+}
+.forecast-register th {
+  font-weight: 450;
+}
+.forecast-register th:first-child {
+  padding-left: 0;
+  text-align: left;
+  width: 55%;
+}
+.forecast-register th:last-child,
+.forecast-register td:last-child {
+  color: var(--green);
+  font-weight: 600;
+}
+.forecast-register p a,
+.forecast-register th a {
+  color: var(--green);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--rule);
+}
+.forecast-register a:hover {
+  text-decoration-color: currentColor;
+}
+.forecast-register caption,
+.forecast-foot {
+  text-align: left;
+  font: 400 14px / 1.55 var(--sans);
+  color: var(--muted);
+}
+.forecast-register caption {
+  caption-side: bottom;
+  padding-top: 14px;
+}
+.forecast-foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 20px;
+}
 .detailed .question-body p + p {
   margin-top: 14px;
 }

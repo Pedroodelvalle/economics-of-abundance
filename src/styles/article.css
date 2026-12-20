@@ -334,7 +334,33 @@
   gap: 16px;
   justify-content: space-between;
 }
-.calculator input {
+.channel-example {
+  margin: 0 0 1.04em;
+}
+.alternative-input {
+  border-block: 1px solid var(--line);
+  padding-block: 22px;
+  margin: 24px 0;
+  font: 450 16px / 1.55 var(--sans);
+}
+.alternative-input label,
+.channel-result {
+  color: var(--text);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+}
+.alternative-input strong {
+  font-size: 19px;
+  font-variant-numeric: tabular-nums;
+  color: var(--green);
+}
+.channel-result strong {
+  font: 500 30px / 1 var(--serif);
+}
+.calculator input,
+.alternative-input input {
   display: block;
   width: 100%;
   accent-color: var(--green);
@@ -472,6 +498,7 @@
   .toggle-group,
   .chart figcaption,
   .calculator input,
+  .alternative-input input,
   .calculator-foot button {
     display: none;
   }

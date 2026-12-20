@@ -13,7 +13,7 @@ export function Participate() {
   const lang = useLocale();
   const footer = term(
     "\n\nRelevant interests and preferred credit\n\nPlease share only public material. Omit personal identifiers and private customer records.",
-    "\n\nInteresses relevantes e crédito desejado\n\nCompartilhe apenas materiais públicos. Não inclua dados pessoais nem registros privados de clientes.",
+    "\n\nSe houver algum interesse pessoal ou profissional, conte aqui. Como você gostaria de receber o crédito?\n\nUse apenas fontes públicas. Deixe de fora dados pessoais e informações privadas de clientes.",
   )[lang];
   return (
     <>
@@ -22,7 +22,7 @@ export function Participate() {
         subtitle={
           term(
             "A few lines about something you’ve seen firsthand are enough. English or Portuguese is fine.",
-            "Pode ser só um parágrafo sobre algo que você viu de perto. Escreva em português ou inglês.",
+            "Um parágrafo contando algo que você viu de perto já ajuda. Pode escrever em português ou inglês.",
           )[lang]
         }
       />
@@ -46,7 +46,7 @@ export function Participate() {
           {
             term(
               "Each link opens a draft on GitHub. Share only public material and disclose any relevant interests.",
-              "Cada link abre um rascunho no GitHub. Compartilhe apenas material público e declare interesses relevantes.",
+              "Cada link abre um rascunho no GitHub. Use só material público e conte se você tem algum interesse no assunto.",
             )[lang]
           }
         </p>
@@ -83,12 +83,12 @@ export function Contributors() {
             {
               term(
                 "Pedro started this project while trying to understand how a small company wins its first customers.",
-                "Pedro começou este projeto tentando entender como uma empresa pequena conquista os primeiros clientes.",
+                "Pedro começou este estudo com uma dúvida da própria empresa. Como é que um negócio pequeno conquista os primeiros clientes?",
               )[lang]
             }
           </p>
           <h3 className="eyebrow">
-            {term("Articles and drafts", "Textos e rascunhos")[lang]}
+            {term("Articles and drafts", "Textos e estudos")[lang]}
           </h3>
           <ul>
             {Object.values(publications).map((item) => (
@@ -120,7 +120,9 @@ export function FounderLetter() {
   const lang = useLocale();
   return (
     <>
-      <PageHeading title={term("Why I started this", "Por que comecei")[lang]}>
+      <PageHeading
+        title={term("Why I started this", "Por que comecei a estudar isso")[lang]}
+      >
         <div className="letter-signature">
           <Picture name="pedro" alt="" sizes="44px" priority />
           <p>
@@ -150,7 +152,7 @@ export function Principles() {
   const lang = useLocale();
   return (
     <section id="principles" className="wrap section principles" ref={revealSection}>
-      <h2>{term("How we work", "Como trabalhamos")[lang]}</h2>
+      <h2>{term("How we work", "Como fazemos a pesquisa")[lang]}</h2>
       <ol>
         {principles.map((item, i) => (
           <li key={item.name.en}>

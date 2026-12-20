@@ -39,17 +39,17 @@ export const pages: PageInfo[] = [
     name: term("Data", "Dados"),
     description: term(
       "Explore and download the data behind our research on labor, computing, discovery, and human attention.",
-      "Explore e baixe os dados da pesquisa sobre trabalho, computação, descobertas e atenção humana.",
+      "Veja os gráficos, confira as fontes e baixe os dados sobre trabalho, compras, relações pessoais e o futuro da IA.",
     ),
     type: "CollectionPage",
   },
   {
     path: "/questions",
     image: "orbit",
-    name: term("Open Questions", "Questões abertas"),
+    name: term("Our first answers", "Nossas primeiras respostas"),
     description: term(
-      "Five open questions, their proposed tests and the evidence that would change our minds.",
-      "Cinco questões abertas, os testes propostos e as evidências que nos fariam mudar de ideia.",
+      "Five questions about work, attention and buying with AI. Our first answers, predictions and the numbers we’ll check for 2027.",
+      "O que a IA muda no trabalho, na nossa atenção e nas compras? Nossas primeiras respostas e as previsões para 2027.",
     ),
     type: "CollectionPage",
   },
@@ -59,7 +59,7 @@ export const pages: PageInfo[] = [
     name: term("Contribute", "Contribuir"),
     description: term(
       "Share evidence, contribute public data, help design a study or challenge a hypothesis in English or Portuguese.",
-      "Compartilhe evidências, contribua com dados públicos, ajude a planejar um estudo ou conteste uma hipótese em português ou inglês.",
+      "Conte o que você viu, compartilhe dados públicos, proponha um teste ou mostre onde podemos estar errados. Pode escrever em português ou inglês.",
     ),
     type: "WebPage",
   },
@@ -69,7 +69,7 @@ export const pages: PageInfo[] = [
     name: term("Contributors", "Colaboradores"),
     description: term(
       "Who’s working on this question and what they’ve written so far.",
-      "Quem está estudando essa questão e o que já escreveu sobre ela.",
+      "Quem faz a pesquisa e o que já publicou.",
     ),
     type: "CollectionPage",
   },
@@ -79,7 +79,7 @@ export const pages: PageInfo[] = [
     name: term("About", "Sobre"),
     description: term(
       "How a question Pedro Del Valle faced at Conty led to this project.",
-      "Como uma dúvida do Pedro Del Valle na Conty deu origem a este projeto.",
+      "Como uma pergunta que Pedro Del Valle se fez na Conty deu origem a este projeto.",
     ),
     type: "AboutPage",
   },

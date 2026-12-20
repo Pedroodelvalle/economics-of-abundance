@@ -2,7 +2,7 @@ import { MessagesSquare } from "lucide-react";
 import { useState } from "react";
 import { publications } from "@/content/publications";
 import { captions } from "@/lib/art";
-import { acquisitionShare } from "@/lib/economics";
+import { acquisitionShare, channelValue } from "@/lib/economics";
 import { formatNumber, term } from "@/lib/locale";
 import { issue } from "@/lib/site";
 import { IconAction } from "./icon-action";
@@ -94,6 +94,72 @@ function Calculator() {
   );
 }
 
+function ChannelExample() {
+  const lang = useLocale();
+  const [other, setOther] = useState(9);
+  const value = channelValue(10, 6, other, 40);
+  const money = (n: number) => (lang === "en" ? `$${n}` : `US$ ${n}`);
+  return (
+    <div className="channel-example" id="alternative">
+      <p>
+        {
+          term(
+            "Take a made-up example. Without the ad, you sell six pairs. With it, ten. At $40 per pair after other costs, the ad brings in an extra $160 before you pay for it.",
+            "Vamos supor que você venda seis pares sem anunciar e dez com o anúncio. Se sobram US$ 40 por par depois dos outros custos, o anúncio trouxe US$ 160 a mais. Falta pagar por ele.",
+          )[lang]
+        }
+      </p>
+      <p>
+        {
+          term(
+            "Now suppose a local running club offers to feature your shoes for free instead. How much would you still pay the newsletter?",
+            "Agora imagine que, em vez de anunciar, você possa divulgar o tênis de graça num grupo de corrida. Quanto ainda valeria a pena pagar pelo anúncio?",
+          )[lang]
+        }
+      </p>
+      <div className="alternative-input">
+        <label htmlFor="club-sales">
+          {
+            term(
+              "Total pairs sold if you choose the club",
+              "Pares vendidos se você escolher o grupo",
+            )[lang]
+          }{" "}
+          <strong>{other}</strong>
+        </label>
+        <input
+          id="club-sales"
+          type="range"
+          min={6}
+          max={10}
+          step={1}
+          value={other}
+          onChange={(e) => setOther(e.currentTarget.valueAsNumber)}
+        />
+        <div className="channel-result" aria-live="polite">
+          <p>
+            {
+              term(
+                "Most you could pay and break even against the club",
+                "Quanto dá pra pagar e ainda empatar com o grupo",
+              )[lang]
+            }
+          </p>
+          <strong>{money(value.ceiling)}</strong>
+        </div>
+      </div>
+      <p>
+        {
+          term(
+            "The ad still brings in four more sales than doing nothing. What it can earn depends on your best other option. The publisher still has costs of its own.",
+            "O anúncio continua trazendo quatro vendas a mais do que não fazer nada. O que muda é quanto você pagaria por ele. E quem publica a newsletter ainda tem os próprios custos.",
+          )[lang]
+        }
+      </p>
+    </div>
+  );
+}
+
 export function Study() {
   const lang = useLocale();
   return (
@@ -130,10 +196,11 @@ export function Study() {
           {
             term(
               "You buy an ad in a running newsletter. How many readers would have bought the shoes anyway? Send a random group the same issue without the ad and we can estimate the difference.",
-              "Você anuncia numa newsletter sobre corrida. Quantos leitores já comprariam o tênis de qualquer jeito? Dá para estimar a diferença se um grupo sorteado receber a mesma edição sem o anúncio.",
+              "Você anuncia numa newsletter sobre corrida. Quantos leitores levariam o tênis de qualquer jeito? Pra descobrir, dá pra sortear uma parte dos leitores e mandar a eles a mesma edição sem o anúncio.",
             )[lang]
           }
         </p>
+        <ChannelExample />
         <p>
           {
             term(
@@ -145,8 +212,8 @@ export function Study() {
         <p>
           {
             term(
-              "Our bet is that cheaper production gives whoever brings in the customer more bargaining power. We’d reconsider if their profits fell most in the first market, both per extra sale and in total.",
-              "Nossa aposta é que, quando produzir fica mais barato, quem traz o cliente ganha poder de negociação. Vamos rever essa aposta se o lucro dos intermediários cair mais no primeiro mercado, tanto por venda extra quanto no total.",
+              "We expect more bargaining power for a channel that brings in customers the seller would struggle to reach elsewhere. We’d reconsider if their profits fell most in the first market, both per extra sale and in total.",
+              "Nossa aposta vale pra quem traz clientes que a loja teria dificuldade de encontrar sozinha. Se nesse primeiro mercado o lucro de quem divulga cair mais, tanto no total quanto por venda a mais, vai ser preciso rever a ideia.",
             )[lang]
           }
         </p>

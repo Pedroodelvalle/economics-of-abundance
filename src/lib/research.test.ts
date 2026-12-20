@@ -9,7 +9,7 @@ import { revisions } from "@/content/revisions";
 import { referenceGroups, sources } from "@/content/sources";
 import { citation } from "./citation";
 import { csvFor } from "./data";
-import { acquisitionShare } from "./economics";
+import { acquisitionShare, channelValue } from "./economics";
 import { basePath, language, localeOf, locales, localize, term } from "./locale";
 import { headTags, pages, publicPaths } from "./metadata";
 import {
@@ -149,6 +149,30 @@ test("Agency data separate opinions, experiments, survey responses and spending"
   assert.deepEqual(rows("status-and-cards"), [[13.653], [20.996], [22.968]]);
   assert.equal(rows("meaning-and-relationships").length, 17);
   assert.equal(rows("world-consumption").length, 55);
+  assert.deepEqual(rows("relationships-brazil"), [
+    [90.4, 57.2],
+    [92.6, 57.7],
+    [86.4, 37.1],
+    [87.4, 33],
+    [85.3, 38.7],
+  ]);
+  assert.deepEqual(rows("last-item"), [
+    [57.1, 77.3],
+    [6.6, 26.4],
+  ]);
+  assert.deepEqual(
+    rows("workday").map((r) => r[0]),
+    [-82.2, 88.8, -19.8, 6, 8.4, -15],
+  );
+  assert.deepEqual(rows("lower-prices"), [
+    [22.4, 13.9, 30.9],
+    [21.9, 11.4, 32.4],
+    [22.8, 10.7, 34.9],
+  ]);
+  assert.deepEqual(
+    rows("names-in-ads").map((r) => r[0]),
+    [10.3, 10.5, 8, 8.9, 5.2, 10.3],
+  );
   assert.deepEqual(rows("ai-risk-forecasts"), [
     [0.375, 0.01, 1.106475],
     [3, 0.24, 12],
@@ -288,6 +312,27 @@ test("Two eBay ratios share one denominator and reconcile to the published take 
   });
 });
 
+test("The two working drafts retain the same figures and evidence in each section", () => {
+  // Word order changes in translation, but the measures and their sources must travel together.
+  const sections = (file: string, pt: boolean) =>
+    readFileSync(file, "utf8")
+      .split(/^#{2,3} .+$/m)
+      .slice(2)
+      .map((body) => {
+        const sources = Array.from(body.matchAll(/\]\(([^)]+)\)/g), ([, href]) =>
+          href?.replace(".pt-BR.md", ".md"),
+        ).sort();
+        const prose = body.replace(/\]\([^)]+\)/g, "]");
+        const figures = Array.from(prose.matchAll(/\d+(?:[.,]\d+)?%?/g), ([value]) =>
+          pt ? value.replaceAll(".", "").replace(",", ".") : value.replaceAll(",", ""),
+        ).sort();
+        return { figures, sources };
+      });
+  const english = sections("essay.md", false);
+  assert.equal(english.length, 10);
+  assert.deepEqual(sections("essay.pt-BR.md", true), english);
+});
+
 test("Citations identify the archived essay, current manuscript and study separately", () => {
   for (const locale of locales) {
     const file = locale === "en" ? "essay.md" : "essay.pt-BR.md";
@@ -303,7 +348,7 @@ test("Citations identify the archived essay, current manuscript and study separa
     assert(essay.includes("v0.1"));
     const draft = citation("manuscript", locale, "text");
     assert(draft.includes(`${draftRevision}/${file}`));
-    assert(draft.includes("v0.2"));
+    assert(draft.includes("v0.3"));
     assert(draft.includes(publications.manuscript.name[locale]));
     assert(citation("study", locale, "bib").includes("hypotheses.md#distribution"));
   }
@@ -338,6 +383,26 @@ test("Open questions match GitHub discussions and research design in the reposit
   assert.equal(link.origin + link.pathname, `${repo}/issues/new`);
   assert.equal(link.searchParams.get("title"), "Uma contribuição");
   assert.equal(link.searchParams.get("body"), body);
+});
+
+test("A free alternative reduces the fee ceiling without changing the original increment", () => {
+  for (const [pairs, ceiling] of [
+    [0, 160],
+    [6, 160],
+    [7, 120],
+    [8, 80],
+    [9, 40],
+    [10, 0],
+    [11, 0],
+  ] as const) {
+    const v = channelValue(10, 6, pairs, 40);
+    assert.equal(v.extra, 160);
+    assert.equal(v.ceiling, ceiling);
+    if (pairs <= 10) assert.equal(10 * 40 - ceiling, Math.max(6, pairs) * 40);
+  }
+  assert.equal(channelValue(5, 6, 2, 40).advantage, -40);
+  for (const invalid of [-1, NaN, Infinity, 2.5, Number.MAX_SAFE_INTEGER])
+    assert.throws(() => channelValue(10, 6, invalid, 40), RangeError);
 });
 
 test("A declining acquisition cost can still account for a larger cost share", () => {

@@ -25,7 +25,7 @@ export function ObservatoryFeature() {
           {
             term(
               "In September 2026, Morning Consult asked 2,252 US adults which parts of shopping they’d feel comfortable handing over to AI.",
-              "Em setembro de 2026, a Morning Consult ouviu 2.252 adultos nos EUA sobre as etapas da compra que confiariam à IA.",
+              "Em setembro de 2026, a Morning Consult perguntou a 2.252 adultos nos EUA quais etapas de uma compra eles se sentiriam à vontade pra deixar por conta da IA.",
             )[lang]
           }
         </p>
@@ -39,7 +39,7 @@ export function ObservatoryFeature() {
         <Horizontal data={data} />
       </figure>
       <TextLink href={publications.agency.path}>
-        {term("Read the note", "Ler o texto")[lang]}
+        {term("Read the note", "Ler o artigo")[lang]}
       </TextLink>
     </section>
   );
@@ -51,7 +51,7 @@ export function SuggestIndicator() {
     term("Indicator proposal", "Proposta de indicador")[lang],
     term(
       "What should we measure and why?\n\nPublic data source, period, geography and units\n\nProposed calculation and limitations\n\nRelevant interests and preferred credit",
-      "O que devemos medir e por quê?\n\nFonte pública, período, local e unidades\n\nCálculo proposto e limitações\n\nInteresses relevantes e crédito desejado",
+      "O que vale a pena medir? Por quê?\n\nLink público, período, lugar e unidade de medida\n\nComo fazer a conta e o que ela deixa de fora\n\nSe houver algum interesse no assunto, conte aqui. Como você quer receber o crédito?",
     )[lang],
   );
   return (
@@ -98,7 +98,7 @@ export function Observatory() {
         subtitle={
           term(
             "Follow a number back to its source. Check our math. Tell us what we missed.",
-            "Siga cada número até a fonte. Confira as contas e conte o que deixamos passar.",
+            "De onde veio cada número, como fizemos a conta e o que ela deixa de fora.",
           )[locale]
         }
       />
@@ -136,7 +136,7 @@ export function Observatory() {
               ))}
             </div>
             <select
-              aria-label={term("Select an indicator", "Escolher indicador")[locale]}
+              aria-label={term("Select an indicator", "Escolha o que quer ver")[locale]}
               value={slug}
               onChange={(e) => setSlug(e.currentTarget.value)}
             >
@@ -214,7 +214,7 @@ function Calculation({ data }: { data: Dataset }) {
         href={publicFile(localize(`/data/${data.slug}-inputs.csv`, lang))}
       >
         <Download size={15} aria-hidden="true" />
-        {term("Download calculation inputs", "Baixar dados do cálculo")[lang]} (CSV)
+        {term("Download calculation inputs", "Baixar os dados usados na conta")[lang]} (CSV)
       </a>
     </details>
   );
@@ -235,14 +235,14 @@ export function Indicator({ data }: { data: Dataset }) {
       <Chart data={data} key={`chart-${data.slug}`} context="indicator" />
       <div className="notes" key={`notes-${data.slug}`} ref={revealReading}>
         <section>
-          <h2>{term("Methodology", "Metodologia")[locale]}</h2>
+          <h2>{term("Methodology", "Como chegamos ao resultado")[locale]}</h2>
           <div>
             <p>{data.method[locale]}</p>
             <Calculation data={data} />
           </div>
         </section>
         <section>
-          <h2>{term("Limitations", "Limitações")[locale]}</h2>
+          <h2>{term("Limitations", "O que os dados não mostram")[locale]}</h2>
           <p>{data.limitations[locale]}</p>
         </section>
         <section>

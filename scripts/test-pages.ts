@@ -4,6 +4,7 @@ import { createServer } from "node:http";
 import { extname, resolve, sep } from "node:path";
 import axe from "axe-core";
 import { chromium, type Page } from "playwright-core";
+import ledger from "../research/forecasts/ledger.json";
 import { datasets } from "../src/content/datasets";
 import { publications } from "../src/content/publications";
 import { questions } from "../src/content/questions";
@@ -219,12 +220,17 @@ async function check() {
       if (
         [
           "netflix-attention",
+          "names-in-ads",
+          "lower-prices",
+          "workday",
           "shopping-support",
           "o3-prices",
           "advertising-frequency",
           "shopping-permission",
           "matching-choices",
           "feeling-heard",
+          "relationships-brazil",
+          "last-item",
           "extinction-beliefs",
           "promoted-books",
           "choosing-gifts",
@@ -248,8 +254,13 @@ async function check() {
       if (
         [
           "netflix-attention",
+          "names-in-ads",
+          "lower-prices",
+          "workday",
           "matching-choices",
           "feeling-heard",
+          "relationships-brazil",
+          "last-item",
           "extinction-beliefs",
         ].includes(d.slug)
       ) {
@@ -273,10 +284,79 @@ async function check() {
     for (const p of publicPaths.filter((s) => localeOf(s) === lang && s !== path)) {
       await visit(page, p);
       await accessibility(page);
-      if (p.endsWith("/questions") && small) await snap(page, "questions-pt");
+      if (p.endsWith("/questions")) {
+        if (small) await snap(page, "questions-pt");
+        assert.equal(await page.locator("article .prediction").count(), 5);
+        assert.equal(await page.locator("[data-forecast]").count(), 5);
+        for (const row of ledger) {
+          const cells = await page
+            .locator(`[data-forecast="${row.id}"] td`)
+            .allTextContents();
+          const expected = [row.baseline, row.estimate].map((v) => {
+            const value = lang === "pt" ? v.replace(".", ",") : v;
+            if (row.unit === "percent") return `${value}%`;
+            if (row.unit === "hours") return `${value} h`;
+            return `${lang === "pt" ? "US$ " : "$"}${value}`;
+          });
+          assert.deepEqual(
+            cells.map((c) => c.replaceAll("\u00a0", " ")),
+            expected,
+          );
+        }
+        for (const q of questions) {
+          const details = page.locator(`#${q.id} details`);
+          await details.locator("summary").press("Enter");
+          assert.equal(await details.locator("p").innerText(), q.test[lang]);
+        }
+        await page.locator(".question-nav a[href='#forecasts']").click();
+        await page.waitForURL(/#forecasts$/);
+        await page.locator("#forecasts").scrollIntoViewIfNeeded();
+        await snap(page, `forecasts-${lang}`);
+        await page.locator("#forecasts summary").press("Enter");
+        assert(
+          (await page.locator("#forecasts details").innerText()).includes(
+            lang === "pt" ? "0,50" : "0.50",
+          ),
+        );
+        await layout(page, p);
+        await accessibility(page);
+      }
+      if (p.endsWith(publications.study.path)) {
+        const slider = page.locator("#club-sales");
+        const fee = page.locator(".channel-result strong");
+        assert.match(await fee.innerText(), /40$/);
+        await page.locator("#alternative").scrollIntoViewIfNeeded();
+        await snap(page, `alternative-${lang}`);
+        await slider.press("End");
+        assert.match(await fee.innerText(), /\$\s*0$/);
+        await slider.press("Home");
+        assert.match(await fee.innerText(), /160$/);
+        await layout(page, p);
+      }
       if (p.endsWith(publications.essay.path)) {
         assert.equal(await page.locator(".article-chart").count(), 3);
         assert.equal(await page.locator(".reading-note").count(), 4);
+      }
+      if (p.endsWith(publications.manuscript.path)) {
+        assert.equal(await page.locator(".reading .formula").count(), 1);
+        assert.equal(await page.locator(".reading .table-scroll tbody tr").count(), 3);
+        for (const slug of [
+          "workday",
+          "world-employment",
+          "shopping-permission",
+          "netflix-attention",
+        ]) {
+          const dst = `${prefix}${localize(`/data/${slug}`, lang)}/`;
+          assert(
+            await page.locator(`.prose a[href="${dst}"]`).count(),
+            `Missing draft evidence: ${slug}`,
+          );
+        }
+        assert.equal(
+          await page.locator('.prose a[href$="/questions/#forecasts"]').count(),
+          1,
+        );
+        await snap(page, `draft-${lang}`);
       }
       if (p.endsWith(publications.agency.path)) {
         assert.equal(await page.locator(".article-chart").count(), 5);
@@ -288,6 +368,8 @@ async function check() {
           "shopping-permission",
           "matching-choices",
           "feeling-heard",
+          "relationships-brazil",
+          "last-item",
           "extinction-beliefs",
           "promoted-books",
           "choosing-gifts",
@@ -363,7 +445,20 @@ async function check() {
     }
     // Also check the new reading and charts with the other viewport in each language.
     await page.setViewportSize(small ? desktop : mobile);
-    const more = ["matching-choices", "feeling-heard", "extinction-beliefs"];
+    const more = [
+      "matching-choices",
+      "feeling-heard",
+      "extinction-beliefs",
+      "relationships-brazil",
+      "last-item",
+      "lower-prices",
+      "names-in-ads",
+      "workday",
+    ];
+    await visit(page, localize("/questions", lang));
+    await page.locator("#forecasts").scrollIntoViewIfNeeded();
+    await snap(page, `forecasts-alt-${lang}`);
+    await layout(page, localize("/questions", lang));
     for (const slug of more) {
       const target = localize(`/data/${slug}`, lang);
       await visit(page, target);

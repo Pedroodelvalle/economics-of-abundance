@@ -93,6 +93,47 @@ export const sources = {
     title: term("Supplement, experiments 7 and 8", "Suplemento, experimentos 7 e 8"),
     url: "https://pmc-oa-opendata.s3.amazonaws.com/PMC13439080.1/pnas.2533193123.sapp.pdf",
   },
+  costlyDelay: {
+    title: term("Frank et al., study 2A, figure 2", "Frank e colegas, estudo 2A, figura 2"),
+    url: "https://onlinelibrary.wiley.com/doi/full/10.1002/mar.70074",
+  },
+  maize: {
+    title: term("Bergquist and Dinerstein, table 1", "Bergquist e Dinerstein, tabela 1"),
+    url: "https://www.povertyactionlab.org/sites/default/files/research-paper/6372_Competition-%26amp%3B-Entry-in-Ag-Mkts_Kenya_Dec2020.pdf#page=16",
+  },
+  maizeTrial: {
+    title: term("Trial registration · AEA", "Registro do experimento na AEA"),
+    url: "https://www.socialscienceregistry.org/trials/682",
+  },
+  socialAd: {
+    title: term("Bakshy et al., sections 5 and 6", "Bakshy e colegas, seções 5 e 6"),
+    url: "https://arxiv.org/pdf/1206.4327v1#page=7",
+  },
+  copilotTime: {
+    title: term("Dillon et al., table 2, p. 9", "Dillon e colegas, tabela 2, p. 9"),
+    url: "https://arxiv.org/pdf/2504.11436v4#page=9",
+  },
+  familyBrazil: {
+    title: term(
+      "Family · Integrated Values Surveys via Our World in Data",
+      "Família · Integrated Values Surveys, via Our World in Data",
+    ),
+    url: "https://ourworldindata.org/grapher/how-important-family-is-to-people-in-life?country=~BRA",
+  },
+  friendsBrazil: {
+    title: term(
+      "Friends · Integrated Values Surveys via Our World in Data",
+      "Amigos · Integrated Values Surveys, via Our World in Data",
+    ),
+    url: "https://ourworldindata.org/grapher/how-important-friends-are-to-people-in-life?country=~BRA",
+  },
+  brazilForm: {
+    title: term(
+      "Brazilian questionnaire, 1991–92, items 7A and 7B",
+      "Questionário brasileiro de 1991 e 1992, perguntas 7A e 7B",
+    ),
+    url: "https://catalog.ihsn.org/catalog/9070/download/92499#page=13",
+  },
   meaning: {
     title: term(
       "Pew Research Center, question 36, pp. 79–80",
@@ -370,6 +411,13 @@ export const sources = {
     ),
     url: "https://sequoiacap.com/article/services-the-new-software",
   },
+  ieaTasks: {
+    title: term(
+      "IEA, energy per AI task, p. 9",
+      "AIE, consumo de energia por tarefa de IA, p. 9",
+    ),
+    url: "https://www.iea.org/files/3179f7f8-01f6-4dd6-bffa-c9f7b73f1dc9/KeyQuestionsonEnergyandAI.pdf#page=9",
+  },
   iea: {
     title: term(
       "IEA, Key Questions on Energy and AI",
@@ -474,7 +522,7 @@ export const referenceGroups = [
   {
     id: "production",
     title: term("Production", "Produção"),
-    ids: ["sequoia", "iea", "nvidia", "nvidiaArchive"],
+    ids: ["sequoia", "iea", "ieaTasks", "nvidia", "nvidiaArchive"],
   },
   {
     id: "discovery",

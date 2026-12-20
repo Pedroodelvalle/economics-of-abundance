@@ -1,20 +1,24 @@
-import { ArrowRight, MessagesSquare } from "lucide-react";
+import { ArrowRight, ChevronDown, MessagesSquare } from "lucide-react";
 import { datasetBySlug } from "@/content/datasets";
 import { publications } from "@/content/publications";
 import { questions } from "@/content/questions";
 import { term } from "@/lib/locale";
 import { revealReading, revealSection } from "@/lib/reveal";
 import { issue } from "@/lib/site";
+import { Forecasts } from "./forecasts";
 import { IconAction } from "./icon-action";
-import { SectionLabel, SiteLink, useLocale } from "./ui";
+import { SectionLabel, SiteLink, TextLink, useLocale } from "./ui";
 
 export function QuestionIndex() {
   const lang = useLocale();
   return (
     <section className="wrap section questions split" ref={revealSection}>
       <div className="questions-title">
-        <SectionLabel>{term("Open questions", "Questões abertas")[lang]}</SectionLabel>
-        <h2>{term("What if we’re wrong?", "E se estivermos errados?")[lang]}</h2>
+        <SectionLabel>{term("Open questions", "Perguntas em aberto")[lang]}</SectionLabel>
+        <h2>{term("Our first answers", "Nossas primeiras respostas")[lang]}</h2>
+        <TextLink href="/questions#forecasts">
+          {term("Forecasts for 2027", "Previsões para 2027")[lang]}
+        </TextLink>
       </div>
       <ol>
         {questions.map((q, i) => (
@@ -42,8 +46,23 @@ export function OpenQuestions() {
             {q.name[lang]}
           </h2>
           <div className="question-body">
+            <p className="answer">{q.answer[lang]}</p>
             <p>{q.evidence[lang]}</p>
-            <p>{q.test[lang]}</p>
+            <p className="prediction">
+              <span>{term("Our prediction", "Nossa previsão")[lang]}</span>
+              {q.prediction[lang]}
+            </p>
+            <details className="question-check">
+              <summary>
+                {
+                  term("What would change our minds?", "O que nos faria mudar de ideia?")[
+                    lang
+                  ]
+                }{" "}
+                <ChevronDown size={16} aria-hidden="true" />
+              </summary>
+              <p>{q.test[lang]}</p>
+            </details>
             <div className="link-row">
               <IconAction
                 href={issue(i + 1)}
@@ -74,6 +93,7 @@ export function OpenQuestions() {
           </div>
         </article>
       ))}
+      <Forecasts />
     </section>
   );
 }
