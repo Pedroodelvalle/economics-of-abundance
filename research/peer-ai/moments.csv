@@ -1,0 +1,16 @@
+experiment,measure,group,n,sum,sum_squares
+1,peer_slope,all,993,182.19595,105.5507077925
+1,risk_message,baseline,511,11691.7725,425217.58531875
+1,risk_message,comparison,482,10855.2000,392257.88143750
+2,peer_slope,all,999,177.36600,104.7184007200
+2,risk_message,baseline,528,11874.7900,411200.32852500
+2,risk_message,comparison,471,8606.6950,293025.15952500
+5,peer_slope,all,401,56.59395,40.6196866075
+5,risk_message,baseline,217,4756.2975,170505.62638125
+5,risk_message,comparison,184,3298.9650,117000.47896250
+7,peer_80_vs_20,baseline,93,1672.00,52181.9002
+7,peer_80_vs_20,comparison,93,2419.97,97433.4603
+8,peer_80_vs_20,baseline,207,4061.47,143434.6303
+8,peer_80_vs_20,comparison,203,5192.97,209913.4003
+8,risk_message,baseline,205,4685.47,178795.7503
+8,risk_message,comparison,205,4568.97,174552.2803

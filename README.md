@@ -18,9 +18,15 @@ This conceptual paper proposes five empirical tests. It reports no original expe
 
 **Keywords** · economics of artificial intelligence, attention, distribution, technological change, consumer choice
 
+## Who decides what we buy?
+
+[Research note, v0.1](research/agency/choice.md) · [Quem decide o que a gente compra?](research/agency/choice.pt-BR.md) · [Evidence and scenarios](research/agency/) · [Field test design](research/agency/protocol.md)
+
+Would you let a machine pick a record for your brother? We consider what buyers hand over when they delegate, how personal relationships affect choice and what happens to the thesis if people lose control over demand.
+
 ## Data and verification
 
-[Thirteen indicators](https://pedroodelvalle.github.io/economics-of-abundance/data/) · [Dados em português](https://pedroodelvalle.github.io/economics-of-abundance/pt/data/) · [Source records and tests](research/README.md)
+[Browse the data](https://pedroodelvalle.github.io/economics-of-abundance/data/) · [Dados em português](https://pedroodelvalle.github.io/economics-of-abundance/pt/data/) · [Source records and tests](research/README.md)
 
 The data release supplements the working draft. It includes original figures from publishers, calculations we can repeat and published study estimates we can check only against the authors’ tables. The [evidence register](research/README.md) lists the limits of each check and corrections to earlier graphics. Run `python3 -B research/verify.py` to verify the checked-in data without a server or a network connection.
 

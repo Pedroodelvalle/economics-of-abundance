@@ -6,6 +6,8 @@ import json
 from pathlib import Path
 
 from aces.verify import project_probability
+from consumption import wdi as spending
+from agency.spread import quartiles
 from ebay.verify import derive as ebay_rates
 from erdos.check import MONTHS
 from work import wdi
@@ -94,6 +96,89 @@ def duration():
     return out
 
 
+def household_expenditure():
+    expect(spending.verify() == (HERE / "consumption/world.csv").read_bytes(), "WDI spending changed")
+    return [dict(year=r["year"], households=float(r["households_and_npish_pct_gdp"]),
+                 government=float(r["government_pct_gdp"])) for r in read("consumption/world.csv")]
+
+
+def parent_valuations():
+    groups = [r for r in read("peer-ai/means.csv") if r["experiment"] in ("7", "8")
+              and r["message"] == "all"]
+    rows = []
+    for experiment in ("7", "8"):
+        low, high = [r for r in groups if r["experiment"] == experiment]
+        [effect] = [r for r in read("peer-ai/effects.csv") if r["experiment"] == experiment
+                    and r["measure"] == "peer_80_vs_20"]
+        expect([low["peer_use_pct"], high["peer_use_pct"]] == ["20", "80"] and
+               int(low["n"]) + int(high["n"]) == int(effect["n_parents"]), "Wrong peer groups")
+        means = [D(r["sum_usd"]) / int(r["n"]) for r in (low, high)]
+        expect([number(v, 4) for v in means] == [float(r["mean_usd"]) for r in (low, high)]
+               and number(means[1] - means[0], 4) == float(effect["estimate"]), "Mismatched peer bids")
+        rows.append(dict(experiment=experiment, n20=int(low["n"]), n80=int(high["n"]),
+                         bid20=float(low["mean_usd"]), bid80=float(high["mean_usd"]),
+                         change=float(effect["estimate"]), lo=float(effect["lower_95"]),
+                         hi=float(effect["upper_95"])))
+    return rows
+
+
+def card_offers():
+    rows = [r for r in read("status/arms.csv") if r["experiment"] == "1"]
+    expect([r["arm"] for r in rows] == ["gold", "standard", "merit", "platinum_pooled"],
+           "Card comparison changed")
+    offers = []
+    for r in rows:
+        count, base = int(r["yes"]), int(r["reached"])
+        rate = percent(count, base, 3)
+        expect(rate == float(r["yes_pct"]) and base <= int(r["assigned"]), "Wrong card denominator")
+        offers.append(dict(arm=r["arm"], yes=count, reached=base, assigned=int(r["assigned"]), share=rate))
+    for col in ("yes", "reached", "assigned"):
+        expect(offers[3][col] == offers[1][col] + offers[2][col], "Wrong pooled card sample")
+    return offers
+
+
+def forecasts(source):
+    rows = read(f"{source}/{source}.csv")
+    spreads = [r for r in read("agency/ranks.csv") if r["source"] == source]
+    output = []
+    for r, spread in zip(rows, spreads, strict=True):
+        item = r.get("group", r.get("item"))
+        low, middle, high = quartiles(spread)
+        expect((item, r["n"], D(r["median_pct"])) == (spread["item"], spread["n"], middle),
+               "Forecast samples or answers were mixed")
+        header = (dict(group=item, year=int(r["elicitation_year"]), end=int(r["horizon_end"]))
+                  if source == "xpt" else dict(item=item, year=int(r["survey_year"]), horizon=r["horizon"]))
+        output.append(dict(**header, n=int(r["n"]), median=float(middle), q1=float(low), q3=float(high)))
+    return output
+
+
+def agency():
+    return {
+        "consumption": household_expenditure(),
+        "brazil": [dict(option=r["option"], n=int(r["reported_n"]), share=int(r["weighted_share_pct"]))
+                   for r in read("brazil/brazil.csv")],
+        "books": [dict(outcome=r["outcome"], effect=float(r["difference_pp"]),
+                       low=float(r["sim95_low_pp"]), high=float(r["sim95_high_pp"]))
+                  for r in read("salvi/contrasts.csv") if r["arm"] == "CPer" and r["comparator"] == "CP"],
+        "chats": [dict(arm=r["arm"], n=int(r["n"]), promoted=float(r["promoted_emm_pct"]),
+                       keep=float(r["keep_pre_emm_pct"])) for r in read("salvi/conditions.csv")],
+        "comfort": [dict(stage=r["stage"], n=int(r["n"]), share=int(r["comfortable_published_pct"]))
+                    for r in read("ccia/comfort.csv")],
+        "experience": [dict(response=r["first_applicable_response"], share=int(r["weighted_pct"]))
+                       for r in read("ccia/experience.csv")],
+        "attitudes": [dict(statement=r["statement"], share=int(r["agree_published_pct"]))
+                      for r in read("ccia/attitudes.csv")],
+        "gifts": [dict(study=r["study"], n=int(r["analyzed"]), close=float(r["close_mean"]),
+                       acquaintance=float(r["acquaintance_mean"])) for r in read("gifts/studies.csv")],
+        "ties": [dict(place=r["public"], family=int(r["family_mentioned"]),
+                      community=int(r["community_mentioned"])) for r in read("ties/mentions.csv")],
+        "status": card_offers(),
+        "peers": parent_valuations(),
+        "xpt": forecasts("xpt"),
+        "grace": forecasts("grace"),
+    }
+
+
 def make():
     formal = read("erdos/statements.csv")
     expect([r["month"] for r in formal] == MONTHS, "Incomplete formalization history")
@@ -108,6 +193,7 @@ def make():
                              take=float(take), operating=float(operating)))
     return {
         **employment(),
+        **agency(),
         "metr": duration(),
         "spotify": [dict(year=r["year"], annualHours=int(r["annual_hours_billion"]),
                          quarterly=[int(r[f"q{i}_mau_million"]) for i in range(1, 5)],

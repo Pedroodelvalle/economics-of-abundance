@@ -1,0 +1,10 @@
+file,url,sha256,locator,retrieved_utc
+pmc-paper.xml,https://pmc-oa-opendata.s3.amazonaws.com/PMC13439080.1/PMC13439080.1.xml,610eca0b7cd1c3636930e5612ac727f0f3f43565ad984313259155083a10c06b,"PNAS article. Methods, Fig. 1, Sec. 3.4, Ref. 41",2026-12-20
+pnas.2533193123.sapp.pdf,https://pmc-oa-opendata.s3.amazonaws.com/PMC13439080.1/pnas.2533193123.sapp.pdf,d831f393255f344bd09801bb6213352178e47b3bcc3e29d7db4eba9049090549,"Supplement pp. 2–8, Figs. S3–S4, Tables S1–S3",2026-12-20
+ai_replication_package_2026-07-14.zip,https://osf.io/download/vg9aq/,06da0bb9062f21c5a7941dcd0964f89524de9f3befb64cba8f777394cefe4a5e,"OSF Ref. 41, 1_build and 2_analysis",2026-12-20
+exp1_responses_deidentified.csv,https://osf.io/download/axtdb/,91f7394b61158f62e1e812561c5a3ff03a87d9d1cbc7cb618ebc6952c2abc78b,"OSF Ref. 41, deidentified Qualtrics responses, Experiment 1",2026-12-20
+exp2_responses_deidentified.csv,https://osf.io/download/6a567cbb5583e0c4e5de6d9c/,6a9f7d9c43ccc11b16003f8035cf9ab423ff168d9e9b4d0399bd00d91eb952e0,"OSF Ref. 41, deidentified Qualtrics responses, Experiment 2",2026-12-20
+exp5_responses_deidentified.csv,https://osf.io/download/72kep/,6b6fc91eefc2488e2dc7469b3d235d5e512055b6f45425499f36415ac00b57ca,"OSF Ref. 41, deidentified Qualtrics responses, Experiment 5",2026-12-20
+exp7_responses_deidentified.csv,https://osf.io/download/6a567cc187006ec35c5b912d/,f84b1727b4633c0d6df730d64cb095702c9f7d5b6ca98e8e231400c6378adcc6,"OSF Ref. 41, deidentified Qualtrics responses, Experiment 7",2026-12-20
+exp8_responses_part1_deidentified.csv,https://osf.io/download/jfrp6/,c08f7b76ffa917fe69fe9418321c8c629a0f404ab0acba555a20a40a7f982ff9,"OSF Ref. 41, deidentified Qualtrics responses, Experiment 8",2026-12-20
+exp8_responses_part2_deidentified.csv,https://osf.io/download/6a567cc05583e0c4e5de6d9f/,140e3a60731246c422f2f7b8183d3687cbfed63960ec4586f923c20a2ba07893,"OSF Ref. 41, deidentified Qualtrics responses, Experiment 8",2026-12-20

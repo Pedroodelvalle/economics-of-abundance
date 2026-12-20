@@ -1,0 +1,7 @@
+comparison,model,locator,n,effect_pp,hc1_se_pp,authors_permutation_p
+platinum_vs_gold,raw,Table I (1),835,8.3,2.7,0.004
+platinum_vs_gold,adjusted,Table I (2),835,8.3,2.7,0.006
+standard_vs_gold,raw,Figure II,552,7.3,,0.025
+merit_vs_standard,raw,Figure II,564,2.0,,0.549
+eligibility_news,raw,Table III (1),93,18.9,9.6,0.068
+eligibility_news,adjusted,Table III (2),93,20.6,9.7,0.032

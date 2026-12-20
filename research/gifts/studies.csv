@@ -1,0 +1,6 @@
+study,scenario,initial,excluded,analyzed,pdf_result_page,close_mean,close_sd,acquaintance_mean,acquaintance_sd
+1,birthday,216,7,209,9,5.91,2.49,6.57,2.41
+2,birthday,300,31,269,10,6.26,2.59,6.50,2.30
+3,wedding,300,20,280,12,5.95,2.16,6.22,2.51
+4,secret_santa,300,44,256,15,6.14,2.51,6.90,2.33
+5,housewarming,300,21,279,18,4.55,2.26,5.26,2.50

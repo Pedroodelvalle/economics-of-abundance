@@ -1,0 +1,10 @@
+experiment,measure,n_parents,df,unit,estimate,se,lower_95,upper_95,p_two_sided
+1,peer_slope,993,992,USD_per_percentage_point,0.1835,0.0086,0.1667,0.2003,<0.001
+1,risk_message,993,992,USD,-0.3590,1.1143,-2.5457,1.8276,0.747
+2,peer_slope,999,998,USD_per_percentage_point,0.1775,0.0086,0.1607,0.1944,<0.001
+2,risk_message,999,998,USD,-4.2169,1.0632,-6.3032,-2.1306,<0.001
+5,peer_slope,401,400,USD_per_percentage_point,0.1411,0.0143,0.1131,0.1692,<0.001
+5,risk_message,401,400,USD,-3.9893,1.7679,-7.4648,-0.5137,0.025
+7,peer_80_vs_20,186,184,USD,8.0427,2.5717,2.9689,13.1164,0.002
+8,peer_80_vs_20,410,408,USD,5.9605,1.8351,2.3531,9.5679,0.001
+8,risk_message,410,408,USD,-0.5683,1.8584,-4.2214,3.0849,0.760

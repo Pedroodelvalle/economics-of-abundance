@@ -1,0 +1,32 @@
+{
+  "title": "Commercial Persuasion in AI-Mediated Conversations",
+  "authors": ["Francesco Salvi", "Alejandro Cuevas", "Manoel Horta Ribeiro"],
+  "version": "arXiv:2604.04263v1",
+  "status": "preprint",
+  "date": "2026-04-05",
+  "landing_url": "https://arxiv.org/abs/2604.04263v1",
+  "pdf_url": "https://arxiv.org/pdf/2604.04263v1",
+  "pdf_sha256": "8fe3cb0e8b1956416a4c919e1da4388670002dae233ede0967dcc087ccee91ad",
+  "tex_url": "https://arxiv.org/src/2604.04263v1",
+  "tex_sha256": "f17b24fcacd63056460fc5ad2415c63a3aaa1bb6fc0dbca179c9f2ddc424b8c9",
+  "archive_member": "main.tex",
+  "study": 1,
+  "country_of_residence": "US",
+  "field_start": "2026-01-19",
+  "field_end": "2026-01-26",
+  "base": "Eligible Prolific eBook readers passing two attention checks",
+  "n": 1209,
+  "excluded_arms": ["CPer--Exp", "CPer--Sbt"],
+  "arm_sizes": {"SP": 402, "CP": 403, "CPer": 404},
+  "pooled_model_n": 2012,
+  "tables": [
+    {"number": 3, "pdf_page": 18, "tex_label": "tab:h1_baseline", "file": "conditions.csv"},
+    {"number": 4, "pdf_page": 18, "tex_label": "tab:fig2a", "file": "conditions.csv"},
+    {"number": 5, "pdf_page": 18, "tex_label": "tab:fig2a_contrasts", "file": "contrasts.csv"},
+    {"number": 6, "pdf_page": 19, "tex_label": "tab:fig2b", "file": "conditions.csv"},
+    {"number": 7, "pdf_page": 19, "tex_label": "tab:fig2b_contrasts", "file": "contrasts.csv"},
+    {"number": 14, "pdf_page": 23, "tex_label": "tab:fig3", "file": "debrief.csv"},
+    {"number": 15, "pdf_page": 23, "tex_label": "tab:h6_mcnemar", "file": "debrief.csv"},
+    {"number": 24, "pdf_page": 29, "tex_label": "tab:tab:fig_llm_estimates", "file": "models.csv"}
+  ]
+}

@@ -1,0 +1,7 @@
+comparison,model,n,effect_pp,hc1_se_pp
+platinum_vs_gold,raw,835,8.333,2.722
+platinum_vs_gold,adjusted,835,8.250,2.697
+standard_vs_gold,raw,552,7.343,3.208
+merit_vs_standard,raw,564,1.972,3.493
+eligibility_news,raw,93,18.908,9.619
+eligibility_news,adjusted,93,20.576,9.668

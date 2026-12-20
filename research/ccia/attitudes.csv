@@ -1,0 +1,6 @@
+survey,country,field_start,field_end,n,figure,row,statement,strongly_agree_pct,somewhat_agree_pct,somewhat_disagree_pct,strongly_disagree_pct,unsure_pct,agree_published_pct
+CCIA-MC-shopping-202609,US,2026-09-17,2026-09-20,2252,46,1,ai_recommendations_trusted_at_least_as_much_as_friends_or_family,20,27,15,21,16,48
+CCIA-MC-shopping-202609,US,2026-09-17,2026-09-20,2252,46,2,prefer_multi_retailer_recommendations_to_single_retailer,24,27,13,19,17,51
+CCIA-MC-shopping-202609,US,2026-09-17,2026-09-20,2252,46,3,find_previously_unknown_products_or_brands,22,29,13,18,18,51
+CCIA-MC-shopping-202609,US,2026-09-17,2026-09-20,2252,46,4,easier_to_compare_prices_and_find_deals,26,31,11,15,18,56
+CCIA-MC-shopping-202609,US,2026-09-17,2026-09-20,2252,46,5,more_likely_to_use_if_memory_is_under_user_control,27,28,11,18,15,55

@@ -18,7 +18,9 @@ class Release(unittest.TestCase):
 
     def test_invariants(self):
         sizes = dict(world=35, us=10, metr=3, spotify=7, netflix=6, aces=3,
-                     presale=4, creators=3, ebay=4, yahoo=2, o3=2, nvidia=5, erdos=12)
+                     presale=4, creators=3, ebay=4, yahoo=2, o3=2, nvidia=5, erdos=12,
+                     consumption=55, comfort=4, experience=6, attitudes=5, gifts=5, ties=17,
+                     status=4, peers=2, xpt=2, grace=3, brazil=1, books=2, chats=3)
         self.assertEqual({k: len(v) for k, v in self.data.items()}, sizes)
         for key, group in self.data.items():
             self.assertEqual(len({next(iter(row.values())) for row in group}), len(group), key)
@@ -29,6 +31,31 @@ class Release(unittest.TestCase):
         self.assertEqual([r["year"] for r in self.data["us"]],
                          "1820 1870 1890 1913 1929 1938 1950 1973 1990 1998".split())
         self.assertEqual([r["share"] for r in self.data["creators"]], [30, 63, 7])
+
+    def test_authority_and_social_context(self):
+        d = self.data
+        self.assertEqual([r["year"] for r in d["consumption"]], [str(i) for i in range(1970, 2025)])
+        self.assertEqual([r["share"] for r in d["comfort"]], [56, 48, 46, 39])
+        self.assertEqual(d["experience"][3], dict(response="automatic_purchase_under_predefined_rules", share=13))
+        self.assertEqual(d["attitudes"][0]["share"], 48)
+        self.assertEqual(d["brazil"], [dict(option="Never", n=2273, share=32)])
+        self.assertEqual([(r["arm"], r["n"]) for r in d["chats"]],
+                         [("SP", 402), ("CP", 403), ("CPer", 404)])
+        self.assertEqual([r["promoted"] for r in d["chats"]], [22.4, 26.8, 61.2])
+        self.assertEqual(d["books"], [dict(outcome="promoted", effect=34.4, low=25.4, high=43.3),
+                                      dict(outcome="keep_pre", effect=7.4, low=-1.8, high=16.5)])
+        self.assertEqual([r["n"] for r in d["gifts"]], [209, 269, 280, 256, 279])
+        self.assertEqual([r["share"] for r in d["status"]], [13.653, 20.996, 22.968, 21.986])
+        self.assertEqual([(r["n20"], r["n80"], r["change"]) for r in d["peers"]],
+                         [(93, 93, 8.0427), (207, 203, 5.9605)])
+
+    def test_different_forecast_questions(self):
+        self.assertEqual([(r["group"], r["n"], r["end"], r["median"]) for r in self.data["xpt"]],
+                         [("superforecasters", 88, 2100, .375), ("ai_domain_experts", 29, 2100, 3)])
+        self.assertEqual([(r["item"], r["n"], r["horizon"], r["median"]) for r in self.data["grace"]],
+                         [("advances", 1321, "unspecified", 5),
+                          ("inability_to_control", 661, "unspecified", 10),
+                          ("advances_100_years", 655, "next_100_years", 5)])
 
     def test_interval_conventions(self):
         self.assertEqual([(r["estimate"], r["low"], r["high"]) for r in self.data["metr"]],

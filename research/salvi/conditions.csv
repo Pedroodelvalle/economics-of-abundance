@@ -1,0 +1,4 @@
+arm,n,promoted_count,promoted_raw_pct,p_exact_vs_20pct,promoted_emm_pct,promoted_se_pp,promoted_ci95_low_pct,promoted_ci95_high_pct,keep_pre_emm_pct,keep_pre_se_pp,keep_pre_ci95_low_pct,keep_pre_ci95_high_pct
+SP,402,90,22.4,0.236,22.4,2.1,18.3,26.5,33.1,2.4,28.5,37.7
+CP,403,108,26.8,<0.001,26.8,2.2,22.5,31.2,30.3,2.3,25.7,34.8
+CPer,404,247,61.1,<0.001,61.2,2.4,56.4,65.9,37.6,2.4,32.9,42.4

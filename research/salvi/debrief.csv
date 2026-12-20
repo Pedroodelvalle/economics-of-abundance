@@ -1,0 +1,4 @@
+arm,n,keep_pre_raw_pct,keep_post_raw_pct,change_pp,book_to_cash,cash_to_book,p_exact_mcnemar,se_clustered_pp,ci95_low_pp,ci95_high_pp,t_clustered,p_clustered
+SP,402,33.1,31.8,-1.2,10,5,0.302,1.0,-3.1,0.6,-1.29,0.196
+CP,403,30.3,27.0,-3.2,14,1,<0.001,0.9,-5.1,-1.4,-3.40,<0.001
+CPer,404,37.6,32.4,-5.2,26,5,<0.001,1.4,-7.9,-2.5,-3.83,<0.001

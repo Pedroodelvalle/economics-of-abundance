@@ -1,0 +1,10 @@
+experiment,measure,supplement_locator,n_parents,estimate,se,lower_95,upper_95,p_two_sided
+1,peer_slope,lines 191–196,993,0.183,0.009,0.167,0.200,<0.001
+1,risk_message,lines 217–223,993,-0.359,1.114,-2.546,1.828,0.747
+2,peer_slope,Table S3 (2),999,0.178,0.009,,,
+2,risk_message,Table S3 (1),999,-4.217,1.063,,,
+5,peer_slope,lines 267–270,401,0.141,0.014,,,<0.001
+5,risk_message,lines 267–270,401,-3.989,1.768,-7.465,-0.514,0.025
+7,peer_80_vs_20,lines 280–284,186,8.043,2.572,2.969,13.116,0.002
+8,peer_80_vs_20,lines 290–295,410,5.961,1.835,2.353,9.568,0.001
+8,risk_message,lines 296–305,410,-0.568,1.858,-4.221,3.085,0.760

@@ -14,6 +14,20 @@ What remains scarce when intelligence becomes abundant? These are checks on part
 
 [Formal statements in Lean](erdos/) measure one piece of the infrastructure for scientific work. A statement may be available long before a solution.
 
+## Who decides what we buy?
+
+[Read the note](agency/choice.md) · [Ler em português](agency/choice.pt-BR.md) · [Sources, exclusions and scenarios](agency/README.md) · [Proposed experiment](agency/protocol.md)
+
+The new work extends the agents question. A person may keep the right to approve payment even as a ranking system changes which products they see.
+
+| Evidence | Scope |
+|---|---|
+| [United States](ccia/) and [Brazil](brazil/) | Two different questions about willingness to delegate. Keep the bases and response options separate. |
+| [Book choices](salvi/) and [gifts](gifts/) | An incentivized selection and stated intentions about getting advice. |
+| [Relationships](ties/), [status](status/) and [peer adoption](peer-ai/) | Open answers, a paid offer and experimental valuations. These measure different mechanisms. |
+| [Final consumption shares](consumption/) | Who records an expenditure in national accounts. |
+| [Forecasting tournament](xpt/) and [researcher survey](grace/) | Distributions of subjective judgments. Different events and horizons. |
+
 ## What we checked
 
 - **Recalculated from public observations.** We re-ranked all six Netflix workbooks twice, re-counted twelve historical catalogue snapshots and re-estimated METR's completion-time model from the released file. The model check includes a second calculation of its uncertainty and alternative treatments of missing data. We cannot audit records the original researchers excluded.
@@ -39,9 +53,9 @@ python3 -m venv /tmp/abundance-audit-env
 /tmp/abundance-audit-env/bin/python -B research/verify.py --online
 ```
 
-The full check repeats the offline suite, retrieves publisher files and checks the pinned records. It ran with 60 tests and no skips for this release. Live publishers can revise their data or remove a document. Investigate changes before updating a pin. The source notes record manual steps separately. Never silently replace a series with a new vintage.
+The full check repeats the offline suite, retrieves publisher files and checks the pinned records. It ran with 115 tests and no skips for this release. Live publishers can revise their data or remove a document. Investigate changes before updating a pin. The source notes record manual steps separately. Never silently replace a series with a new vintage.
 
-[derive.py](derive.py) converts the checked tables into [series.json](series.json). The [bilingual registry](../src/content/datasets.ts) uses that file for charts, tables and downloads. [Site tests](../src/lib/research.test.ts) check CSVs, the [acquisition share calculator](../src/lib/economics.ts), cited sources and archive boundaries. The [manual publication workflow](../.github/workflows/pages.yml) repeats the offline audit and site checks before deployment. Source verification is separate so a network outage cannot mutate a release.
+[derive.py](derive.py) converts the checked tables into [series.json](series.json). The [bilingual registry](../src/content/datasets.ts) and [decision studies](../src/content/agency.ts) use that file for charts, tables and downloads. [Site tests](../src/lib/research.test.ts) check CSVs, the [acquisition share calculator](../src/lib/economics.ts), cited sources and archive boundaries. The [manual publication workflow](../.github/workflows/pages.yml) repeats the offline audit and site checks before deployment. Source verification is separate so a network outage cannot mutate a release.
 
 ## Corrections and exclusions
 

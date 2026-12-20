@@ -52,6 +52,20 @@ def verify(online):
     run("work", "-m", "unittest", "-v", "test_wdi", "test_metr", "test_nvidia",
         CHECK_METR_SOURCE=str(int(online)), CHECK_NVIDIA_SOURCE=str(int(online)))
     run("cost", "-m", "unittest", "-v", "test_o3", CHECK_O3_SOURCE=str(int(online)))
+    run(".", "-m", "unittest", "-v", "consumption.test_wdi", "test_surveys",
+        CHECK_CONSUMPTION=str(int(online)), CHECK_SURVEYS=str(int(online)))
+    run(".", "-m", "unittest", "-v", "agency.test_spread", "agency.test_edition",
+        "agency.test_estimands", CHECK_SPREAD=str(int(online)))
+    for name in ("grace", "xpt"):
+        run(name, "-m", "unittest", "-v", "test_" + name,
+            **{"CHECK_" + name.upper() + "_SOURCE": str(int(online))})
+    run("brazil", "-m", "unittest", "-v", "test_brazil", CHECK_BRAZIL_SOURCE=str(int(online)))
+    for name in ("ccia", "salvi"):
+        run(name, "verify.py", *(["--download"] if online else []))
+    for name in ("status", "peer-ai"):
+        run(name, "test_method.py", "-v")
+        if online:
+            run(name, "reproduce.py")
     run("spotify", "reproduce.py")
     for name in ("spotify", "netflix"):
         run(name, "test_method.py", "-v")

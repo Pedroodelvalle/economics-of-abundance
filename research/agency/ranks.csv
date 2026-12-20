@@ -1,0 +1,6 @@
+source,item,n,q1_left,q1_right,q2_left,q2_right,q3_left,q3_right
+xpt,superforecasters,88,0.01,0.01,0.25,0.5,1.0053,1.41
+xpt,ai_domain_experts,29,0.24,0.24,3,3,12,12
+grace,advances,1321,1,1,5,5,20,20
+grace,inability_to_control,661,1,1,10,10,30,30
+grace,advances_100_years,655,0.1,0.1,5,5,20,20

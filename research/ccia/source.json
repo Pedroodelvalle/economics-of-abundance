@@ -1,0 +1,26 @@
+{
+  "survey": "CCIA-MC-shopping-202609",
+  "title": "Generative Artificial Intelligence: Survey of Product Impact in the Connected Economy",
+  "report": "2026 SPICE Report",
+  "publisher": "CCIA Research Center",
+  "author": "Trevor Wagener",
+  "fieldwork": "Morning Consult",
+  "country": "US",
+  "field_start": "2026-09-17",
+  "field_end": "2026-09-20",
+  "base": "Adults in the United States, ages 18 and older",
+  "n": 2252,
+  "mode": "Online survey",
+  "weighting": "Demographic post-stratification",
+  "release": "2026-11",
+  "reported_full_sample_margin_of_error_pp": 2,
+  "report_url": "https://ccianet.org/research/reports/generative-artificial-intelligence-survey-of-product-impact-in-the-connected-economy/",
+  "source_url": "https://ccianet.org/wp-content/uploads/securepdfs/2026/11/2026-SPICE-Report_Final.pdf",
+  "sha256": "b1dffe096260a0c0edf0621cb534dca8858421af547b364f72e7fc99730b38b7",
+  "method_page": 65,
+  "items": [
+    {"file": "experience.csv", "page": 52, "figure": 41, "description_page": 51, "format": "first applicable response"},
+    {"file": "comfort.csv", "page": 55, "figure": 45, "description_page": 54, "format": "comfort for each scenario"},
+    {"file": "attitudes.csv", "page": 56, "figure": 46, "description_page": 55, "format": "agreement with each statement"}
+  ]
+}

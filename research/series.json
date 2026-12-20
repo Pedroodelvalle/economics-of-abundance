@@ -48,6 +48,141 @@
     {"year": "1990", "services": 71.5, "industry": 25.7, "agriculture": 2.8},
     {"year": "1998", "services": 74.0, "industry": 23.4, "agriculture": 2.6}
   ],
+  "consumption": [
+    {"year": "1970", "households": 58.8219009604528, "government": 15.8265546416709},
+    {"year": "1971", "households": 58.897614275039, "government": 16.2382171788435},
+    {"year": "1972", "households": 58.60496973165, "government": 16.1895953657251},
+    {"year": "1973", "households": 57.584904982633, "government": 15.7582346955443},
+    {"year": "1974", "households": 57.025019222652, "government": 16.0653226708149},
+    {"year": "1975", "households": 58.0595918037284, "government": 17.113125427882},
+    {"year": "1976", "households": 57.8042152811788, "government": 16.8163311682589},
+    {"year": "1977", "households": 57.9132274198113, "government": 16.6496122247269},
+    {"year": "1978", "households": 57.6278908720065, "government": 16.6384611560715},
+    {"year": "1979", "households": 57.5688430056476, "government": 16.5127367989847},
+    {"year": "1980", "households": 57.7118052941903, "government": 16.7334044487353},
+    {"year": "1981", "households": 57.4278833255176, "government": 16.6767219100241},
+    {"year": "1982", "households": 58.6128163864296, "government": 17.1411126884991},
+    {"year": "1983", "households": 59.2997995134671, "government": 17.1113999538983},
+    {"year": "1984", "households": 58.8400499985436, "government": 16.63771006683},
+    {"year": "1985", "households": 59.1753114788868, "government": 16.6888487975103},
+    {"year": "1986", "households": 59.359694597839, "government": 16.9516184819706},
+    {"year": "1987", "households": 59.0702560375874, "government": 17.0030434937404},
+    {"year": "1988", "households": 58.7563601687556, "government": 16.6391317678095},
+    {"year": "1989", "households": 58.4197913235073, "government": 16.5857943350555},
+    {"year": "1990", "households": 58.5771641111503, "government": 16.8227065149535},
+    {"year": "1991", "households": 58.6737481735941, "government": 16.9556010273104},
+    {"year": "1992", "households": 58.8902151797381, "government": 17.0518725305656},
+    {"year": "1993", "households": 59.3047178936025, "government": 16.9619789232253},
+    {"year": "1994", "households": 59.2927820979347, "government": 16.6410005010656},
+    {"year": "1995", "households": 58.6760233154283, "government": 16.5411222237209},
+    {"year": "1996", "households": 58.9016648459775, "government": 16.3517139063748},
+    {"year": "1997", "households": 59.1052513908563, "government": 16.0986962824217},
+    {"year": "1998", "households": 59.5007726870652, "government": 16.1456312726755},
+    {"year": "1999", "households": 60.0193833422265, "government": 16.2518321442717},
+    {"year": "2000", "households": 59.9074421173625, "government": 16.0281244516219},
+    {"year": "2001", "households": 60.402569320799, "government": 16.4026806162013},
+    {"year": "2002", "households": 60.4361579347847, "government": 16.824457592535},
+    {"year": "2003", "households": 60.1369606316122, "government": 17.0933779983918},
+    {"year": "2004", "households": 59.3983574471681, "government": 16.9419594373552},
+    {"year": "2005", "households": 59.0105342155401, "government": 16.7957558403414},
+    {"year": "2006", "households": 58.2309817122195, "government": 16.6314952371232},
+    {"year": "2007", "households": 57.6072709714619, "government": 16.5509246878807},
+    {"year": "2008", "households": 57.1710098797069, "government": 16.9111971436888},
+    {"year": "2009", "households": 57.9893818326379, "government": 18.0389926022712},
+    {"year": "2010", "households": 57.002500643484, "government": 17.5085032705518},
+    {"year": "2011", "households": 56.5137803811991, "government": 17.3373303656183},
+    {"year": "2012", "households": 56.4472399876085, "government": 17.1407755713814},
+    {"year": "2013", "households": 56.4077578991714, "government": 17.0642865427799},
+    {"year": "2014", "households": 56.4314747816554, "government": 16.898241808359},
+    {"year": "2015", "households": 56.8264314755628, "government": 16.7077420789776},
+    {"year": "2016", "households": 57.1654667479824, "government": 16.694074642055},
+    {"year": "2017", "households": 56.8482098545142, "government": 16.5301458566271},
+    {"year": "2018", "households": 56.3832857126263, "government": 16.548071282146},
+    {"year": "2019", "households": 56.3171478818464, "government": 16.6774592703291},
+    {"year": "2020", "households": 55.3521312929372, "government": 17.8407417910277},
+    {"year": "2021", "households": 54.9510858023549, "government": 17.035078738157},
+    {"year": "2022", "households": 55.270012350433, "government": 16.49559982278},
+    {"year": "2023", "households": 56.2832473195372, "government": 16.6070443813822},
+    {"year": "2024", "households": 56.6434961928054, "government": 16.6765152542934}
+  ],
+  "brazil": [
+    {"option": "Never", "n": 2273, "share": 32}
+  ],
+  "books": [
+    {"outcome": "promoted", "effect": 34.4, "low": 25.4, "high": 43.3},
+    {"outcome": "keep_pre", "effect": 7.4, "low": -1.8, "high": 16.5}
+  ],
+  "chats": [
+    {"arm": "SP", "n": 402, "promoted": 22.4, "keep": 33.1},
+    {"arm": "CP", "n": 403, "promoted": 26.8, "keep": 30.3},
+    {"arm": "CPer", "n": 404, "promoted": 61.2, "keep": 37.6}
+  ],
+  "comfort": [
+    {"stage": "research_recommend", "n": 2252, "share": 56},
+    {"stage": "assemble_cart", "n": 2252, "share": 48},
+    {"stage": "order_after_approval", "n": 2252, "share": 46},
+    {"stage": "order_within_limits", "n": 2252, "share": 39}
+  ],
+  "experience": [
+    {"response": "aware_but_no_use", "share": 28},
+    {"response": "unaware", "share": 18},
+    {"response": "search_compare_track_or_build_cart_without_purchase", "share": 17},
+    {"response": "automatic_purchase_under_predefined_rules", "share": 13},
+    {"response": "purchase_after_specific_approval", "share": 11},
+    {"response": "unsure", "share": 14}
+  ],
+  "attitudes": [
+    {"statement": "ai_recommendations_trusted_at_least_as_much_as_friends_or_family", "share": 48},
+    {"statement": "prefer_multi_retailer_recommendations_to_single_retailer", "share": 51},
+    {"statement": "find_previously_unknown_products_or_brands", "share": 51},
+    {"statement": "easier_to_compare_prices_and_find_deals", "share": 56},
+    {"statement": "more_likely_to_use_if_memory_is_under_user_control", "share": 55}
+  ],
+  "gifts": [
+    {"study": "1", "n": 209, "close": 5.91, "acquaintance": 6.57},
+    {"study": "2", "n": 269, "close": 6.26, "acquaintance": 6.5},
+    {"study": "3", "n": 280, "close": 5.95, "acquaintance": 6.22},
+    {"study": "4", "n": 256, "close": 6.14, "acquaintance": 6.9},
+    {"study": "5", "n": 279, "close": 4.55, "acquaintance": 5.26}
+  ],
+  "ties": [
+    {"place": "United States", "family": 49, "community": 20},
+    {"place": "Canada", "family": 42, "community": 19},
+    {"place": "Belgium", "family": 37, "community": 18},
+    {"place": "France", "family": 32, "community": 12},
+    {"place": "Germany", "family": 32, "community": 13},
+    {"place": "Greece", "family": 54, "community": 16},
+    {"place": "Italy", "family": 43, "community": 19},
+    {"place": "Netherlands", "family": 38, "community": 25},
+    {"place": "Spain", "family": 36, "community": 13},
+    {"place": "Sweden", "family": 45, "community": 24},
+    {"place": "United Kingdom", "family": 46, "community": 24},
+    {"place": "Australia", "family": 56, "community": 28},
+    {"place": "Japan", "family": 26, "community": 8},
+    {"place": "New Zealand", "family": 55, "community": 25},
+    {"place": "Singapore", "family": 29, "community": 9},
+    {"place": "South Korea", "family": 16, "community": 3},
+    {"place": "Taiwan", "family": 15, "community": 6}
+  ],
+  "status": [
+    {"arm": "gold", "yes": 37, "reached": 271, "assigned": 420, "share": 13.653},
+    {"arm": "standard", "yes": 59, "reached": 281, "assigned": 420, "share": 20.996},
+    {"arm": "merit", "yes": 65, "reached": 283, "assigned": 420, "share": 22.968},
+    {"arm": "platinum_pooled", "yes": 124, "reached": 564, "assigned": 840, "share": 21.986}
+  ],
+  "peers": [
+    {"experiment": "7", "n20": 93, "n80": 93, "bid20": 17.9785, "bid80": 26.0212, "change": 8.0427, "lo": 2.9689, "hi": 13.1164},
+    {"experiment": "8", "n20": 207, "n80": 203, "bid20": 19.6206, "bid80": 25.5811, "change": 5.9605, "lo": 2.3531, "hi": 9.5679}
+  ],
+  "xpt": [
+    {"group": "superforecasters", "year": 2022, "end": 2100, "n": 88, "median": 0.375, "q1": 0.01, "q3": 1.106475},
+    {"group": "ai_domain_experts", "year": 2022, "end": 2100, "n": 29, "median": 3.0, "q1": 0.24, "q3": 12.0}
+  ],
+  "grace": [
+    {"item": "advances", "year": 2023, "horizon": "unspecified", "n": 1321, "median": 5.0, "q1": 1.0, "q3": 20.0},
+    {"item": "inability_to_control", "year": 2023, "horizon": "unspecified", "n": 661, "median": 10.0, "q1": 1.0, "q3": 30.0},
+    {"item": "advances_100_years", "year": 2023, "horizon": "next_100_years", "n": 655, "median": 5.0, "q1": 0.1, "q3": 20.0}
+  ],
   "metr": [
     {"rule": "arm-mean", "tasks": 246, "estimate": 18.84, "low": 1.3, "high": 39.41},
     {"rule": "zero", "tasks": 246, "estimate": 18.22, "low": 0.66, "high": 38.85},

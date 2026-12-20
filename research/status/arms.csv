@@ -1,0 +1,7 @@
+experiment,arm,assigned,reached,yes,yes_pct
+1,gold,420,271,37,13.653
+1,standard,420,281,59,20.996
+1,merit,420,283,65,22.968
+2,no_news,90,51,11,21.569
+2,news,90,42,17,40.476
+1,platinum_pooled,840,564,124,21.986

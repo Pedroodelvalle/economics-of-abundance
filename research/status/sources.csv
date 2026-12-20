@@ -1,0 +1,7 @@
+file,url,sha256,locator,checked_utc
+Experiment1.dta,https://dataverse.harvard.edu/api/access/datafile/3088127,aeb57e79070bc77814160bb47845651b996b415639711908e78f23bac1b1e002,Gold benefit vs Platinum offers,2026-12-20
+Experiment2.dta,https://dataverse.harvard.edu/api/access/datafile/3088123,fbc0fbbf29b215a6e0deb0ca42b3934283a38253720a51ef140359caa3195bc8,Diamond interest,2026-12-20
+Figures.do,https://dataverse.harvard.edu/api/access/datafile/3088128,55882cd935260ba99ae81bafc702569b3fe4d3ebb808945341d5be0f3a509181,Figures 2 and 4,2026-12-20
+Main tables.do,https://dataverse.harvard.edu/api/access/datafile/3088129,18f833ae1e32fab9975832a6a6ee782999640731c1f040eca7493fb91c9a189b,Tables 1 and 3,2026-12-20
+Permutation tests.do,https://dataverse.harvard.edu/api/access/datafile/3088125,828205a08f0757d9b90e56ea4b8d8b85931414bae399e39541aca09774f720db,Tables 1 and 3,2026-12-20
+status.pdf,https://home.uchicago.edu/~bursztyn/Status_Goods.pdf,3981bfbb2dd2b2b8d372ad87a7e6296d612208170586efccf9efbbb729de4df1,pp. 1569–1574 and 1582–1585. Figures II and IV. Tables I and III.,2026-12-20

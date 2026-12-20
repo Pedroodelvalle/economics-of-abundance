@@ -1,0 +1,7 @@
+survey,country,field_start,field_end,n,figure,row,first_applicable_response,weighted_pct
+CCIA-MC-shopping-202609,US,2026-09-17,2026-09-20,2252,41,1,aware_but_no_use,28
+CCIA-MC-shopping-202609,US,2026-09-17,2026-09-20,2252,41,2,unaware,18
+CCIA-MC-shopping-202609,US,2026-09-17,2026-09-20,2252,41,3,search_compare_track_or_build_cart_without_purchase,17
+CCIA-MC-shopping-202609,US,2026-09-17,2026-09-20,2252,41,4,automatic_purchase_under_predefined_rules,13
+CCIA-MC-shopping-202609,US,2026-09-17,2026-09-20,2252,41,5,purchase_after_specific_approval,11
+CCIA-MC-shopping-202609,US,2026-09-17,2026-09-20,2252,41,6,unsure,14

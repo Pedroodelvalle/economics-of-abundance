@@ -16,6 +16,8 @@ The [Netflix reports](research/netflix/) reveal how viewing hours split across p
 
 ## Agents
 
+See the [evidence on human choice](research/agency/), the [proposed field test](research/agency/protocol.md) and the [boundaries of the thesis](research/agency/README.md#when-the-thesis-stops-applying). The proposed test distinguishes agreement, permission, repeat use and the ability to override the agent.
+
 **Can AI agents bypass human recommendations?** Randomly assign consenting shoppers to manual comparison or delegated selection by an agent. Within each group, randomly include or omit a trusted recommendation. Estimate whether delegation changes the recommendation’s effect on purchases. Compare repeat purchases and returns for routine goods and expressive goods separately. If the recommendation adds little even for expressive products, the human channel may be less durable than expected.
 
 [ACES](research/aces/) isolates the effect of a store badge in a simulation. [ABXLab](research/abxlab/) compares people and agents facing the same product pairs, pooling several kinds of selling cues. In a [retail field experiment](research/presale/) shoppers decided for themselves after receiving help. None answers whether shoppers would let an agent spend their money or whether they would accept its choice.

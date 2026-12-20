@@ -1,0 +1,4 @@
+item,field,survey_year,horizon,n,lt_5,eq_5,gt_5_lt_10,eq_10,gt_10,median_pct
+advances,extinction_basic_clean,2023,unspecified,1321,518,178,3,186,436,5
+inability_to_control,extinction_controlproblem_clean,2023,unspecified,661,225,93,3,96,244,10
+advances_100_years,extinction_100years_clean,2023,next_100_years,655,293,86,6,88,182,5

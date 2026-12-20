@@ -1,0 +1,5 @@
+survey,country,field_start,field_end,n,figure,row,stage,review_and_order,very_comfortable_pct,somewhat_comfortable_pct,somewhat_uncomfortable_pct,very_uncomfortable_pct,unsure_pct,comfortable_published_pct
+CCIA-MC-shopping-202609,US,2026-09-17,2026-09-20,2252,45,1,research_recommend,human_decides_and_orders,28,28,12,18,14,56
+CCIA-MC-shopping-202609,US,2026-09-17,2026-09-20,2252,45,2,assemble_cart,human_reviews_and_orders,23,25,14,24,14,48
+CCIA-MC-shopping-202609,US,2026-09-17,2026-09-20,2252,45,3,order_after_approval,human_approves_each_order_ai_places_it,20,26,15,25,14,46
+CCIA-MC-shopping-202609,US,2026-09-17,2026-09-20,2252,45,4,order_within_limits,human_sets_rules_ai_orders_without_per_order_approval,17,21,16,32,14,39
