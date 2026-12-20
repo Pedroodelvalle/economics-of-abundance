@@ -273,6 +273,13 @@ export const sources = {
     ),
     url: "https://about.netflix.com/en/news/what-we-watched-the-second-half-of-2023",
   },
+  netflixEarlier: {
+    title: term(
+      "Netflix, viewing report for January–June 2025",
+      "Netflix, audiência de janeiro a junho de 2025",
+    ),
+    url: "https://about.netflix.com/en/news/what-we-watched-the-first-half-of-2025",
+  },
   netflixLast: {
     title: term(
       "Netflix, viewing report for January–June 2026",

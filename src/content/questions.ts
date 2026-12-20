@@ -30,12 +30,12 @@ export const questions = [
       "Com mais opções, a atenção se concentra em poucos sucessos?",
     ),
     answer: term(
-      "It depends on who counts as a hit. The 100 most watched entries on Netflix kept about the same share. The top 1% gained ground, but that group also got bigger.",
-      "Depende de onde a gente corta a lista. Na Netflix, os 100 mais vistos ficaram com quase a mesma fatia da audiência. Se a gente olha pro 1% mais visto, a fatia cresceu. Só que agora cabem mais títulos nesse grupo.",
+      "Netflix’s biggest hits held roughly steady. The top 1% gained share. Part of the explanation is easy to miss. As the catalogue grew, more titles fit inside that 1%.",
+      "Na Netflix, a fatia dos 100 mais vistos quase não mudou. A do 1% mais visto cresceu. Parece estranho até você perceber que, com um catálogo maior, cabem mais títulos nesse 1%.",
     ),
     evidence: term(
-      "Compare the first halves of 2025 and 2026. The top 100 took 19.00% and 19.07% of named viewing hours. The top 1% went from 24.50% to 25.23%. It took 162 entries to reach that cutoff the first year and 174 the next. One producer could own many of them.",
-      "Do primeiro semestre de 2025 pro de 2026, a fatia dos 100 mais vistos passou de 19,00% pra 19,07% das horas assistidas. Já a do 1% mais visto passou de 24,50% pra 25,23%. A lista cresceu de 162 pra 174 títulos. Vários deles podem ser da mesma produtora.",
+      "Between the first halves of 2025 and 2026 the top 100 went from 19.00% to 19.07% of named viewing hours. The top 1% went from 24.50% to 25.23% as the group grew from 162 to 174 entries. When we counted the first 162 both times, the share fell to 24.35%.",
+      "Do primeiro semestre de 2025 pro de 2026, os 100 mais vistos passaram de 19,00% pra 19,07% das horas assistidas. Já a fatia do 1% mais visto subiu de 24,50% pra 25,23%. Essa lista passou de 162 pra 174 títulos. Quando a gente conta só os 162 primeiros nos dois períodos, a fatia cai pra 24,35%.",
     ),
     prediction: term(
       "We expect the top 100 to stay below 20% of named Netflix viewing hours in the first half of 2027. We know much less about the people behind those titles.",

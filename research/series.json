@@ -251,12 +251,12 @@
     {"year": "2025", "annualHours": 211, "quarterly": [678, 696, 713, 751], "mean": 709.5, "monthly": 24.8}
   ],
   "netflix": [
-    {"period": "2023H2", "entries": 15994, "namedHours": 90023100000, "topHours": 16959400000, "top": 18.84, "percentileCount": 160, "percentileHours": 21769400000, "percentile": 24.18},
-    {"period": "2024H1", "entries": 16161, "namedHours": 94003500000, "topHours": 17102700000, "top": 18.19, "percentileCount": 162, "percentileHours": 22213100000, "percentile": 23.63},
-    {"period": "2024H2", "entries": 15563, "namedHours": 94115100000, "topHours": 17592500000, "top": 18.69, "percentileCount": 156, "percentileHours": 22315500000, "percentile": 23.71},
-    {"period": "2025H1", "entries": 16182, "namedHours": 95186500000, "topHours": 18087100000, "top": 19.0, "percentileCount": 162, "percentileHours": 23325100000, "percentile": 24.5},
-    {"period": "2025H2", "entries": 16468, "namedHours": 95450600000, "topHours": 19450100000, "top": 20.38, "percentileCount": 165, "percentileHours": 24607200000, "percentile": 25.78},
-    {"period": "2026H1", "entries": 17370, "namedHours": 96804600000, "topHours": 18463500000, "top": 19.07, "percentileCount": 174, "percentileHours": 24422200000, "percentile": 25.23}
+    {"period": "2023H2", "entries": 15994, "namedHours": 90023100000, "topHours": 16959400000, "top": 18.84, "percentileCount": 160, "percentileHours": 21769400000, "percentile": 24.18, "hours162": 21911600000, "share162": 24.34, "hours174": 22744800000, "share174": 25.27},
+    {"period": "2024H1", "entries": 16161, "namedHours": 94003500000, "topHours": 17102700000, "top": 18.19, "percentileCount": 162, "percentileHours": 22213100000, "percentile": 23.63, "hours162": 22213100000, "share162": 23.63, "hours174": 23082000000, "share174": 24.55},
+    {"period": "2024H2", "entries": 15563, "namedHours": 94115100000, "topHours": 17592500000, "top": 18.69, "percentileCount": 156, "percentileHours": 22315500000, "percentile": 23.71, "hours162": 22767400000, "share162": 24.19, "hours174": 23648700000, "share174": 25.13},
+    {"period": "2025H1", "entries": 16182, "namedHours": 95186500000, "topHours": 18087100000, "top": 19.0, "percentileCount": 162, "percentileHours": 23325100000, "percentile": 24.5, "hours162": 23325100000, "share162": 24.5, "hours174": 24222200000, "share174": 25.45},
+    {"period": "2025H2", "entries": 16468, "namedHours": 95450600000, "topHours": 19450100000, "top": 20.38, "percentileCount": 165, "percentileHours": 24607200000, "percentile": 25.78, "hours162": 24398100000, "share162": 25.56, "hours174": 25221500000, "share174": 26.42},
+    {"period": "2026H1", "entries": 17370, "namedHours": 96804600000, "topHours": 18463500000, "top": 19.07, "percentileCount": 174, "percentileHours": 24422200000, "percentile": 25.23, "hours162": 23569600000, "share162": 24.35, "hours174": 24422200000, "share174": 25.23}
   ],
   "aces": [
     {"model": "Claude Sonnet 4", "sample": 3756, "beta": 1.06, "se": 0.077, "baseline": 10, "probability": 24.3},

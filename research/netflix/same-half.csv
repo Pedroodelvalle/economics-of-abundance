@@ -1,0 +1,7 @@
+earlier,later,denominator,k_earlier,k_later,top_one_percent_pp,fixed_earlier_k_pp,width_at_later_date_pp,fixed_later_k_pp,width_at_earlier_date_pp,fixed_100_pp
+2023H2,2024H2,named,160,156,-0.471,-0.150,-0.321,-0.150,-0.322,-0.146
+2024H1,2025H1,named,162,162,0.875,0.875,0.000,0.875,0.000,0.808
+2024H2,2025H2,named,156,165,2.069,1.401,0.669,1.352,0.717,1.685
+2025H1,2026H1,named,162,174,0.724,-0.157,0.881,-0.219,0.942,0.071
+2024H2,2025H2,named_plus_other,156,165,2.012,1.348,0.663,1.299,0.713,1.639
+2025H1,2026H1,named_plus_other,162,174,0.671,-0.202,0.873,-0.265,0.936,0.035

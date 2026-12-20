@@ -300,7 +300,7 @@ export const datasets: Dataset[] = [
     ),
     description: term(
       "The top 100 entries took 19.00% of listed hours in the first half of 2025, rose to 20.38% in the second half and returned to 19.07% in early 2026.",
-      "Os 100 títulos mais vistos responderam por 19,00% das horas assistidas entre os títulos listados no primeiro semestre de 2025. A fatia subiu para 20,38% no segundo semestre e voltou a 19,07% no início de 2026.",
+      "No primeiro semestre de 2025, os 100 mais vistos ficaram com 19,00% das horas assistidas na Netflix. A fatia subiu pra 20,38% no semestre seguinte e voltou a 19,07% no início de 2026. Só entram na conta os títulos que a Netflix identifica pelo nome.",
     ),
     period: term("H2 2023 – H1 2026", "2º sem. 2023 – 1º sem. 2026"),
     type: "line",
@@ -318,13 +318,13 @@ export const datasets: Dataset[] = [
       label: semester(r.period),
       values: [r.top, r.percentile],
     })),
-    sources: ["netflixFirst", "netflixLast"],
+    sources: ["netflixFirst", "netflixEarlier", "netflixLast"],
     method: term(
       "We ranked individual rows in Netflix’s six global reports by hours watched, combining films and shows. Each half-year we divided the hours of the top 100 and the top 1% by all listed hours. We rounded the number of entries in the top 1% up.",
       "Em cada um dos seis relatórios mundiais, juntamos filmes e séries e colocamos os títulos em ordem de horas assistidas. Dividimos as horas dos 100 primeiros pelo total de horas com título identificado. Repetimos a conta com o 1% mais visto, arredondando para cima o número de títulos que entra nesse grupo.",
     ),
     calculation: {
-      title: term("Check the two shares", "Como chegamos às duas fatias"),
+      title: term("Check the calculations", "Conferir as contas"),
       index: halfYear,
       periods: facts.netflix.map((d) => d.period),
       rows: [
@@ -348,10 +348,18 @@ export const datasets: Dataset[] = [
           label: term("Top 1% hours", "Horas do grupo de 1%"),
           values: facts.netflix.map((d) => d.percentileHours),
         },
+        {
+          label: term("Top 162 hours", "Horas dos 162 mais vistos"),
+          values: facts.netflix.map((d) => d.hours162),
+        },
+        {
+          label: term("Top 174 hours", "Horas dos 174 mais vistos"),
+          values: facts.netflix.map((d) => d.hours174),
+        },
       ],
       note: term(
-        "In H1 2026 the top 1% consisted of 174 entries. The top 100 belong to both groups. Adding the two shares would count their hours twice.",
-        "No primeiro semestre de 2026, o grupo de 1% tinha 174 títulos. Os 100 mais vistos já estão nesse grupo. Se a gente somasse as duas fatias, contaria as mesmas horas duas vezes.",
+        "Divide each group’s hours by all named hours in its column. The lists overlap. Adding their shares would count some titles more than once.",
+        "Divida as horas de cada grupo pelo total de horas com título identificado na mesma coluna. As listas se sobrepõem. Somar as fatias contaria alguns títulos mais de uma vez.",
       ),
     },
     limitations: term(

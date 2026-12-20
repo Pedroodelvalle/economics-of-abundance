@@ -121,6 +121,13 @@
 .notes section > div {
   min-width: 0;
 }
+.viewing-table :is(th, td) {
+  padding-inline: clamp(5px, 1.25vw, 15px);
+}
+.viewing-table tbody tr:last-child {
+  color: var(--green);
+  font-weight: 550;
+}
 .calculation {
   margin-top: 20px;
   border-left: 2px solid var(--rule);

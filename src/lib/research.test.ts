@@ -404,6 +404,7 @@ test("Both editions of each answer quote the reviewed observations", () => {
       ...[first, next].map((row) => `${row.percentile.toFixed(2)}%`),
       String(first.percentileCount),
       String(next.percentileCount),
+      `${next.share162.toFixed(2)}%`,
     ],
     agents: [
       customers.n.toLocaleString("en-US"),

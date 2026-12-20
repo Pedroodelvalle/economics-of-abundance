@@ -82,8 +82,14 @@ def concentration(row):
     pct, pct1 = percent(top, hours), percent(one, hours)
     expect(pct == float(row["top100_pct"]) and pct1 == float(row["top1pct_pct"]),
            "Reported hours do not match Netflix percentages")
+    ranks = {rank: int(row[f"top{rank}_hours"]) for rank in (156, 160, 162, 165, 174)}
+    cuts = [top, *ranks.values(), hours]
+    expect(k in ranks and ranks[k] == one and all(x < y for x, y in zip(cuts, cuts[1:])),
+           "Invalid Netflix fixed ranks or percentile total")
     return dict(period=row["period"], entries=names, namedHours=hours, topHours=top, top=pct,
-                percentileCount=k, percentileHours=one, percentile=pct1)
+                percentileCount=k, percentileHours=one, percentile=pct1,
+                hours162=ranks[162], share162=percent(ranks[162], hours),
+                hours174=ranks[174], share174=percent(ranks[174], hours))
 
 
 def duration():

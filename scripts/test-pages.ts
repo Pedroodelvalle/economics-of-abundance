@@ -428,6 +428,28 @@ async function check() {
             }
             await accessibility(page);
             if (p.endsWith("/data/netflix-attention")) {
+              const comparison = page.locator("#same-size");
+              await comparison.scrollIntoViewIfNeeded();
+              const percentages = [
+                "19.00%",
+                "19.07%",
+                "24.50%",
+                "24.35%",
+                "25.45%",
+                "25.23%",
+                "24.50%",
+                "25.23%",
+              ];
+              assert.deepEqual(
+                await comparison.locator("td").allTextContents(),
+                percentages.map((n) => (lang === "pt" ? n.replace(".", ",") : n)),
+              );
+              assert(
+                await comparison
+                  .locator(".viewing-table")
+                  .evaluate((el) => el.scrollWidth <= el.clientWidth + 1),
+              );
+              await snap(page, `same-size-${lang}`);
               await page.locator(".calculation").scrollIntoViewIfNeeded();
               await snap(page, `sources-${lang}`);
             }

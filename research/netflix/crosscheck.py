@@ -11,6 +11,8 @@ from urllib.request import urlopen
 
 from openpyxl import load_workbook
 
+from same_half import OTHER
+
 HERE = Path(__file__).resolve().parent
 
 
@@ -76,6 +78,13 @@ def verify(directory=None):
         check(total, int(row["named_hours"]), period)
         k = next(i for i in range(1, n) if i * 100 >= n)
         check(k, int(row["top1pct_rows"]), period)
+        # Every one-percent rank observed in the six reports, held fixed in turn.
+        for limit in {int(x["top1pct_rows"]) for x in observations}:
+            subtotal, = db.execute(
+                "SELECT SUM(hours) FROM (SELECT hours FROM viewing ORDER BY hours DESC LIMIT ?)",
+                (limit,)
+            ).fetchone()
+            check(subtotal, int(row[f"top{limit}_hours"]), f"{period} at {limit}")
         for prefix, limit, last, first in (
             ("top100", 100, "100", "101"), ("top1pct", k, "k", "k_plus_one")
         ):
@@ -91,11 +100,8 @@ def verify(directory=None):
             check(subtotal, int(row[prefix + "_hours"]), period)
             check(share(subtotal, total), row[prefix + "_pct"], period)
     db.close()
-    check(other_hours, {
-        "2024H2": 581200000, "2025H1": 662600000,
-        "2025H2": 757200000, "2026H1": 859900000,
-    }, "grouped rows including backfills")
-    print("All six reports agree with aggregates.csv.")
+    check(other_hours, OTHER, "grouped rows including backfills")
+    print("All six reports and fixed cutoffs agree with aggregates.csv.")
     print("Sensitivity with Other in denominator only")
     for row in observations:
         period = row["period"]

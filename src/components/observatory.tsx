@@ -10,6 +10,7 @@ import { newIssue } from "@/lib/site";
 import { Chart, Horizontal } from "./chart";
 import { IconAction } from "./icon-action";
 import { PageHeading, SectionLabel, SiteLink, TextLink, useLocale } from "./ui";
+import { ViewingComparison } from "./viewing-comparison";
 
 const name = term("Data", "Dados");
 export function ObservatoryFeature() {
@@ -39,7 +40,7 @@ export function ObservatoryFeature() {
         <Horizontal data={data} />
       </figure>
       <TextLink href={publications.agency.path}>
-        {term("Read the note", "Ler o artigo")[lang]}
+        {term("Read the note", "Quem decide o que a gente compra?")[lang]}
       </TextLink>
     </section>
   );
@@ -234,6 +235,7 @@ export function Indicator({ data }: { data: Dataset }) {
       </header>
       <Chart data={data} key={`chart-${data.slug}`} context="indicator" />
       <div className="notes" key={`notes-${data.slug}`} ref={revealReading}>
+        {data.slug === "netflix-attention" && <ViewingComparison />}
         <section>
           <h2>{term("Methodology", "Como chegamos ao resultado")[locale]}</h2>
           <div>

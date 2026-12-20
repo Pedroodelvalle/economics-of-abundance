@@ -2,6 +2,30 @@
 
 The 100 largest individual entries accounted for 19.07% of the watch hours in individually listed entries in the first half of 2026. One year earlier, the share was 19.00%. The intervening half-year was higher at 20.38%. A larger number of listed entries does not move in lockstep with the top 100 share in this short series.
 
+## What if the list stayed the same size?
+
+Compare [January–June 2025](https://about.netflix.com/en/news/what-we-watched-the-first-half-of-2025) with [January–June 2026](https://about.netflix.com/en/news/what-we-watched-the-first-half-of-2026). The number of named entries increased from 16,182 to 17,370. The smallest group covering 1% grew from 162 to 174. We can hold the number of positions fixed at either endpoint and rank the entries again within each half-year.
+
+| Ranked by hours | H1 2025 | H1 2026 | Change in percentage points |
+|---|---:|---:|---:|
+| First 100 | 19.00% | 19.07% | +0.071 |
+| First 162 | 24.50% | 24.35% | −0.157 |
+| First 174 | 25.45% | 25.23% | −0.219 |
+| Top 1% at each date | 24.50% | 25.23% | +0.724 |
+
+The moving group gained share. Neither fixed group of comparable size did. The top 100 edged up. At rank 162 the **hours** rose from 23,325,100,000 to 23,569,600,000 while their **share** fell. We are holding the size of the list fixed. Its members may change completely. A larger share for the top percentile remains a valid description of a different question.
+
+To separate the two changes, write S(t,k) for 100 times the hours of the first k entries divided by named hours at date t. For dates A and B with percentile ranks a and b, we use the exact identity
+
+```text
+S(B,b) − S(A,a) = [S(B,a) − S(A,a)] + [S(B,b) − S(B,a)]
+                = [S(B,b) − S(A,b)] + [S(A,b) − S(A,a)].
+```
+
+Holding the earlier size fixed gives −0.157 points. Adding ranks 163–174 in the later report adds 0.881 points. Using the later size instead gives −0.219 and +0.942 points. Each term uses the original integer hours with exact fractions. Changes are rounded separately to three decimals for audit, so differences of displayed percentages and sums of displayed components can disagree. These are accounting identities. They cannot say what would have happened had Netflix released fewer titles.
+
+We chose this check after seeing the reported shares. To show sensitivity we calculated every distinct one-percent cutoff from the six reports (156, 160, 162, 165, 174) in every workbook. [All four year-over-year comparisons](same-half.csv) use both endpoint sizes. Only the last comparison changes direction at both fixed sizes. The same reversal remains in that period when grouped hours are included in the denominator. The smaller fixed group of 100 remains the [original forecast measure](../forecasts/). Neither the observation window for a new release nor the identity of its producer is held constant.
+
 ## What this comparison can tell us
 
 This is a descriptive global series for one streaming service. It measures watch hours allocated to published entries. We cannot observe the number of distinct viewers, creators or eligible unlisted titles, how much time each viewer spent, or what they saw recommended. A film, season, special or episode can be a separate line. One producer or franchise may occupy many lines. Different works can also share a title. No deduplication by text is appropriate for this measure.
@@ -45,10 +69,12 @@ python3 reproduce.py
 
 The first command tests rounding, ties, row counts, invalid inputs and published aggregate ratios. It also compares the original releases’ headline totals with the sums, allowing for the stated precision and grouped hours. The second downloads all six workbooks in memory, rejects any changed digest, validates the worksheets and recomputes every field. To use a local set of the six unmodified files, save them as 2023H2.xlsx through 2026H1.xlsx and pass `--directory /path/to/files`. The optional `--print-csv` flag writes candidate results to standard output.
 
-An independent implementation in [crosscheck.py](crosscheck.py) was also run using openpyxl 3.1.5 and SQLite. It identifies named entries through numeric Views, ranks by Hours Viewed using SQL, verifies both cutoff pairs and exact rounded shares, and recomputes the sensitivity table. It takes the same optional directory argument.
+An independent implementation in [crosscheck.py](crosscheck.py) was also run using openpyxl 3.1.5 and SQLite. It identifies named entries through numeric Views, ranks by Hours Viewed using SQL, verifies both cutoff pairs, each additional fixed-rank total and exact rounded shares, and recomputes the sensitivity table. It takes the same optional directory argument.
 
 ```sh
 python3 crosscheck.py
 ```
+
+Run `python3 -B same_half.py` to rebuild [same-half.csv](same-half.csv) from [aggregates.csv](aggregates.csv). Each column ending in `_pp` is a change in percentage points. The two `width` columns measure the contribution of changing the number of ranks at the specified date. The offline tests compare this exact-fraction implementation against an independent decimal calculation and check invalid half-years and missing grouped totals.
 
 The two implementations share the original company reports. Agreement checks extraction and arithmetic. It cannot independently verify Netflix’s underlying playback logs.

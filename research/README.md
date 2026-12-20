@@ -22,6 +22,7 @@ We expect the choice of store to move to assistants faster than the choice of a 
 
 | Additional check | Why it matters |
 | --- | --- |
+| [Same number of titles](netflix/#what-if-the-list-stayed-the-same-size) | In the first half of 2026 the top 1% took a larger share than one year before. At the same group size as in 2025 the share fell. We check all four year-over-year pairs. |
 | [Time use at work](timeuse/) | An experiment distinguishes email time from activity outside usual hours. App time does not identify paid time. |
 | [Family and friends in Brazil](bonds/) | The 1991–92 questionnaire mentions acquaintances. Fieldwork for the international 2022 label took place in 2018. |
 | [Shopping under pressure](urgency/) | People had to pick an assistant. Study 2B, which allowed neither, failed our numerical reconciliation and stays out of the chart. |
@@ -69,7 +70,7 @@ python3 -m venv /tmp/abundance-audit-env
 /tmp/abundance-audit-env/bin/python -B research/verify.py --online
 ```
 
-The full check repeats the offline suite, retrieves publisher files and checks the pinned records. It ran with 178 tests and no skips for this release. Live publishers can revise their data or remove a document. Investigate changes before updating a pin. The source notes record manual steps separately. Never silently replace a series with a new vintage.
+The full check repeats the offline suite, retrieves publisher files and checks the pinned records. It ran with 182 tests and no skips for this release. Live publishers can revise their data or remove a document. Investigate changes before updating a pin. The source notes record manual steps separately. Never silently replace a series with a new vintage.
 
 [derive.py](derive.py) converts the checked tables into [series.json](series.json). The [bilingual registry](../src/content/datasets.ts) and [decision studies](../src/content/agency.ts) use that file for charts, tables and downloads. [Site tests](../src/lib/research.test.ts) check CSVs, the [acquisition share calculator](../src/lib/economics.ts), cited sources and archive boundaries. The [manual publication workflow](../.github/workflows/pages.yml) repeats the offline audit and site checks before deployment. Source verification is separate so a network outage cannot mutate a release.
 

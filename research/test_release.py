@@ -124,10 +124,25 @@ class Release(unittest.TestCase):
                 count(malformed)
         self.assertEqual([self.data["erdos"][i]["share"] for i in (0, -1)], [25.1, 83.9])
 
+    def test_fixed_ranks(self):
+        a, b = [r for r in self.data["netflix"] if r["period"] in ("2025H1", "2026H1")]
+        self.assertEqual((a["percentileCount"], b["percentileCount"]), (162, 174))
+        self.assertEqual((a["hours162"], b["hours162"]), (23325100000, 23569600000))
+        self.assertEqual((a["hours174"], b["hours174"]), (24222200000, 24422200000))
+        self.assertEqual((a["share162"], b["share162"]), (24.50, 24.35))
+        self.assertEqual((a["share174"], b["share174"]), (25.45, 25.23))
+        self.assertEqual(a["share162"], a["percentile"])
+        self.assertEqual(b["share174"], b["percentile"])
+        for both in self.data["netflix"]:
+            for rank in ("162", "174"):
+                self.assertEqual(both["share" + rank], number(
+                    100 * both["hours" + rank] / both["namedHours"], 2))
+
     def test_concentration_rejects_wrong_denominators(self):
         netflix = read("netflix/aggregates.csv")[-1]
         for incorrect in ({"named_hours": "97664500000"}, {"top1pct_rows": "173"},
-                          {"top100_hours": "0"}, {"top1pct_hours": "98000000000"}):
+                          {"top100_hours": "0"}, {"top1pct_hours": "98000000000"},
+                          {"top162_hours": "1"}, {"top174_hours": "24422300000"}):
             with self.assertRaises(ValueError):
                 concentration({**netflix, **incorrect})
         self.assertEqual([r["top"] for r in self.data["netflix"]],

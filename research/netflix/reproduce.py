@@ -50,6 +50,15 @@ def measure(period, hours):
     }
 
 
+def fixed_hours(hours, ranks):
+    """Take the same number of rows in every report, ties included up to k."""
+    ordered = sorted(hours, reverse=True)
+    require(all(type(n) is int and n > 0 for n in ordered), "Invalid watch time")
+    require(ranks and len(ranks) == len(set(ranks)), "Expected distinct cutoffs")
+    require(all(type(k) is int and 0 < k <= len(ordered) for k in ranks), "Invalid cutoff")
+    return {f"top{k}_hours": sum(ordered[:k]) for k in ranks}
+
+
 def cells(row, strings):
     for cell in row.findall("{*}c"):
         value = cell.findtext("{*}v")
@@ -111,7 +120,8 @@ def extract(period, raw, digest):
             require(len(entries) > 100, f"{period}/{tab}: truncated worksheet")
             hours.extend(entries)
             grouped_hours.extend(subtotal)
-    return {**measure(period, hours), "grouped_hours_in_file": sum(grouped_hours) if grouped else ""}
+    return {**measure(period, hours), "grouped_hours_in_file": sum(grouped_hours) if grouped else "",
+            **fixed_hours(hours, (156, 160, 162, 165, 174))}
 
 
 def reproduce(directory=None):
